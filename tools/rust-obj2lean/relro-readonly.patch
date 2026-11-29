@@ -1,0 +1,59 @@
+diff --git a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
+index bab1829..6226e22 100644
+--- a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
++++ b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
+@@ -34,6 +34,7 @@ use object::elf;
+ 
+ use crate::trusted_common::{
+     ObjObject, ObjSection, ObjSymbol, RelocKind, RelocType, SecKind, SymBind, SymKind, SymSection,
++    is_relro_data,
+ };
+ use crate::trusted_extractor::demangle_rust_symbol;
+ 
+@@ -793,7 +794,9 @@ fn build_placed_lib_inner(
+             PData {
+                 sym: e.name.clone(),
+                 align,
+-                read_only: sec.sh_flags & SHF_WRITE == 0,
++                // `.data.rel.ro` is writable in the object only for the loader's relocations, which
++                // `PT_GNU_RELRO` then makes read-only before any code runs (as `SecKind::classify`).
++                read_only: sec.sh_flags & SHF_WRITE == 0 || is_relro_data(&sec.name),
+                 is_tls,
+                 bytes: if nobits {
+                     vec![]
+diff --git a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
+index 6d742c1..50a7fdb 100644
+--- a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
++++ b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
+@@ -2801,3 +2801,28 @@ fn build_placed_lib_skips_note_sections() {
+     assert!(lib.data.is_empty());
+     assert_eq!(lib.text.code, code);
+ }
++
++#[test]
++fn relro_data_is_read_only() {
++    // `.data.rel.ro` (e.g. a `static const` table of function pointers in position-independent C,
++    // such as OpenSSL's `PROV_GCM_HW` method tables) is writable in the object file only so that
++    // the loader can apply its relocations; the loader then makes it read-only (`PT_GNU_RELRO`)
++    // before any code runs. The placed model emits it read-only, as `trusted_common::SecKind`
++    // already classifies it (`Rodata`); plain `.data` stays writable.
++    for (name, read_only) in [
++        (".data.rel.ro", true),
++        (".data.rel.ro.local", true),
++        (".data.rel.ro.fini_tab", true),
++        (".data", false),
++        (".data.rel", false),
++    ] {
++        let mut obj = ctor_array_obj(None);
++        obj.sections[3].name = name.into();
++        obj.sections[3].sh_type = object::elf::SHT_PROGBITS;
++        let lib = build_placed_lib("alpha", &[obj], &["entry".into()]).unwrap();
++        assert_eq!(lib.data.len(), 1, "{name}");
++        assert_eq!(lib.data[0].sym, "fini_tab", "{name}");
++        assert_eq!(lib.data[0].read_only, read_only, "{name}");
++        assert_eq!(lib.data[0].relocs.len(), 1, "{name}");
++    }
++}
+-- 
+2.54.0
+

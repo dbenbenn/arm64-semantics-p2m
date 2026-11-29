@@ -73,13 +73,23 @@ its Apache header:
 ## The object-file exporter (rust-obj2lean)
 
 Missions turn compiled objects into `PlacedLib` bundles with DeepMind's `rust-obj2lean` (same
-upstream commit). One change was needed for objects built with branch protection, such as
+upstream commit). Two changes were needed. The first was for objects built with branch protection, such as
 Debian's arm64 packages: GCC then emits an allocated `.note.gnu.property` section (loader
 metadata marking the code BTI/PAC-compatible, read by no instruction), which the upstream
 exporter rejects ("unsupported allocated section"). `tools/rust-obj2lean/skip-note-sections.patch`
 makes it skip ELF note sections the way it already skips `.eh_frame`, and adds a regression test;
 `tools/rust-obj2lean/build.sh [WORKDIR]` clones upstream at `8c8d371f`, applies the patch and
 builds the binary. The change is offered upstream as [issue #6](https://github.com/google-deepmind/code-verification/issues/6).
+
+A second change (2026-11-29), `tools/rust-obj2lean/relro-readonly.patch`, applied after the first:
+the placed-library exporter took a data object's `readOnly` from the object file's `SHF_WRITE`
+bit alone, so `.data.rel.ro` (a `static const` table of pointers in position-independent C, such
+as OpenSSL's `PROV_GCM_HW` method tables) came out writable. It is writable in the object only so
+that the loader can apply its relocations; `PT_GNU_RELRO` makes it read-only before any code runs,
+and upstream's own section classifier (`SecKind::classify`) already treats it as read-only. With
+the patch the exporter emits it read-only, and a regression test checks the section names. Bundles
+exported before this patch (the AES-GCM Debian mission's `AesGcmDebian_PlacedObj`) keep their
+writable table; their contracts describe the library after relocation and before `RELRO`.
 
 ## Later upstream versions
 
