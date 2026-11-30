@@ -37,3 +37,10 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   corpus words incl. shl d8,d8,#56; exactly LLVM's 1939 valid non-FP16 words of the 9088-word classes; all run.
   Left out: FP16 scalar forms, scalar SQRDMLAH (three-same-extra class). From memory of the ASL, to push in the
   differential run: FRECPE/FRSQRTE tables and special cases, FRECPS/FRSQRTS, FCVTXN round-to-odd, FABD NaN sign.
+- baseReqs AUDITED + APPLIED (2026-11-30): oracles LLVM 21 (feature removal, 118 features) and QEMU 10.2.4 on 13 CPU
+  models, 709,926 v1-decodable words. No under-gating of any word v1 executes. 11 latent groups (v1 decodes,
+  evaluator refuses: FJCVTZS, FPRCVT, BFCVT, FRINT32/64, BFCVTN, FP8 cvt, FMLAL, FAMAX/MIN, FSCALE, FP16 across-lanes
+  and imm-shift) now gated; Hwcap gained FPRCVT (hwcap 34, post-6.12), FAMINMAX (hwcap2 50), F8CVT (hwcap2 51).
+  Design note from the audit: v1 decodes whole classes and refuses forms in the evaluator, so no extension can
+  ever implement those words (also ST3 single post-index); fails closed. A v2 "override of always-faulting v1
+  words" mechanism would fix it; not needed for mission D.

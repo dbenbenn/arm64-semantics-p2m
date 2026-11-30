@@ -111,6 +111,9 @@ def ILRCPC : HwcapBit := ⟨.hwcap, 26⟩
 def FLAGM : HwcapBit := ⟨.hwcap, 27⟩
 def SSBS : HwcapBit := ⟨.hwcap, 28⟩
 def SB : HwcapBit := ⟨.hwcap, 29⟩
+/-- FEAT_FPRCVT: `FCVT*`/`SCVTF`/`UCVTF` between SIMD&FP registers of different sizes. Defined
+after Linux 6.12, which therefore always reports it clear. -/
+def FPRCVT : HwcapBit := ⟨.hwcap, 34⟩
 def DCPODP : HwcapBit := ⟨.hwcap2, 0⟩
 def SVE2 : HwcapBit := ⟨.hwcap2, 1⟩
 def FLAGM2 : HwcapBit := ⟨.hwcap2, 7⟩
@@ -123,6 +126,10 @@ def SME : HwcapBit := ⟨.hwcap2, 23⟩
 def CSSC : HwcapBit := ⟨.hwcap2, 34⟩
 def MOPS : HwcapBit := ⟨.hwcap2, 43⟩
 def HBC : HwcapBit := ⟨.hwcap2, 44⟩
+/-- FEAT_FAMINMAX: `FAMAX`, `FAMIN`. -/
+def FAMINMAX : HwcapBit := ⟨.hwcap2, 50⟩
+/-- FEAT_FP8 conversions (`F1CVTL`, ...). Also gates `FSCALE` (FEAT_FP8). -/
+def F8CVT : HwcapBit := ⟨.hwcap2, 51⟩
 
 end Hwcap
 
