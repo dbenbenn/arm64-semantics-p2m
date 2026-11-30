@@ -19,3 +19,9 @@ In progress (background agents, started 2026-11-30 ~17:10 CET; brief in BRIEF.md
 
 Next: combine the groups into `Def_Arm64V2_Isa.lean` (`isa := simdScalar.append simdElem ...`), apply the audited
 baseReqs, run the full differential suite, then the dry run of the new bundles on prove2.me (private probe prefix).
+
+## Group results
+- SimdLane DONE (2026-11-30): LD2-4/ST2-4 single, LD3/ST3, LD2R-LD4R, all forms; laneShape accepts exactly LLVM's 816
+  valid words of the 1536-word class; 16 corpus words decode. Known gap (fails closed, no corpus word): ST3
+  single post-index (e.g. 0x0d9f2c20) is grabbed by v1's st1SinglePost branch, which raises "unsupported", so
+  the extension never sees it. Fix would need a v2 override of v1-decoded-but-always-faulting words; deferred.
