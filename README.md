@@ -91,6 +91,30 @@ the patch the exporter emits it read-only, and a regression test checks the sect
 exported before this patch (the AES-GCM Debian mission's `AesGcmDebian_PlacedObj`) keep their
 writable table; their contracts describe the library after relocation and before `RELRO`.
 
+## Semantics v2: CPU features (`Def_Arm64V2_*`)
+
+Ten further bundles, new for prove2.me (not part of upstream), extend the semantics with the CPU as a
+parameter. Design: [DESIGN-v2.md](DESIGN-v2.md). They change nothing in the 56 bundles above.
+
+- `Def_Arm64V2_Cpu`: an `Arm64.V2.Cpu` is what Linux reports to a process: `AT_HWCAP`, `AT_HWCAP2`
+  (Linux 6.12 bit numbers) and the value an emulated EL0 read of `MIDR_EL1` returns.
+- `Def_Arm64V2_Ext`, `Def_Arm64V2_Isa`: an instruction-set extension decodes only words v1's
+  `Arm64.decode` rejects. `Arm64.V2.isa` combines four groups: AdvSIMD scalar (`_SimdScalar`), AdvSIMD
+  by element (`_SimdElem`), AdvSIMD single-structure loads and stores (`_SimdLane`), SM3/SM4
+  (`_CryptoSm`).
+- `Def_Arm64V2_BaseReqs`, `Def_Arm64V2_Semantics`: each instruction needs the capability bits of the
+  extensions it uses (checked against LLVM's feature tables on 709,926 words and QEMU 10.2.4's CPU
+  models); an instruction whose bit the CPU does not report raises `SIGILL`. `MRS Xt, MIDR_EL1` returns
+  `cpu.midr` when the CPU reports `HWCAP_CPUID`, as Linux emulates it. `Arm64.V2.Step isa cpu` is v1's
+  `Step` with these changes.
+- `Def_Arm64V2_Hoare`: v1's judgments (`subroutine_ok` and the rest) restated over `Arm64.V2.Step`.
+
+A bit Linux reports means the instruction runs; the model may raise `SIGILL` where hardware would not,
+never the reverse. Every group was compared instruction by instruction with qemu-user 10.2.4 and
+Unicorn 2.1.4 (`v2-work/difftest`, about 400,000 cases): no value mismatches, and gating agrees with
+QEMU's CPU models. `V2Proofs/Transfer.lean` proves that a v1 `subroutine_ok` holds on v2 for a CPU
+reporting every bit.
+
 ## Later upstream versions
 
 Published bundles are frozen, so a later upstream revision cannot replace these. It would go
