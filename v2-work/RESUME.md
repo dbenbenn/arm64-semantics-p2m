@@ -25,3 +25,7 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   valid words of the 1536-word class; 16 corpus words decode. Known gap (fails closed, no corpus word): ST3
   single post-index (e.g. 0x0d9f2c20) is grabbed by v1's st1SinglePost branch, which raises "unsupported", so
   the extension never sees it. Fix would need a v2 override of v1-decoded-but-always-faulting words; deferred.
+- CryptoSm DONE (2026-11-30): SM3PARTW1/2, SM3SS1, SM3TT1A/1B/2A/2B, SM4E, SM4EKEY; 270/270 corpus words; GB/T SM4
+  example and SM3("abc") pass end to end; class boundaries complete (v1 xor ext). ASL written from memory and the
+  SM4 S-box copied from Debian's libcrypto: the differential run must cover SM3SS1 lane zeroing, rd = rn
+  aliasing, and the whole S-box.
