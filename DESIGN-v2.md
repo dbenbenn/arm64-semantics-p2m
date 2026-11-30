@@ -56,7 +56,10 @@ Status: design agreed, nothing built yet. Decode coverage that motivates it: `co
   against Sail and Unicorn. Upstream (google-deepmind/code-verification) is still at `8c8d371f`.
   Offering the cases upstream is dbenbenn's decision.
 
-## Open
+## AES-GCM on v2 (decided 2026-11-30)
 
-- How much of AES-GCM to state on v2 (which CPUs, and whether `OPENSSL_cpuid_setup` is verified).
-  dbenbenn has not decided yet.
+dbenbenn chose to cover every CPU: a new mission (working name "AES-GCM every CPU", repo to be created) proving
+that Debian OpenSSL's AES-GCM provider computes GCM-AE/GCM-AD whichever implementation the dispatcher picks.
+It also verifies the start-up code that sets `OPENSSL_armcap_P` from `getauxval` and `MIDR_EL1`
+(`OPENSSL_cpuid_setup`, `_armv8_cpuid_probe`). The one remaining hypothesis is that the `OPENSSL_armcap` environment
+variable is unset, or claims only features the CPU has.
