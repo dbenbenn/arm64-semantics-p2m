@@ -29,3 +29,7 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   example and SM3("abc") pass end to end; class boundaries complete (v1 xor ext). ASL written from memory and the
   SM4 S-box copied from Debian's libcrypto: the differential run must cover SM3SS1 lane zeroing, rd = rn
   aliasing, and the whole S-box.
+- SimdElem DONE (2026-11-30): integer, SQDMxx/SQRDMxx/SQRDMLAH (ASIMDRDM), SDOT/UDOT (ASIMDDP), FMUL/FMULX/FMLA/FMLS
+  h/s/d, vector + scalar; 422/422 corpus words; 6,144-word sweep matches llvm-mc. Left out (none): FMLAL/FMLSL,
+  FCMLA, I8MM, BF16, FP8. New trusted conventions to push in the differential run: vector FP flags ORed over lanes
+  (v1 had no vector FP), fp16 through v1's Float code, fpMulX, FMLS NaN sign (FPCR.AH = 0).
