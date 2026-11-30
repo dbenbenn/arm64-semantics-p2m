@@ -7,3 +7,7 @@ autoImplicit = false
 [[lean_lib]]
 name = "Definitions"
 globs = ["Definitions.+"]
+
+[[lean_lib]]
+name = "V2Proofs"
+globs = ["V2Proofs.+"]
