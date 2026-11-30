@@ -51,4 +51,11 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   HWCAP bit is clear, and v2 gated with the model's bits agrees on 44 words x 13 models and 30k isa cases.
   Fail-closed gaps: v1 has NO vector FP arithmetic; scalar FP16 three-same/two-reg-misc, non-element SQRDMLAH and
   vector SDOT/UDOT not decoded; ST2-4 single post-index captured by v1's st1SinglePost.
-- Private dry run of the 10 v2 bundles (tools/dryrun_v2.py, prefix P2mProbeArm64V2_, dryrun/state-v2.json) running.
+- PRIVATE DRY RUN PASSED (2026-11-30): all 10 v2 bundles accepted by prove2.me's compile + scanner under prefix
+  P2mProbeArm64V2_ (dryrun/state-v2.json has the ids; deprecate them, naming the real bundles, after real publication).
+
+## Next
+1. Publish the 10 `Def_Arm64V2_*` bundles for real (as part of mission D's drafting; README section for v2 first),
+   and the transfer theorems as standalone statements (Arm64.V2.subroutine_ok_of_v1_full, subroutine_ok_mono).
+2. Mission D drafting in ~/claude/aes-gcm-openssl-aarch64-allcpu (item list AGREED 2026-11-30; see its ITEMS.md,
+   DECISIONS.md, RESUME.md), in a fresh session.
