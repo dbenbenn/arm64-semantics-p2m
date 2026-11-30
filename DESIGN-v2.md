@@ -48,9 +48,15 @@ Status: design agreed, nothing built yet. Decode coverage that motivates it: `co
   - `MIDR_EL1` and the ID registers read back `cpu`'s values, the way Linux emulates them when it
     reports `HWCAP_CPUID`.
   - The process loader's `AT_HWCAP`/`AT_HWCAP2` are computed from `cpu`.
-  - **Footprint lemma.** Suppose every word of a code range needs only features in `cpu`; this is
-    decidable over the bytes. Then a run inside that range is the same on `cpu` as on the full
-    feature set. A proof done at full features therefore lifts to any CPU with that footprint.
+  - **Lifting proofs between CPUs.** Proved (`V2Proofs/Transfer.lean`): a v1 `subroutine_ok` holds
+    in v2 for every extension on a CPU reporting every bit (`subroutine_ok_of_v1_full`), and a v2
+    `subroutine_ok` stays true for a larger extension or a CPU reporting more bits with the same
+    `MIDR_EL1` (`subroutine_ok_mono`). The other direction, from a full-feature proof down to a
+    weaker CPU, does not follow from the statement alone. It depends on which instructions the run
+    executes, and the statement does not say that. A proof for a weaker CPU therefore steps through
+    the code with v2's step rule, whose only extra side condition per instruction (its capability
+    bits are reported) is closed by `decide` from the hypotheses on `cpu`. Mission B's kernel proofs
+    are re-run that way, not lifted.
 - **Trust.** The new decode and evaluation cases are trusted. Before publication, test them
   instruction by instruction against Unicorn or qemu-aarch64 user mode, the way upstream tests v1
   against Sail and Unicorn. Upstream (google-deepmind/code-verification) is still at `8c8d371f`.
