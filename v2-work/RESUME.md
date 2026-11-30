@@ -33,3 +33,7 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   h/s/d, vector + scalar; 422/422 corpus words; 6,144-word sweep matches llvm-mc. Left out (none): FMLAL/FMLSL,
   FCMLA, I8MM, BF16, FP8. New trusted conventions to push in the differential run: vector FP flags ORed over lanes
   (v1 had no vector FP), fp16 through v1's Float code, fpMulX, FMLS NaN sign (FPCR.AH = 0).
+- SimdScalar DONE (2026-11-30): shift-imm, three-same, three-different, two-reg-misc, FP pairwise (U=1); 167/167
+  corpus words incl. shl d8,d8,#56; exactly LLVM's 1939 valid non-FP16 words of the 9088-word classes; all run.
+  Left out: FP16 scalar forms, scalar SQRDMLAH (three-same-extra class). From memory of the ASL, to push in the
+  differential run: FRECPE/FRSQRTE tables and special cases, FRECPS/FRSQRTS, FCVTXN round-to-odd, FABD NaN sign.

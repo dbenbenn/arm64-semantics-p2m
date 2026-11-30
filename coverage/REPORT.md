@@ -29,3 +29,9 @@ The older AES-GCM kernels' only gap is `shl d8, d8, #56` (0x5f785508, in the sca
 
 Files: `work/undecodable.hex` (the 3,316 words), `work/words.tsv` (all distinct words: mnemonic, an example of the
 operands, count, libraries). `debs/` and `x/` are the downloaded packages and their contents (not committed).
+
+## Under v2 (2026-11-30)
+
+`tools/DecodeCorpusV2.lean` decodes the 3,316 words with v2's `Arm64.V2.decode Arm64.V2.isa`: **875 now decode**
+(AdvSIMD scalar 167, by element 422, single-lane ld/st 16, SM3/SM4 270), **2,441 still do not**
+(`work/undecodable-v2.hex`): exactly the SVE/SME, MTE, GCS, MOPS and "other" rows above.
