@@ -1,0 +1,62 @@
+# Design: v2 of the Arm64 semantics (agreed 2026-11-30)
+
+Status: design agreed, nothing built yet. Decode coverage that motivates it: `coverage/REPORT.md`.
+
+## Goals
+
+1. **More instructions.** v2 adds four groups that `Arm64.decode` rejects today. None of them needs new
+   architectural state:
+   - AdvSIMD scalar (`shl`/`ushr`/`sshr`/`add`/`neg`/`ushl`/`cmge`/`cmeq` on `d` registers, `ucvtf`, `scvtf`,
+     `fcvtzs`, `fcvtzu`, `fabd`). This group includes `shl d8, d8, #56`, the only gap in OpenSSL's older
+     AES-GCM kernels;
+   - AdvSIMD by element (`umlal`, `umull`, `umlsl2`, `fmla`, `fmul`, `fmls` with `v.s[i]`);
+   - AdvSIMD single-lane structure load/store (`ld4`/`st4 {...}[i]`);
+   - SM3/SM4.
+
+   SVE/SME (new Z/P state, and the vector length is a CPU parameter), MTE (tag memory), GCS and MOPS are
+   left to v3 or later.
+2. **CPU feature gating.** In v1 every instruction that decodes also executes, so the model is a CPU with
+   every feature. In v2 the CPU is a parameter.
+
+## Why v2 can be built on top of v1
+
+- v1 halts on a word it does not decode (`Step.halt_unmapped`). Every judgment treats `.Halted` as
+  failure: `subroutine_ok`/`reaches_outcome` need a return, panic, exit or OOM, and `safe_until`
+  rejects `.Halted`. `Step` is deterministic. So a proved v1 judgment follows a run that only decodes v1
+  words. An ISA that keeps v1's meaning on those words gives the same run, and the judgment still
+  holds. This is proved once as a theorem; it adds nothing to the trusted base.
+- Only `ISA_Semantics` (fetch, `Step`, `Steps`, `StepsUntil`) and the `Step`-dependent part of
+  `Spec_Hoare`/`Spec_Placed` (about ten definitions: `reaches_stop`, `safe_until`, `safe_reaches`,
+  `reaches_outcome`, `subroutine_ok`, `safe_subroutine_ok`, `exit_ok`, the `PlacedLib`/`MultiPlacedLib`
+  `subroutineOk` forms) mention `Step`. Everything else is reused unchanged: `State`, memory, separation
+  logic, `PlacedLib`, `Placement`, `Spec`, `HookOk`/`HookSat`, the libc contracts, `LinkOk`,
+  `UserSpace.within`, and the missions' own SepProps.
+- Published bundles cannot be edited and `Instr` cannot be extended, so v2 adds new bundles. Existing
+  missions stay on v1.
+
+## Shape
+
+- **An ISA extension is a parameter.** It is a record with its own syntax type, decoder and evaluator.
+  The evaluator reuses v1's helper functions, such as the vector shifts.
+  The v2 `Step`/Hoare layer is generic in it: decode = v1's decoder, then the extension's. v3 is a
+  new extension value. One theorem says a larger extension (agreeing on every word the smaller one
+  decodes) preserves every judgment. That gives v1 → v2 and v2 → v3 transfer for free.
+- **Features.** `Step` takes `cpu : Features` (FEAT_AES, FEAT_PMULL, FEAT_SHA3 for
+  `eor3`/`bcax`/`rax1`/`xar`, FEAT_SHA256, FEAT_SHA512, FEAT_SM3, FEAT_SM4, FEAT_CRC32, FEAT_LSE, ...).
+  - Every instruction, v1's included, is tagged with the feature it needs. Without it, the
+    instruction is UNDEFINED and the run ends in `.Exception "SIGILL"`.
+  - `MIDR_EL1` and the ID registers read back `cpu`'s values, the way Linux emulates them when it
+    reports `HWCAP_CPUID`.
+  - The process loader's `AT_HWCAP`/`AT_HWCAP2` are computed from `cpu`.
+  - **Footprint lemma.** Suppose every word of a code range needs only features in `cpu`; this is
+    decidable over the bytes. Then a run inside that range is the same on `cpu` as on the full
+    feature set. A proof done at full features therefore lifts to any CPU with that footprint.
+- **Trust.** The new decode and evaluation cases are trusted. Before publication, test them
+  instruction by instruction against Unicorn or qemu-aarch64 user mode, the way upstream tests v1
+  against Sail and Unicorn. Upstream (google-deepmind/code-verification) is still at `8c8d371f`.
+  Offering the cases upstream is dbenbenn's decision.
+
+## Open
+
+- How much of AES-GCM to state on v2 (which CPUs, and whether `OPENSSL_cpuid_setup` is verified).
+  dbenbenn has not decided yet.
