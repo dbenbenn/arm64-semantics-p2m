@@ -11,3 +11,16 @@ globs = ["Definitions.+"]
 [[lean_lib]]
 name = "V2Proofs"
 globs = ["V2Proofs.+"]
+
+[[lean_exe]]
+name = "baseReqsAudit"
+root = "V2Tests.BaseReqsAudit"
+
+[[lean_exe]]
+name = "diffstep"
+root = "V2Tests.DiffStep"
+
+[[lean_lib]]
+# Only the generated copy of v2-work/BaseReqs.proposed.lean that baseReqsAudit imports.
+name = "BaseReqsAuditLib"
+roots = ["V2Tests.BaseReqsProposedCopy"]

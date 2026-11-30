@@ -1,0 +1,739 @@
+# difftest run: ext=empty cases=40000 seed=2 spec=v1 backends=qemu,unicorn cpu=max
+
+## qemu: both_fault 11117, lean_faults 2623, match 26260
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdImmShift_                       SIGILL                   3344
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_st1SinglePost_                      SIGILL                   1988
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                   1876
+  st1              exc:permission_fault                                         SIGSEGV                   924
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_                      SIGILL                    887
+  ld1              exc:permission_fault                                         SIGSEGV                   618
+  st3              exc:unsupported_AdvSIMD:_st1SinglePost_                      SIGSEGV                   309
+  ld1r             exc:permission_fault                                         SIGSEGV                   171
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdImmShift_modified-immediate_    SIGILL                    161
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMEQ_     SIGILL                     41
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLS SIGILL                     36
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS SIGILL                     34
+  fscale           exc:unsupported_AdvSIMD:_simdThreeSame_                      SIGILL                     29
+  famin            exc:unsupported_AdvSIMD:_simdThreeSame_                      SIGILL                     25
+  famax            exc:unsupported_AdvSIMD:_simdThreeSame_                      SIGILL                     19
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_    SIGILL                     17
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGT_      SIGILL                     15
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTN_    SIGILL                     15
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FSUB_       SIGILL                     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FDIV_       SIGILL                     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64Z_  SIGILL                     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTA_    SIGILL                     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPS_    SIGILL                     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXP_      SIGILL                     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGE_      SIGILL                     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAX_       SIGILL                     13
+  bf1cvtl2         exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     13
+  bf2cvtl          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNMP_    SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGT_      SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FSQRT_     SIGILL                     12
+  f2cvtl2          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTZ_    SIGILL                     12
+  bf2cvtl2         exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTM_    SIGILL                     12
+  bf1cvtl          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_UCVTF_     SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMIN_       SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLA_       SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMULX_      SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNM_     SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTI_    SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMU_    SIGILL                     11
+  f1cvtl           exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     11
+  f2cvtl           exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32Z_  SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRSQRTE_   SIGILL                     11
+  f1cvtl2          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAU_    SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFDOT_      SIGILL                     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTZS_    SIGILL                     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAS_    SIGILL                     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_SCVTF_     SIGILL                     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMGE_     SIGILL                     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLS_       SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINP_      SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMEQ_      SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNMP_    SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRSQRTS_    SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNM_     SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADD_       SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLT_     SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPU_    SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRECPE_    SIGILL                      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTZU_    SIGILL                      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMS_    SIGILL                      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTX_    SIGILL                      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNS_    SIGILL                      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMUL_       SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADDP_      SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGE_      SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32X_  SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64X_  SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRECPS_     SIGILL                      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLE_     SIGILL                      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNU_    SIGILL                      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTP_    SIGILL                      4
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMGT_     SIGILL                      4
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0   8927      0      0      0
+  abs              66      0      0      0      0
+  add              73      0      0      0      0
+  addp             63      0      0      0      0
+  aesd           1212      0      0      0      0
+  aese           1304      0      0      0      0
+  aesimc         1259      0      0      0      0
+  aesmc          1225      0      0      0      0
+  and              21      0      0      0      0
+  bcax           2464      0      0      0      0
+  bf1cvtl           0     12      0      0      0
+  bf1cvtl2          0     13      0      0      0
+  bf2cvtl           0     13      0      0      0
+  bf2cvtl2          0     12      0      0      0
+  bfcvtn            0      0      8      0      0
+  bfcvtn2           0      0      7      0      0
+  bic              46      0      0      0      0
+  bif              27      0      0      0      0
+  bit              18      0      0      0      0
+  bsl              14      0      0      0      0
+  cls              51      0      0      0      0
+  clz              60      0      0      0      0
+  cmeq            142      0      0      0      0
+  cmge            136      0      0      0      0
+  cmgt            121      0      0      0      0
+  cmhi             65      0      0      0      0
+  cmhs             60      0      0      0      0
+  cmle             77      0      0      0      0
+  cmlt             79      0      0      0      0
+  cmtst            58      0      0      0      0
+  cnt              17      0      0      0      0
+  eor              25      0      0      0      0
+  eor3           2536      0      0      0      0
+  f1cvtl            0     11      0      0      0
+  f1cvtl2           0     11      0      0      0
+  f2cvtl            0     11      0      0      0
+  f2cvtl2           0     12      0      0      0
+  fabd              0      0     32      0      0
+  fabs             19      0      0      0      0
+  facge             0      0     22      0      0
+  facgt             0      0     27      0      0
+  fadd              0      0     35      0      0
+  faddp             0      0     27      0      0
+  famax             0     19      0      0      0
+  famin             0     25      0      0      0
+  fcmeq             0      0     67      0      0
+  fcmge             0      0     63      0      0
+  fcmgt             0      0     62      0      0
+  fcmle             0      0     36      0      0
+  fcmlt             0      0     30      0      0
+  fcvtas            0      0     30      0      0
+  fcvtau            0      0     29      0      0
+  fcvtl             0      0     16      0      0
+  fcvtl2            0      0     18      0      0
+  fcvtms            0      0     31      0      0
+  fcvtmu            0      0     32      0      0
+  fcvtn             0      0     25      0      0
+  fcvtn2            0      0     13      0      0
+  fcvtns            0      0     27      0      0
+  fcvtnu            0      0     28      0      0
+  fcvtps            0      0     32      0      0
+  fcvtpu            0      0     25      0      0
+  fcvtxn            0      0     10      0      0
+  fcvtxn2           0      0      9      0      0
+  fcvtzs            0      0     85      0      0
+  fcvtzu            0      0     84      0      0
+  fdiv              0      0     43      0      0
+  fmax              0      0     29      0      0
+  fmaxnm            0      0     20      0      0
+  fmaxnmp           0      0     27      0      0
+  fmaxp             0      0     21      0      0
+  fmin              0      0     25      0      0
+  fminnm            0      0     20      0      0
+  fminnmp           0      0     25      0      0
+  fminp             0      0     28      0      0
+  fmla              0      0     31      0      0
+  fmlal             0      0     23      0      0
+  fmlal2            0      0     24      0      0
+  fmls              0      0     31      0      0
+  fmlsl             0      0     20      0      0
+  fmlsl2            0      0     28      0      0
+  fmov             11      0      3      0      0
+  fmul              0      0     26      0      0
+  fmulx             0      0     23      0      0
+  fneg             28      0      0      0      0
+  frecpe            0      0     25      0      0
+  frecps            0      0     28      0      0
+  frint32x          0      0     28      0      0
+  frint32z          0      0     32      0      0
+  frint64x          0      0     25      0      0
+  frint64z          0      0     26      0      0
+  frinta            0      0     26      0      0
+  frinti            0      0     35      0      0
+  frintm            0      0     24      0      0
+  frintn            0      0     28      0      0
+  frintp            0      0     34      0      0
+  frintx            0      0     38      0      0
+  frintz            0      0     28      0      0
+  frsqrte           0      0     23      0      0
+  frsqrts           0      0     27      0      0
+  fscale            0     29      0      0      0
+  fsqrt             0      0     22      0      0
+  fsub              0      0     36      0      0
+  ld1            2501    618      0      0      0
+  ld1r            685    171      0      0      0
+  mla              68      0      0      0      0
+  mls              69      0      0      0      0
+  mov               1      0      0      0      0
+  movi             45      0      0      0      0
+  mul              54      0      0      0      0
+  mvn              18      0      0      0      0
+  mvni             38      0      0      0      0
+  neg              83      0      0      0      0
+  orn              17      0      0      0      0
+  orr              49      0      0      0      0
+  pmul             26      0      0      0      0
+  pmull          2498      0      0      0      0
+  pmull2         2502      0      0      0      0
+  rbit             16      0      0      0      0
+  rev16            28      0      0      0      0
+  rev32            31      0      0      0      0
+  rev64            41      0      0      0      0
+  rshrn            17      0      0      0      0
+  rshrn2           15      0      0      0      0
+  saba             58      0      0      0      0
+  sabd             47      0      0      0      0
+  sadalp           71      0      0      0      0
+  saddlp           60      0      0      0      0
+  scvtf             0      0     79      0      0
+  shadd            62      0      0      0      0
+  shl              49      0      0      0      0
+  shll             39      0      0      0      0
+  shll2            26      0      0      0      0
+  shrn             15      0      0      0      0
+  shrn2            11      0      0      0      0
+  shsub            60      0      0      0      0
+  sli              57      0      0      0      0
+  smax             53      0      0      0      0
+  smaxp            67      0      0      0      0
+  smin             62      0      0      0      0
+  sminp            55      0      0      0      0
+  sqabs            64      0      0      0      0
+  sqadd            78      0      0      0      0
+  sqdmulh          43      0      0      0      0
+  sqneg            70      0      0      0      0
+  sqrdmulh         35      0      0      0      0
+  sqrshl           71      0      0      0      0
+  sqrshrn          19      0      0      0      0
+  sqrshrn2         26      0      0      0      0
+  sqrshrun         20      0      0      0      0
+  sqrshrun2        18      0      0      0      0
+  sqshl           122      0      0      0      0
+  sqshlu           46      0      0      0      0
+  sqshrn           24      0      0      0      0
+  sqshrn2          17      0      0      0      0
+  sqshrun          16      0      0      0      0
+  sqshrun2         21      0      0      0      0
+  sqsub            67      0      0      0      0
+  sqxtn            31      0      0      0      0
+  sqxtn2           25      0      0      0      0
+  sqxtun           28      0      0      0      0
+  sqxtun2          30      0      0      0      0
+  srhadd           55      0      0      0      0
+  sri              49      0      0      0      0
+  srshl            67      0      0      0      0
+  srshr            57      0      0      0      0
+  srsra            42      0      0      0      0
+  sshl             77      0      0      0      0
+  sshll            17      0      0      0      0
+  sshll2           18      0      0      0      0
+  sshr             63      0      0      0      0
+  ssra             77      0      0      0      0
+  st1            2171    924      0      0      0
+  st3               0    309    633      0      0
+  sub              71      0      0      0      0
+  suqadd           66      0      0      0      0
+  uaba             46      0      0      0      0
+  uabd             73      0      0      0      0
+  uadalp           49      0      0      0      0
+  uaddlp           64      0      0      0      0
+  ucvtf             0      0     69      0      0
+  uhadd            53      0      0      0      0
+  uhsub            65      0      0      0      0
+  umax             66      0      0      0      0
+  umaxp            55      0      0      0      0
+  umin             54      0      0      0      0
+  uminp            72      0      0      0      0
+  uqadd            72      0      0      0      0
+  uqrshl           70      0      0      0      0
+  uqrshrn          22      0      0      0      0
+  uqrshrn2         14      0      0      0      0
+  uqshl           140      0      0      0      0
+  uqshrn           27      0      0      0      0
+  uqshrn2          16      0      0      0      0
+  uqsub            61      0      0      0      0
+  uqxtn            31      0      0      0      0
+  uqxtn2           38      0      0      0      0
+  urecpe           25      0      0      0      0
+  urhadd           48      0      0      0      0
+  urshl            71      0      0      0      0
+  urshr            60      0      0      0      0
+  ursqrte          16      0      0      0      0
+  ursra            55      0      0      0      0
+  ushl             66      0      0      0      0
+  ushll            12      0      0      0      0
+  ushll2           24      0      0      0      0
+  ushr             51      0      0      0      0
+  usqadd           65      0      0      0      0
+  usra             54      0      0      0      0
+  xtn              29      0      0      0      0
+  xtn2             24      0      0      0      0
+
+lean faults (v2 raises an Exception, qemu executes), one example per mnemonic:
+  bfcvtn     0ea16852 bfcvtn v18.4h, v2.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_(q=0_u=0_size=2_opcode=22)_—_architecturally_UNDEFINED
+  bfcvtn2    4ea16b2e bfcvtn2 v14.8h, v25.4s                   exc:unsupported_AdvSIMD:_simdTwoRegMisc_(q=1_u=0_size=2_opcode=22)_—_architecturally_UNDEFINED
+  fabd       6ea5d4e8 fabd v8.4s, v7.4s, v5.4s                 exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFDOT_(q=1_u=1_size=2_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  facge      2e2fec06 facge v6.2s, v0.2s, v15.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGE_(q=0_u=1_size=0_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  facgt      2ea5ec82 facgt v2.2s, v4.2s, v5.2s                exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGT_(q=0_u=1_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fadd       4e27d62c fadd v12.4s, v17.4s, v7.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADD_(q=1_u=0_size=0_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  faddp      2e32d7cd faddp v13.2s, v30.2s, v18.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADDP_(q=0_u=1_size=0_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmeq      4e3de511 fcmeq v17.4s, v8.4s, v29.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMEQ_(q=1_u=0_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmge      2e20e43a fcmge v26.2s, v1.2s, v0.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGE_(q=0_u=1_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmgt      6ee2e7c2 fcmgt v2.2d, v30.2d, v2.2d               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGT_(q=1_u=1_size=3_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmle      6ea0da4b fcmle v11.4s, v18.4s, #0.0               exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLE_(q=1_u=1_size=2_opcode=13)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmlt      4ee0ebeb fcmlt v11.2d, v31.2d, #0.0               exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLT_(q=1_u=0_size=3_opcode=14)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtas     4e21c999 fcvtas v25.4s, v12.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAS_(q=1_u=0_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtau     2e21cb48 fcvtau v8.2s, v26.2s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAU_(q=0_u=1_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtl      0e217939 fcvtl v25.4s, v9.4h                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTL_(q=0_u=0_size=0_opcode=23)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtl2     4e21793c fcvtl2 v28.4s, v9.8h                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTL_(q=1_u=0_size=0_opcode=23)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtms     4e21bb65 fcvtms v5.4s, v27.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMS_(q=1_u=0_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtmu     6e21ba59 fcvtmu v25.4s, v18.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMU_(q=1_u=1_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtn      0e2168f6 fcvtn v22.4h, v7.4s                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTN_(q=0_u=0_size=0_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtn2     4e216b47 fcvtn2 v7.8h, v26.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTN_(q=1_u=0_size=0_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtns     4e61a8f7 fcvtns v23.2d, v7.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNS_(q=1_u=0_size=1_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtnu     6e61ab72 fcvtnu v18.2d, v27.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNU_(q=1_u=1_size=1_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtps     4ee1a85f fcvtps v31.2d, v2.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPS_(q=1_u=0_size=3_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtpu     6ee1abbc fcvtpu v28.2d, v29.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPU_(q=1_u=1_size=3_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtxn     2e616a28 fcvtxn v8.2s, v17.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_(q=0_u=1_size=1_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtxn2    6e616be7 fcvtxn2 v7.4s, v31.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_(q=1_u=1_size=1_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     4f37fe2e fcvtzs v14.4s, v17.4s, #9                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_FCVTZS_(q=1_u=0_immh=6_immb=7_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     6f28fd34 fcvtzu v20.4s, v9.4s, #24                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_FCVTZU_(q=1_u=1_immh=5_immb=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fdiv       6e26fe1a fdiv v26.4s, v16.4s, v6.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FDIV_(q=1_u=1_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmax       4e79f54d fmax v13.2d, v10.2d, v25.2d              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAX_(q=1_u=0_size=1_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnm     4e31c7d4 fmaxnm v20.4s, v30.4s, v17.4s            exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNM_(q=1_u=0_size=0_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnmp    6e61c4e0 fmaxnmp v0.2d, v7.2d, v1.2d              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNMP_(q=1_u=1_size=1_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxp      6e23f5f4 fmaxp v20.4s, v15.4s, v3.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXP_(q=1_u=1_size=0_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmin       0ea5f59f fmin v31.2s, v12.2s, v5.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMIN_(q=0_u=0_size=2_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminnm     0ea3c7a8 fminnm v8.2s, v29.2s, v3.2s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNM_(q=0_u=0_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminnmp    2ebfc525 fminnmp v5.2s, v9.2s, v31.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNMP_(q=0_u=1_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminp      2eb2f693 fminp v19.2s, v20.2s, v18.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINP_(q=0_u=1_size=2_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmla       4e75cdc2 fmla v2.2d, v14.2d, v21.2d               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLA_(q=1_u=0_size=1_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlal      4e3dedfb fmlal v27.4s, v15.4h, v29.4h             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLSL2_(q=1_u=0_size=0_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlal2     2e34ceba fmlal2 v26.2s, v21.2h, v20.2h            exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS_(q=0_u=1_size=0_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmls       0eaccfc2 fmls v2.2s, v30.2s, v12.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLS_(q=0_u=0_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlsl      0ea5efaf fmlsl v15.2s, v29.2h, v5.2h              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLSL2_(q=0_u=0_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlsl2     6ea2cd58 fmlsl2 v24.4s, v10.4h, v2.4h             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS_(q=1_u=1_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmov       0f04feb7 fmov v23.4h, #-5.25000000                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_FMOV_FP16_(q=0_op=0_cmode=1111_o2=1)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmul       6e3bdebd fmul v29.4s, v21.4s, v27.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMUL_(q=1_u=1_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmulx      4e22dc7b fmulx v27.4s, v3.4s, v2.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMULX_(q=1_u=0_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frecpe     4ea1da2a frecpe v10.4s, v17.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRECPE_(q=1_u=0_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frecps     0e29fed7 frecps v23.2s, v22.2s, v9.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRECPS_(q=0_u=0_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint32x   2e21eb9e frint32x v30.2s, v28.2s                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32X_(q=0_u=1_size=0_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint32z   4e61e91b frint32z v27.2d, v8.2d                   exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32Z_(q=1_u=0_size=1_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint64x   6e61f978 frint64x v24.2d, v11.2d                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64X_(q=1_u=1_size=1_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint64z   4e21f96d frint64z v13.4s, v11.4s                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64Z_(q=1_u=0_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frinta     6e618906 frinta v6.2d, v8.2d                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTA_(q=1_u=1_size=1_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frinti     6ee19aad frinti v13.2d, v21.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTI_(q=1_u=1_size=3_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintm     4e619a8e frintm v14.2d, v20.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTM_(q=1_u=0_size=1_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintn     4e21890f frintn v15.4s, v8.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTN_(q=1_u=0_size=0_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintp     4ea189d0 frintp v16.4s, v14.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTP_(q=1_u=0_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintx     2e219af9 frintx v25.2s, v23.2s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTX_(q=0_u=1_size=0_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintz     0ea19bb3 frintz v19.2s, v29.2s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTZ_(q=0_u=0_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frsqrte    6ee1dbcc frsqrte v12.2d, v30.2d                   exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRSQRTE_(q=1_u=1_size=3_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frsqrts    0ebefdd5 frsqrts v21.2s, v14.2s, v30.2s           exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRSQRTS_(q=0_u=0_size=2_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fsqrt      6ee1f885 fsqrt v5.2d, v4.2d                       exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FSQRT_(q=1_u=1_size=3_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fsub       0eb7d5f8 fsub v24.2s, v15.2s, v23.2s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FSUB_(q=0_u=0_size=2_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      4f14e7e8 scvtf v8.8h, v31.8h, #12                 exc:unsupported_AdvSIMD:_simdImmShift_(q=1_u=0_immh=2_immb=4_opcode=28)_—_architecturally_UNDEFINED
+  st3        0d9f3f37 st3 { v23.b, v24.b, v25.b }[7], [x25], #3 exc:unsupported_AdvSIMD:_st1SinglePost_(q=0_opcode=1_S=1_size=3)_—_multi-register_ST2-ST4_single-structure_or_architecturally_UNDEFINED_not_modeled_in
+  ucvtf      6f27e4df ucvtf v31.4s, v6.4s, #25                 exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_UCVTF_(q=1_u=1_immh=4_immb=7_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+
+## unicorn: both_fault 11127, lean_faults 2613, match 26260
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdImmShift_                       uc:Unhandled_CPU_excep   3344
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_st1SinglePost_                      uc:Unhandled_CPU_excep   1988
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep   1876
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_                      uc:Unhandled_CPU_excep    887
+  st1              exc:permission_fault                                         uc:Write_to_write-prot    607
+  ld1              exc:permission_fault                                         uc:Read_from_non-reada    320
+  st1              exc:permission_fault                                         uc:Invalid_memory_writ    317
+  ld1              exc:permission_fault                                         uc:Invalid_memory_read    298
+  st3              exc:unsupported_AdvSIMD:_st1SinglePost_                      uc:Write_to_write-prot    213
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdImmShift_modified-immediate_    uc:Unhandled_CPU_excep    158
+  st3              exc:unsupported_AdvSIMD:_st1SinglePost_                      uc:Invalid_memory_writ     96
+  ld1r             exc:permission_fault                                         uc:Invalid_memory_read     85
+  ld1r             exc:permission_fault                                         uc:Read_from_non-reada     84
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMEQ_     uc:Unhandled_CPU_excep     41
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLS uc:Unhandled_CPU_excep     36
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS uc:Unhandled_CPU_excep     34
+  fscale           exc:unsupported_AdvSIMD:_simdThreeSame_                      uc:Unhandled_CPU_excep     29
+  famin            exc:unsupported_AdvSIMD:_simdThreeSame_                      uc:Unhandled_CPU_excep     25
+  famax            exc:unsupported_AdvSIMD:_simdThreeSame_                      uc:Unhandled_CPU_excep     19
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_    uc:Unhandled_CPU_excep     17
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGT_      uc:Unhandled_CPU_excep     15
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTN_    uc:Unhandled_CPU_excep     15
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FSUB_       uc:Unhandled_CPU_excep     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FDIV_       uc:Unhandled_CPU_excep     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64Z_  uc:Unhandled_CPU_excep     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTA_    uc:Unhandled_CPU_excep     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPS_    uc:Unhandled_CPU_excep     14
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXP_      uc:Unhandled_CPU_excep     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGE_      uc:Unhandled_CPU_excep     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAX_       uc:Unhandled_CPU_excep     13
+  bf1cvtl2         exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     13
+  bf2cvtl          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     13
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNMP_    uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGT_      uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FSQRT_     uc:Unhandled_CPU_excep     12
+  f2cvtl2          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTZ_    uc:Unhandled_CPU_excep     12
+  bf2cvtl2         exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTM_    uc:Unhandled_CPU_excep     12
+  bf1cvtl          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_UCVTF_     uc:Unhandled_CPU_excep     12
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMIN_       uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLA_       uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMULX_      uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNM_     uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTI_    uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMU_    uc:Unhandled_CPU_excep     11
+  f1cvtl           exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     11
+  f2cvtl           exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32Z_  uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRSQRTE_   uc:Unhandled_CPU_excep     11
+  f1cvtl2          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAU_    uc:Unhandled_CPU_excep     11
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFDOT_      uc:Unhandled_CPU_excep     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTZS_    uc:Unhandled_CPU_excep     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAS_    uc:Unhandled_CPU_excep     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_SCVTF_     uc:Unhandled_CPU_excep     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMGE_     uc:Unhandled_CPU_excep     10
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLS_       uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINP_      uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMEQ_      uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNMP_    uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRSQRTS_    uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNM_     uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADD_       uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLT_     uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPU_    uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRECPE_    uc:Unhandled_CPU_excep      9
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTZU_    uc:Unhandled_CPU_excep      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMS_    uc:Unhandled_CPU_excep      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTX_    uc:Unhandled_CPU_excep      8
+  bfcvtn           exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNS_    uc:Unhandled_CPU_excep      8
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMUL_       uc:Unhandled_CPU_excep      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADDP_      uc:Unhandled_CPU_excep      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGE_      uc:Unhandled_CPU_excep      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32X_  uc:Unhandled_CPU_excep      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64X_  uc:Unhandled_CPU_excep      7
+  bfcvtn2          exc:unsupported_AdvSIMD:_simdTwoRegMisc_                     uc:Unhandled_CPU_excep      7
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRECPS_     uc:Unhandled_CPU_excep      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLE_     uc:Unhandled_CPU_excep      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNU_    uc:Unhandled_CPU_excep      6
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTP_    uc:Unhandled_CPU_excep      4
+  ?(llvm: invalid) exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMGT_     uc:Unhandled_CPU_excep      4
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0   8924      3      0      0
+  abs              66      0      0      0      0
+  add              73      0      0      0      0
+  addp             63      0      0      0      0
+  aesd           1212      0      0      0      0
+  aese           1304      0      0      0      0
+  aesimc         1259      0      0      0      0
+  aesmc          1225      0      0      0      0
+  and              21      0      0      0      0
+  bcax           2464      0      0      0      0
+  bf1cvtl           0     12      0      0      0
+  bf1cvtl2          0     13      0      0      0
+  bf2cvtl           0     13      0      0      0
+  bf2cvtl2          0     12      0      0      0
+  bfcvtn            0      8      0      0      0
+  bfcvtn2           0      7      0      0      0
+  bic              46      0      0      0      0
+  bif              27      0      0      0      0
+  bit              18      0      0      0      0
+  bsl              14      0      0      0      0
+  cls              51      0      0      0      0
+  clz              60      0      0      0      0
+  cmeq            142      0      0      0      0
+  cmge            136      0      0      0      0
+  cmgt            121      0      0      0      0
+  cmhi             65      0      0      0      0
+  cmhs             60      0      0      0      0
+  cmle             77      0      0      0      0
+  cmlt             79      0      0      0      0
+  cmtst            58      0      0      0      0
+  cnt              17      0      0      0      0
+  eor              25      0      0      0      0
+  eor3           2536      0      0      0      0
+  f1cvtl            0     11      0      0      0
+  f1cvtl2           0     11      0      0      0
+  f2cvtl            0     11      0      0      0
+  f2cvtl2           0     12      0      0      0
+  fabd              0      0     32      0      0
+  fabs             19      0      0      0      0
+  facge             0      0     22      0      0
+  facgt             0      0     27      0      0
+  fadd              0      0     35      0      0
+  faddp             0      0     27      0      0
+  famax             0     19      0      0      0
+  famin             0     25      0      0      0
+  fcmeq             0      0     67      0      0
+  fcmge             0      0     63      0      0
+  fcmgt             0      0     62      0      0
+  fcmle             0      0     36      0      0
+  fcmlt             0      0     30      0      0
+  fcvtas            0      0     30      0      0
+  fcvtau            0      0     29      0      0
+  fcvtl             0      0     16      0      0
+  fcvtl2            0      0     18      0      0
+  fcvtms            0      0     31      0      0
+  fcvtmu            0      0     32      0      0
+  fcvtn             0      0     25      0      0
+  fcvtn2            0      0     13      0      0
+  fcvtns            0      0     27      0      0
+  fcvtnu            0      0     28      0      0
+  fcvtps            0      0     32      0      0
+  fcvtpu            0      0     25      0      0
+  fcvtxn            0      0     10      0      0
+  fcvtxn2           0      0      9      0      0
+  fcvtzs            0      0     85      0      0
+  fcvtzu            0      0     84      0      0
+  fdiv              0      0     43      0      0
+  fmax              0      0     29      0      0
+  fmaxnm            0      0     20      0      0
+  fmaxnmp           0      0     27      0      0
+  fmaxp             0      0     21      0      0
+  fmin              0      0     25      0      0
+  fminnm            0      0     20      0      0
+  fminnmp           0      0     25      0      0
+  fminp             0      0     28      0      0
+  fmla              0      0     31      0      0
+  fmlal             0      0     23      0      0
+  fmlal2            0      0     24      0      0
+  fmls              0      0     31      0      0
+  fmlsl             0      0     20      0      0
+  fmlsl2            0      0     28      0      0
+  fmov             11      0      3      0      0
+  fmul              0      0     26      0      0
+  fmulx             0      0     23      0      0
+  fneg             28      0      0      0      0
+  frecpe            0      0     25      0      0
+  frecps            0      0     28      0      0
+  frint32x          0      0     28      0      0
+  frint32z          0      0     32      0      0
+  frint64x          0      0     25      0      0
+  frint64z          0      0     26      0      0
+  frinta            0      0     26      0      0
+  frinti            0      0     35      0      0
+  frintm            0      0     24      0      0
+  frintn            0      0     28      0      0
+  frintp            0      0     34      0      0
+  frintx            0      0     38      0      0
+  frintz            0      0     28      0      0
+  frsqrte           0      0     23      0      0
+  frsqrts           0      0     27      0      0
+  fscale            0     29      0      0      0
+  fsqrt             0      0     22      0      0
+  fsub              0      0     36      0      0
+  ld1            2501    618      0      0      0
+  ld1r            685    169      2      0      0
+  mla              68      0      0      0      0
+  mls              69      0      0      0      0
+  mov               1      0      0      0      0
+  movi             45      0      0      0      0
+  mul              54      0      0      0      0
+  mvn              18      0      0      0      0
+  mvni             38      0      0      0      0
+  neg              83      0      0      0      0
+  orn              17      0      0      0      0
+  orr              49      0      0      0      0
+  pmul             26      0      0      0      0
+  pmull          2498      0      0      0      0
+  pmull2         2502      0      0      0      0
+  rbit             16      0      0      0      0
+  rev16            28      0      0      0      0
+  rev32            31      0      0      0      0
+  rev64            41      0      0      0      0
+  rshrn            17      0      0      0      0
+  rshrn2           15      0      0      0      0
+  saba             58      0      0      0      0
+  sabd             47      0      0      0      0
+  sadalp           71      0      0      0      0
+  saddlp           60      0      0      0      0
+  scvtf             0      0     79      0      0
+  shadd            62      0      0      0      0
+  shl              49      0      0      0      0
+  shll             39      0      0      0      0
+  shll2            26      0      0      0      0
+  shrn             15      0      0      0      0
+  shrn2            11      0      0      0      0
+  shsub            60      0      0      0      0
+  sli              57      0      0      0      0
+  smax             53      0      0      0      0
+  smaxp            67      0      0      0      0
+  smin             62      0      0      0      0
+  sminp            55      0      0      0      0
+  sqabs            64      0      0      0      0
+  sqadd            78      0      0      0      0
+  sqdmulh          43      0      0      0      0
+  sqneg            70      0      0      0      0
+  sqrdmulh         35      0      0      0      0
+  sqrshl           71      0      0      0      0
+  sqrshrn          19      0      0      0      0
+  sqrshrn2         26      0      0      0      0
+  sqrshrun         20      0      0      0      0
+  sqrshrun2        18      0      0      0      0
+  sqshl           122      0      0      0      0
+  sqshlu           46      0      0      0      0
+  sqshrn           24      0      0      0      0
+  sqshrn2          17      0      0      0      0
+  sqshrun          16      0      0      0      0
+  sqshrun2         21      0      0      0      0
+  sqsub            67      0      0      0      0
+  sqxtn            31      0      0      0      0
+  sqxtn2           25      0      0      0      0
+  sqxtun           28      0      0      0      0
+  sqxtun2          30      0      0      0      0
+  srhadd           55      0      0      0      0
+  sri              49      0      0      0      0
+  srshl            67      0      0      0      0
+  srshr            57      0      0      0      0
+  srsra            42      0      0      0      0
+  sshl             77      0      0      0      0
+  sshll            17      0      0      0      0
+  sshll2           18      0      0      0      0
+  sshr             63      0      0      0      0
+  ssra             77      0      0      0      0
+  st1            2171    924      0      0      0
+  st3               0    309    633      0      0
+  sub              71      0      0      0      0
+  suqadd           66      0      0      0      0
+  uaba             46      0      0      0      0
+  uabd             73      0      0      0      0
+  uadalp           49      0      0      0      0
+  uaddlp           64      0      0      0      0
+  ucvtf             0      0     69      0      0
+  uhadd            53      0      0      0      0
+  uhsub            65      0      0      0      0
+  umax             66      0      0      0      0
+  umaxp            55      0      0      0      0
+  umin             54      0      0      0      0
+  uminp            72      0      0      0      0
+  uqadd            72      0      0      0      0
+  uqrshl           70      0      0      0      0
+  uqrshrn          22      0      0      0      0
+  uqrshrn2         14      0      0      0      0
+  uqshl           140      0      0      0      0
+  uqshrn           27      0      0      0      0
+  uqshrn2          16      0      0      0      0
+  uqsub            61      0      0      0      0
+  uqxtn            31      0      0      0      0
+  uqxtn2           38      0      0      0      0
+  urecpe           25      0      0      0      0
+  urhadd           48      0      0      0      0
+  urshl            71      0      0      0      0
+  urshr            60      0      0      0      0
+  ursqrte          16      0      0      0      0
+  ursra            55      0      0      0      0
+  ushl             66      0      0      0      0
+  ushll            12      0      0      0      0
+  ushll2           24      0      0      0      0
+  ushr             51      0      0      0      0
+  usqadd           65      0      0      0      0
+  usra             54      0      0      0      0
+  xtn              29      0      0      0      0
+  xtn2             24      0      0      0      0
+
+lean faults (v2 raises an Exception, unicorn executes), one example per mnemonic:
+  ?          6f06fd51 ?                                        exc:unsupported_AdvSIMD:_simdImmShift_modified-immediate_(q=1_op=1_cmode=15_o2=1)_—_architecturally_UNDEFINED
+  fabd       6ea5d4e8 fabd v8.4s, v7.4s, v5.4s                 exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFDOT_(q=1_u=1_size=2_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  facge      2e2fec06 facge v6.2s, v0.2s, v15.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGE_(q=0_u=1_size=0_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  facgt      2ea5ec82 facgt v2.2s, v4.2s, v5.2s                exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FACGT_(q=0_u=1_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fadd       4e27d62c fadd v12.4s, v17.4s, v7.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADD_(q=1_u=0_size=0_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  faddp      2e32d7cd faddp v13.2s, v30.2s, v18.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FADDP_(q=0_u=1_size=0_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmeq      4e3de511 fcmeq v17.4s, v8.4s, v29.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMEQ_(q=1_u=0_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmge      2e20e43a fcmge v26.2s, v1.2s, v0.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGE_(q=0_u=1_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmgt      6ee2e7c2 fcmgt v2.2d, v30.2d, v2.2d               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FCMGT_(q=1_u=1_size=3_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmle      6ea0da4b fcmle v11.4s, v18.4s, #0.0               exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLE_(q=1_u=1_size=2_opcode=13)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcmlt      4ee0ebeb fcmlt v11.2d, v31.2d, #0.0               exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCMLT_(q=1_u=0_size=3_opcode=14)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtas     4e21c999 fcvtas v25.4s, v12.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAS_(q=1_u=0_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtau     2e21cb48 fcvtau v8.2s, v26.2s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTAU_(q=0_u=1_size=0_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtl      0e217939 fcvtl v25.4s, v9.4h                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTL_(q=0_u=0_size=0_opcode=23)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtl2     4e21793c fcvtl2 v28.4s, v9.8h                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTL_(q=1_u=0_size=0_opcode=23)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtms     4e21bb65 fcvtms v5.4s, v27.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMS_(q=1_u=0_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtmu     6e21ba59 fcvtmu v25.4s, v18.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTMU_(q=1_u=1_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtn      0e2168f6 fcvtn v22.4h, v7.4s                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTN_(q=0_u=0_size=0_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtn2     4e216b47 fcvtn2 v7.8h, v26.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTN_(q=1_u=0_size=0_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtns     4e61a8f7 fcvtns v23.2d, v7.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNS_(q=1_u=0_size=1_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtnu     6e61ab72 fcvtnu v18.2d, v27.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTNU_(q=1_u=1_size=1_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtps     4ee1a85f fcvtps v31.2d, v2.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPS_(q=1_u=0_size=3_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtpu     6ee1abbc fcvtpu v28.2d, v29.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTPU_(q=1_u=1_size=3_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtxn     2e616a28 fcvtxn v8.2s, v17.2d                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_(q=0_u=1_size=1_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtxn2    6e616be7 fcvtxn2 v7.4s, v31.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FCVTXN_(q=1_u=1_size=1_opcode=22)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     4f37fe2e fcvtzs v14.4s, v17.4s, #9                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_FCVTZS_(q=1_u=0_immh=6_immb=7_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     6f28fd34 fcvtzu v20.4s, v9.4s, #24                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_FCVTZU_(q=1_u=1_immh=5_immb=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fdiv       6e26fe1a fdiv v26.4s, v16.4s, v6.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FDIV_(q=1_u=1_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmax       4e79f54d fmax v13.2d, v10.2d, v25.2d              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAX_(q=1_u=0_size=1_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnm     4e31c7d4 fmaxnm v20.4s, v30.4s, v17.4s            exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNM_(q=1_u=0_size=0_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnmp    6e61c4e0 fmaxnmp v0.2d, v7.2d, v1.2d              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXNMP_(q=1_u=1_size=1_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmaxp      6e23f5f4 fmaxp v20.4s, v15.4s, v3.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMAXP_(q=1_u=1_size=0_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmin       0ea5f59f fmin v31.2s, v12.2s, v5.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMIN_(q=0_u=0_size=2_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminnm     0ea3c7a8 fminnm v8.2s, v29.2s, v3.2s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNM_(q=0_u=0_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminnmp    2ebfc525 fminnmp v5.2s, v9.2s, v31.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINNMP_(q=0_u=1_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fminp      2eb2f693 fminp v19.2s, v20.2s, v18.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMINP_(q=0_u=1_size=2_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmla       4e75cdc2 fmla v2.2d, v14.2d, v21.2d               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLA_(q=1_u=0_size=1_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlal      4e3dedfb fmlal v27.4s, v15.4h, v29.4h             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLSL2_(q=1_u=0_size=0_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlal2     2e34ceba fmlal2 v26.2s, v21.2h, v20.2h            exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS_(q=0_u=1_size=0_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmls       0eaccfc2 fmls v2.2s, v30.2s, v12.2s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLS_(q=0_u=0_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlsl      0ea5efaf fmlsl v15.2s, v29.2h, v5.2h              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMLAL2/FMLSL2_(q=0_u=0_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmlsl2     6ea2cd58 fmlsl2 v24.4s, v10.4h, v2.4h             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_BFMLA/BFMLS_(q=1_u=1_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmov       0f04feb7 fmov v23.4h, #-5.25000000                exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_FMOV_FP16_(q=0_op=0_cmode=1111_o2=1)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmul       6e3bdebd fmul v29.4s, v21.4s, v27.4s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMUL_(q=1_u=1_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fmulx      4e22dc7b fmulx v27.4s, v3.4s, v2.4s               exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FMULX_(q=1_u=0_size=0_opcode=27)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frecpe     4ea1da2a frecpe v10.4s, v17.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRECPE_(q=1_u=0_size=2_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frecps     0e29fed7 frecps v23.2s, v22.2s, v9.2s             exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRECPS_(q=0_u=0_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint32x   2e21eb9e frint32x v30.2s, v28.2s                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32X_(q=0_u=1_size=0_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint32z   4e61e91b frint32z v27.2d, v8.2d                   exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT32Z_(q=1_u=0_size=1_opcode=30)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint64x   6e61f978 frint64x v24.2d, v11.2d                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64X_(q=1_u=1_size=1_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frint64z   4e21f96d frint64z v13.4s, v11.4s                  exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINT64Z_(q=1_u=0_size=0_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frinta     6e618906 frinta v6.2d, v8.2d                      exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTA_(q=1_u=1_size=1_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frinti     6ee19aad frinti v13.2d, v21.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTI_(q=1_u=1_size=3_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintm     4e619a8e frintm v14.2d, v20.2d                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTM_(q=1_u=0_size=1_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintn     4e21890f frintn v15.4s, v8.4s                     exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTN_(q=1_u=0_size=0_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintp     4ea189d0 frintp v16.4s, v14.4s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTP_(q=1_u=0_size=2_opcode=24)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintx     2e219af9 frintx v25.2s, v23.2s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTX_(q=0_u=1_size=0_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frintz     0ea19bb3 frintz v19.2s, v29.2s                    exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRINTZ_(q=0_u=0_size=2_opcode=25)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frsqrte    6ee1dbcc frsqrte v12.2d, v30.2d                   exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FRSQRTE_(q=1_u=1_size=3_opcode=29)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  frsqrts    0ebefdd5 frsqrts v21.2s, v14.2s, v30.2s           exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FRSQRTS_(q=0_u=0_size=2_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fsqrt      6ee1f885 fsqrt v5.2d, v4.2d                       exc:unsupported_AdvSIMD:_simdTwoRegMisc_vector-FP_FSQRT_(q=1_u=1_size=3_opcode=31)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  fsub       0eb7d5f8 fsub v24.2s, v15.2s, v23.2s              exc:unsupported_AdvSIMD:_simdThreeSame_vector-FP_FSUB_(q=0_u=0_size=2_opcode=26)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+  ld1r       4d40cc60 ld1r { v0.2d }, [x3]                     exc:permission_fault
+  scvtf      4f14e7e8 scvtf v8.8h, v31.8h, #12                 exc:unsupported_AdvSIMD:_simdImmShift_(q=1_u=0_immh=2_immb=4_opcode=28)_—_architecturally_UNDEFINED
+  st3        0d9f3f37 st3 { v23.b, v24.b, v25.b }[7], [x25], #3 exc:unsupported_AdvSIMD:_st1SinglePost_(q=0_opcode=1_S=1_size=3)_—_multi-register_ST2-ST4_single-structure_or_architecturally_UNDEFINED_not_modeled_in
+  ucvtf      6f27e4df ucvtf v31.4s, v6.4s, #25                 exc:unsupported_AdvSIMD:_simdImmShift_vector-FP_fixed-point_UCVTF_(q=1_u=1_immh=4_immb=7_opcode=28)_—_vector_FP_not_modeled_in_Arm64/Trusted/ISA
+
+## qemu vs unicorn: both_fault 11112, fault-differs 20, match 28868
+  fault-differs ? e.g. 6f06fd51 ?: qemu sig:4:300000800 / unicorn ok
+  fault-differs bfcvtn e.g. 0ea16852 bfcvtn v18.4h, v2.4s: qemu ok / unicorn uc:Unhandled_CPU_exception_(UC_ERR_EXCEPTION)
+  fault-differs bfcvtn2 e.g. 4ea16b2e bfcvtn2 v14.8h, v25.4s: qemu ok / unicorn uc:Unhandled_CPU_exception_(UC_ERR_EXCEPTION)
+  fault-differs ld1r e.g. 4d40cc60 ld1r { v0.2d }, [x3]: qemu sig:11:7e0001000 / unicorn ok

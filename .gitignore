@@ -2,3 +2,4 @@
 dryrun/log.txt
 code-verification/
 tools/rust-obj2lean/work/
+v2-work/difftest/qemu/runner

@@ -1,0 +1,74 @@
+# difftest run: ext=simdLane cases=20000 seed=1 spec=simd backends=qemu,unicorn cpu=max
+
+## qemu: both_fault 4592, match 15408
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  st2              exc:permission_fault                                         SIGSEGV                   730
+  st4              exc:permission_fault                                         SIGSEGV                   717
+  ld4r             exc:permission_fault                                         SIGSEGV                   528
+  ld3              exc:permission_fault                                         SIGSEGV                   518
+  ld2r             exc:permission_fault                                         SIGSEGV                   515
+  ld3r             exc:permission_fault                                         SIGSEGV                   511
+  ld2              exc:permission_fault                                         SIGSEGV                   484
+  ld4              exc:permission_fault                                         SIGSEGV                   466
+  st3              exc:permission_fault                                         SIGSEGV                   123
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ld2            1911    484      0      0      0
+  ld2r           2012    515      0      0      0
+  ld3            1883    518      0      0      0
+  ld3r           2073    511      0      0      0
+  ld4            1880    466      0      0      0
+  ld4r           2071    528      0      0      0
+  st2            1652    730      0      0      0
+  st3             258    123      0      0      0
+  st4            1668    717      0      0      0
+
+## unicorn: both_fault 4553, lean_faults 39, match 15408
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  st4              exc:permission_fault                                         uc:Write_to_write-prot    506
+  st2              exc:permission_fault                                         uc:Write_to_write-prot    495
+  ld4r             exc:permission_fault                                         uc:Invalid_memory_read    268
+  ld2r             exc:permission_fault                                         uc:Invalid_memory_read    267
+  ld3r             exc:permission_fault                                         uc:Invalid_memory_read    262
+  ld4r             exc:permission_fault                                         uc:Read_from_non-reada    257
+  ld3              exc:permission_fault                                         uc:Invalid_memory_read    256
+  ld3              exc:permission_fault                                         uc:Read_from_non-reada    255
+  ld2              exc:permission_fault                                         uc:Invalid_memory_read    251
+  ld3r             exc:permission_fault                                         uc:Read_from_non-reada    242
+  ld2r             exc:permission_fault                                         uc:Read_from_non-reada    240
+  st2              exc:permission_fault                                         uc:Invalid_memory_writ    235
+  ld4              exc:permission_fault                                         uc:Invalid_memory_read    233
+  ld2              exc:permission_fault                                         uc:Read_from_non-reada    227
+  ld4              exc:permission_fault                                         uc:Read_from_non-reada    225
+  st4              exc:permission_fault                                         uc:Invalid_memory_writ    211
+  st3              exc:permission_fault                                         uc:Write_to_write-prot     81
+  st3              exc:permission_fault                                         uc:Invalid_memory_writ     42
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ld2            1911    478      6      0      0
+  ld2r           2012    507      8      0      0
+  ld3            1883    511      7      0      0
+  ld3r           2073    504      7      0      0
+  ld4            1880    458      8      0      0
+  ld4r           2071    525      3      0      0
+  st2            1652    730      0      0      0
+  st3             258    123      0      0      0
+  st4            1668    717      0      0      0
+
+lean faults (v2 raises an Exception, unicorn executes), one example per mnemonic:
+  ld2        4dee502e ld2 { v14.h, v15.h }[6], [x1], x14       exc:permission_fault
+  ld2r       0dffcca3 ld2r { v3.1d, v4.1d }, [x5], #16         exc:permission_fault
+  ld3        0dd16079 ld3 { v25.h, v26.h, v27.h }[0], [x3], x17 exc:permission_fault
+  ld3r       4dceea61 ld3r { v1.4s, v2.4s, v3.4s }, [x19], x14 exc:permission_fault
+  ld4        0de6a18b ld4 { v11.s, v12.s, v13.s, v14.s }[0], [x12], x6 exc:permission_fault
+  ld4r       4dfeed82 ld4r { v2.2d, v3.2d, v4.2d, v5.2d }, [x12], x30 exc:permission_fault
+
+## qemu vs unicorn: both_fault 4553, fault-differs 39, match 15408
+  fault-differs ld2 e.g. 4dee502e ld2 { v14.h, v15.h }[6], [x1], x14: qemu sig:11:7e0001000 / unicorn ok
+  fault-differs ld2r e.g. 0dffcca3 ld2r { v3.1d, v4.1d }, [x5], #16: qemu sig:11:7e0001000 / unicorn ok
+  fault-differs ld3 e.g. 0dd16079 ld3 { v25.h, v26.h, v27.h }[0], [x3], x17: qemu sig:11:7e0001000 / unicorn ok
+  fault-differs ld3r e.g. 4dceea61 ld3r { v1.4s, v2.4s, v3.4s }, [x19], x14: qemu sig:11:7e0001000 / unicorn ok
+  fault-differs ld4 e.g. 0de6a18b ld4 { v11.s, v12.s, v13.s, v14.s }[0], [x12], x6: qemu sig:11:7e0001000 / unicorn ok
+  fault-differs ld4r e.g. 4dfeed82 ld4r { v2.2d, v3.2d, v4.2d, v5.2d }, [x12], x30: qemu sig:11:7e0001000 / unicorn ok

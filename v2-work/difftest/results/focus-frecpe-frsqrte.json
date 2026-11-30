@@ -1,0 +1,44 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 5,
+ "cpu": "max",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "frecpx": {
+     "match": 6666
+    },
+    "frecpe": {
+     "match": 6668
+    },
+    "frsqrte": {
+     "match": 6666
+    }
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "frecpx": {
+     "match": 6666
+    },
+    "frecpe": {
+     "match": 6668
+    },
+    "frsqrte": {
+     "match": 6666
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 20000
+ }
+}

@@ -1,0 +1,21 @@
+# difftest run: ext=simdScalar cases=20000 seed=5 spec=simd backends=qemu,unicorn cpu=max
+
+## qemu: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  frecpe         6668      0      0      0      0
+  frecpx         6666      0      0      0      0
+  frsqrte        6666      0      0      0      0
+
+## unicorn: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  frecpe         6668      0      0      0      0
+  frecpx         6666      0      0      0      0
+  frsqrte        6666      0      0      0      0
+
+## qemu vs unicorn: match 20000

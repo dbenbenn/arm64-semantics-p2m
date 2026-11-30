@@ -1,0 +1,109 @@
+{
+ "ext": "simdLane",
+ "n": 20000,
+ "seed": 1,
+ "cpu": "max",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "both_fault": 4592,
+    "match": 15408
+   },
+   "by_mnemonic": {
+    "ld3r": {
+     "both_fault": 511,
+     "match": 2073
+    },
+    "ld4r": {
+     "both_fault": 528,
+     "match": 2071
+    },
+    "ld2": {
+     "match": 1911,
+     "both_fault": 484
+    },
+    "ld2r": {
+     "both_fault": 515,
+     "match": 2012
+    },
+    "ld4": {
+     "match": 1880,
+     "both_fault": 466
+    },
+    "ld3": {
+     "match": 1883,
+     "both_fault": 518
+    },
+    "st4": {
+     "match": 1668,
+     "both_fault": 717
+    },
+    "st3": {
+     "match": 258,
+     "both_fault": 123
+    },
+    "st2": {
+     "match": 1652,
+     "both_fault": 730
+    }
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "both_fault": 4553,
+    "match": 15408,
+    "lean_faults": 39
+   },
+   "by_mnemonic": {
+    "ld3r": {
+     "both_fault": 504,
+     "match": 2073,
+     "lean_faults": 7
+    },
+    "ld4r": {
+     "both_fault": 525,
+     "match": 2071,
+     "lean_faults": 3
+    },
+    "ld2": {
+     "match": 1911,
+     "both_fault": 478,
+     "lean_faults": 6
+    },
+    "ld2r": {
+     "both_fault": 507,
+     "match": 2012,
+     "lean_faults": 8
+    },
+    "ld4": {
+     "match": 1880,
+     "both_fault": 458,
+     "lean_faults": 8
+    },
+    "ld3": {
+     "match": 1883,
+     "both_fault": 511,
+     "lean_faults": 7
+    },
+    "st4": {
+     "match": 1668,
+     "both_fault": 717
+    },
+    "st3": {
+     "match": 258,
+     "both_fault": 123
+    },
+    "st2": {
+     "match": 1652,
+     "both_fault": 730
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "both_fault": 4553,
+  "match": 15408,
+  "fault-differs": 39
+ }
+}

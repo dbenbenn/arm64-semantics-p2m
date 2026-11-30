@@ -1,0 +1,542 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "max",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "sqshlu": {
+     "match": 608
+    },
+    "fabd": {
+     "match": 304
+    },
+    "srsra": {
+     "match": 152
+    },
+    "uqshl": {
+     "match": 1216
+    },
+    "ushl": {
+     "match": 151
+    },
+    "sqrshrn": {
+     "match": 456
+    },
+    "sqrshrun": {
+     "match": 451
+    },
+    "uqshrn": {
+     "match": 454
+    },
+    "uqxtn": {
+     "match": 59
+    },
+    "fcmge": {
+     "match": 337
+    },
+    "frsqrts": {
+     "match": 304
+    },
+    "sqdmulh": {
+     "match": 304
+    },
+    "uqsub": {
+     "match": 604
+    },
+    "frecpx": {
+     "match": 45
+    },
+    "ucvtf": {
+     "match": 339
+    },
+    "sqdmull": {
+     "match": 304
+    },
+    "cmhi": {
+     "match": 152
+    },
+    "uqrshl": {
+     "match": 608
+    },
+    "fcvtzs": {
+     "match": 352
+    },
+    "urshl": {
+     "match": 151
+    },
+    "ursra": {
+     "match": 151
+    },
+    "frecps": {
+     "match": 304
+    },
+    "sshl": {
+     "match": 152
+    },
+    "sqdmlsl": {
+     "match": 304
+    },
+    "cmtst": {
+     "match": 152
+    },
+    "sqshl": {
+     "match": 1216
+    },
+    "ssra": {
+     "match": 152
+    },
+    "sqshrun": {
+     "match": 456
+    },
+    "fcmgt": {
+     "match": 331
+    },
+    "fcvtzu": {
+     "match": 345
+    },
+    "sqdmlal": {
+     "match": 304
+    },
+    "sqrshl": {
+     "match": 608
+    },
+    "urshr": {
+     "match": 151
+    },
+    "sshr": {
+     "match": 152
+    },
+    "srshr": {
+     "match": 152
+    },
+    "uqadd": {
+     "match": 608
+    },
+    "sqrdmulh": {
+     "match": 304
+    },
+    "sqsub": {
+     "match": 608
+    },
+    "sqshrn": {
+     "match": 456
+    },
+    "fmulx": {
+     "match": 304
+    },
+    "sqadd": {
+     "match": 608
+    },
+    "fcvtas": {
+     "match": 44
+    },
+    "sqabs": {
+     "match": 70
+    },
+    "scvtf": {
+     "match": 344
+    },
+    "cmeq": {
+     "match": 166
+    },
+    "fcvtms": {
+     "match": 43
+    },
+    "usra": {
+     "match": 151
+    },
+    "fcmlt": {
+     "match": 42
+    },
+    "fcmeq": {
+     "match": 349
+    },
+    "facge": {
+     "match": 304
+    },
+    "sri": {
+     "match": 152
+    },
+    "cmge": {
+     "match": 172
+    },
+    "sli": {
+     "match": 152
+    },
+    "sub": {
+     "match": 152
+    },
+    "srshl": {
+     "match": 152
+    },
+    "uqrshrn": {
+     "match": 456
+    },
+    "sqxtun": {
+     "match": 58
+    },
+    "suqadd": {
+     "match": 87
+    },
+    "cmgt": {
+     "match": 178
+    },
+    "ushr": {
+     "match": 151
+    },
+    "fcmle": {
+     "match": 38
+    },
+    "fmaxnmp": {
+     "match": 39
+    },
+    "fcvtnu": {
+     "match": 38
+    },
+    "add": {
+     "match": 152
+    },
+    "shl": {
+     "match": 152
+    },
+    "cmhs": {
+     "match": 152
+    },
+    "facgt": {
+     "match": 304
+    },
+    "sqxtn": {
+     "match": 53
+    },
+    "usqadd": {
+     "match": 83
+    },
+    "cmlt": {
+     "match": 21
+    },
+    "fcvtpu": {
+     "match": 43
+    },
+    "fminnmp": {
+     "match": 36
+    },
+    "frecpe": {
+     "match": 47
+    },
+    "fcvtau": {
+     "match": 40
+    },
+    "frsqrte": {
+     "match": 33
+    },
+    "fcvtmu": {
+     "match": 41
+    },
+    "fcvtns": {
+     "match": 39
+    },
+    "fmaxp": {
+     "match": 30
+    },
+    "cmle": {
+     "match": 24
+    },
+    "fcvtps": {
+     "match": 38
+    },
+    "faddp": {
+     "match": 40
+    },
+    "fminp": {
+     "match": 36
+    },
+    "sqneg": {
+     "match": 74
+    },
+    "neg": {
+     "match": 21
+    },
+    "abs": {
+     "match": 19
+    },
+    "fcvtxn": {
+     "match": 15
+    }
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "sqshlu": {
+     "match": 608
+    },
+    "fabd": {
+     "match": 304
+    },
+    "srsra": {
+     "match": 152
+    },
+    "uqshl": {
+     "match": 1216
+    },
+    "ushl": {
+     "match": 151
+    },
+    "sqrshrn": {
+     "match": 456
+    },
+    "sqrshrun": {
+     "match": 451
+    },
+    "uqshrn": {
+     "match": 454
+    },
+    "uqxtn": {
+     "match": 59
+    },
+    "fcmge": {
+     "match": 337
+    },
+    "frsqrts": {
+     "match": 304
+    },
+    "sqdmulh": {
+     "match": 304
+    },
+    "uqsub": {
+     "match": 604
+    },
+    "frecpx": {
+     "match": 45
+    },
+    "ucvtf": {
+     "match": 339
+    },
+    "sqdmull": {
+     "match": 304
+    },
+    "cmhi": {
+     "match": 152
+    },
+    "uqrshl": {
+     "match": 608
+    },
+    "fcvtzs": {
+     "match": 352
+    },
+    "urshl": {
+     "match": 151
+    },
+    "ursra": {
+     "match": 151
+    },
+    "frecps": {
+     "match": 304
+    },
+    "sshl": {
+     "match": 152
+    },
+    "sqdmlsl": {
+     "match": 304
+    },
+    "cmtst": {
+     "match": 152
+    },
+    "sqshl": {
+     "match": 1216
+    },
+    "ssra": {
+     "match": 152
+    },
+    "sqshrun": {
+     "match": 456
+    },
+    "fcmgt": {
+     "match": 331
+    },
+    "fcvtzu": {
+     "match": 345
+    },
+    "sqdmlal": {
+     "match": 304
+    },
+    "sqrshl": {
+     "match": 608
+    },
+    "urshr": {
+     "match": 151
+    },
+    "sshr": {
+     "match": 152
+    },
+    "srshr": {
+     "match": 152
+    },
+    "uqadd": {
+     "match": 608
+    },
+    "sqrdmulh": {
+     "match": 304
+    },
+    "sqsub": {
+     "match": 608
+    },
+    "sqshrn": {
+     "match": 456
+    },
+    "fmulx": {
+     "match": 304
+    },
+    "sqadd": {
+     "match": 608
+    },
+    "fcvtas": {
+     "match": 44
+    },
+    "sqabs": {
+     "match": 70
+    },
+    "scvtf": {
+     "match": 344
+    },
+    "cmeq": {
+     "match": 166
+    },
+    "fcvtms": {
+     "match": 43
+    },
+    "usra": {
+     "match": 151
+    },
+    "fcmlt": {
+     "match": 42
+    },
+    "fcmeq": {
+     "match": 349
+    },
+    "facge": {
+     "match": 304
+    },
+    "sri": {
+     "match": 152
+    },
+    "cmge": {
+     "match": 172
+    },
+    "sli": {
+     "match": 152
+    },
+    "sub": {
+     "match": 152
+    },
+    "srshl": {
+     "match": 152
+    },
+    "uqrshrn": {
+     "match": 456
+    },
+    "sqxtun": {
+     "match": 58
+    },
+    "suqadd": {
+     "match": 87
+    },
+    "cmgt": {
+     "match": 178
+    },
+    "ushr": {
+     "match": 151
+    },
+    "fcmle": {
+     "match": 38
+    },
+    "fmaxnmp": {
+     "match": 39
+    },
+    "fcvtnu": {
+     "match": 38
+    },
+    "add": {
+     "match": 152
+    },
+    "shl": {
+     "match": 152
+    },
+    "cmhs": {
+     "match": 152
+    },
+    "facgt": {
+     "match": 304
+    },
+    "sqxtn": {
+     "match": 53
+    },
+    "usqadd": {
+     "match": 83
+    },
+    "cmlt": {
+     "match": 21
+    },
+    "fcvtpu": {
+     "match": 43
+    },
+    "fminnmp": {
+     "match": 36
+    },
+    "frecpe": {
+     "match": 47
+    },
+    "fcvtau": {
+     "match": 40
+    },
+    "frsqrte": {
+     "match": 33
+    },
+    "fcvtmu": {
+     "match": 41
+    },
+    "fcvtns": {
+     "match": 39
+    },
+    "fmaxp": {
+     "match": 30
+    },
+    "cmle": {
+     "match": 24
+    },
+    "fcvtps": {
+     "match": 38
+    },
+    "faddp": {
+     "match": 40
+    },
+    "fminp": {
+     "match": 36
+    },
+    "sqneg": {
+     "match": 74
+    },
+    "neg": {
+     "match": 21
+    },
+    "abs": {
+     "match": 19
+    },
+    "fcvtxn": {
+     "match": 15
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 20000
+ }
+}

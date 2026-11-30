@@ -1,0 +1,152 @@
+# difftest run: ext=isa cases=10000 seed=6 spec=simd backends=qemu cpu=neoverse-n1
+
+## qemu: both_fault 1031, match 8969
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld3r             exc:permission_fault                                         SIGSEGV                   118
+  st4              exc:permission_fault                                         SIGSEGV                   118
+  st2              exc:permission_fault                                         SIGSEGV                   117
+  ld2r             exc:permission_fault                                         SIGSEGV                   111
+  ld4r             exc:permission_fault                                         SIGSEGV                   103
+  ld3              exc:permission_fault                                         SIGSEGV                    91
+  ld4              exc:permission_fault                                         SIGSEGV                    87
+  ld2              exc:permission_fault                                         SIGSEGV                    76
+  st3              exc:permission_fault                                         SIGSEGV                    30
+  sm4ekey          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3tt1b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3ss1           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3tt1a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3partw1        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3partw2        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm4e             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3tt2b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sm3tt2a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add              20      0      0      0      0
+  cmeq             40      0      0      0      0
+  cmge             20      0      0      0      0
+  cmgt             20      0      0      0      0
+  cmhi             20      0      0      0      0
+  cmhs             20      0      0      0      0
+  cmle             20      0      0      0      0
+  cmlt             20      0      0      0      0
+  cmtst            20      0      0      0      0
+  fabd             40      0      0      0      0
+  facge            40      0      0      0      0
+  facgt            40      0      0      0      0
+  faddp            20      0      0      0      0
+  fcmeq            80      0      0      0      0
+  fcmge            80      0      0      0      0
+  fcmgt            60      0      0      0      0
+  fcmle            40      0      0      0      0
+  fcmlt            40      0      0      0      0
+  fcvtas           40      0      0      0      0
+  fcvtau           40      0      0      0      0
+  fcvtms           20      0      0      0      0
+  fcvtmu           40      0      0      0      0
+  fcvtns           40      0      0      0      0
+  fcvtnu           40      0      0      0      0
+  fcvtps           40      0      0      0      0
+  fcvtpu           40      0      0      0      0
+  fcvtxn           20      0      0      0      0
+  fcvtzs           60      0      0      0      0
+  fcvtzu           80      0      0      0      0
+  fmaxp            40      0      0      0      0
+  fminnmp          40      0      0      0      0
+  fminp            20      0      0      0      0
+  fmla            160      0      0      0      0
+  fmls            160      0      0      0      0
+  fmul            160      0      0      0      0
+  fmulx           200      0      0      0      0
+  frecpe           40      0      0      0      0
+  frecps           40      0      0      0      0
+  frecpx           40      0      0      0      0
+  frsqrte          20      0      0      0      0
+  frsqrts          40      0      0      0      0
+  ld2             284     76      0      0      0
+  ld2r            489    111      0      0      0
+  ld3             309     91      0      0      0
+  ld3r            502    118      0      0      0
+  ld4             313     87      0      0      0
+  ld4r            417    103      0      0      0
+  mla              80      0      0      0      0
+  mls              80      0      0      0      0
+  mul              80      0      0      0      0
+  neg              20      0      0      0      0
+  scvtf            60      0      0      0      0
+  sdot             40      0      0      0      0
+  shl              20      0      0      0      0
+  sli              20      0      0      0      0
+  sm3partw1         0     20      0      0      0
+  sm3partw2         0     20      0      0      0
+  sm3ss1            0     20      0      0      0
+  sm3tt1a           0     20      0      0      0
+  sm3tt1b           0     20      0      0      0
+  sm3tt2a           0     20      0      0      0
+  sm3tt2b           0     20      0      0      0
+  sm4e              0     20      0      0      0
+  sm4ekey           0     20      0      0      0
+  smlal            40      0      0      0      0
+  smlal2           40      0      0      0      0
+  smlsl            40      0      0      0      0
+  smlsl2           40      0      0      0      0
+  smull            40      0      0      0      0
+  smull2           40      0      0      0      0
+  sqabs            60      0      0      0      0
+  sqadd            80      0      0      0      0
+  sqdmlal         120      0      0      0      0
+  sqdmlal2         40      0      0      0      0
+  sqdmlsl         120      0      0      0      0
+  sqdmlsl2         40      0      0      0      0
+  sqdmulh         160      0      0      0      0
+  sqdmull         120      0      0      0      0
+  sqdmull2         40      0      0      0      0
+  sqneg            80      0      0      0      0
+  sqrdmlah        120      0      0      0      0
+  sqrdmlsh        120      0      0      0      0
+  sqrdmulh        160      0      0      0      0
+  sqrshl           80      0      0      0      0
+  sqrshrn          60      0      0      0      0
+  sqrshrun         60      0      0      0      0
+  sqshl           160      0      0      0      0
+  sqshlu           80      0      0      0      0
+  sqshrn           60      0      0      0      0
+  sqshrun          60      0      0      0      0
+  sqsub            80      0      0      0      0
+  sqxtn            60      0      0      0      0
+  sqxtun           60      0      0      0      0
+  sri              20      0      0      0      0
+  srshl            20      0      0      0      0
+  srshr            20      0      0      0      0
+  srsra            20      0      0      0      0
+  sshl             20      0      0      0      0
+  sshr             20      0      0      0      0
+  ssra             20      0      0      0      0
+  st2             303    117      0      0      0
+  st3              70     30      0      0      0
+  st4             242    118      0      0      0
+  sub              20      0      0      0      0
+  suqadd           60      0      0      0      0
+  ucvtf            60      0      0      0      0
+  udot             40      0      0      0      0
+  umlal            40      0      0      0      0
+  umlal2           40      0      0      0      0
+  umlsl            40      0      0      0      0
+  umlsl2           40      0      0      0      0
+  umull            40      0      0      0      0
+  umull2           40      0      0      0      0
+  uqadd            80      0      0      0      0
+  uqrshl           80      0      0      0      0
+  uqrshrn          60      0      0      0      0
+  uqshl           160      0      0      0      0
+  uqshrn           57      0      0      0      0
+  uqsub            76      0      0      0      0
+  uqxtn            57      0      0      0      0
+  urshl            19      0      0      0      0
+  urshr            19      0      0      0      0
+  ursra            19      0      0      0      0
+  ushl             19      0      0      0      0
+  ushr             19      0      0      0      0
+  usqadd           76      0      0      0      0
+  usra             19      0      0      0      0

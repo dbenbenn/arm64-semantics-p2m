@@ -44,3 +44,11 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
   Design note from the audit: v1 decodes whole classes and refuses forms in the evaluator, so no extension can
   ever implement those words (also ST3 single post-index); fails closed. A v2 "override of always-faulting v1
   words" mechanism would fix it; not needed for mission D.
+- DIFFERENTIAL TEST DONE (2026-11-30): qemu-user 10.2.4 (reference) + Unicorn 2.1.4, harness v2-work/difftest (README,
+  RESULTS.md), Lean exe `diffstep`. v1 classes 40k cases, groups 20k-80k each, isa 40k, targeted runs on every
+  from-memory area (FRECPE/FRSQRTE, FRECPS/FRSQRTS, FCVTXN, FMULX, fp16 by element, all 256 SM4 S-box entries x 4
+  positions with Rd=Rn): 0 value mismatches, 0 "v2 executes, emulator faults". Gating: qemu SIGILL exactly when the
+  HWCAP bit is clear, and v2 gated with the model's bits agrees on 44 words x 13 models and 30k isa cases.
+  Fail-closed gaps: v1 has NO vector FP arithmetic; scalar FP16 three-same/two-reg-misc, non-element SQRDMLAH and
+  vector SDOT/UDOT not decoded; ST2-4 single post-index captured by v1's st1SinglePost.
+- Private dry run of the 10 v2 bundles (tools/dryrun_v2.py, prefix P2mProbeArm64V2_, dryrun/state-v2.json) running.
