@@ -1,0 +1,94 @@
+From 29e7f6d5f1a5c7b1f5a9d28e64dbf415ef647ba1 Mon Sep 17 00:00:00 2001
+From: dbenbenn <2127254+dbenbenn@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 18:39:28 +0100
+Subject: [PATCH] rust-obj2lean: split writable data sections per object symbol
+ in single-block placed libraries, so a GOT access to a global names it with
+ addend 0; regression test
+
+---
+ .../src/untrusted_placed/model.rs             |  9 +++-
+ .../src/untrusted_placed/tests.rs             | 50 +++++++++++++++++++
+ 2 files changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
+index 6226e22..38916b1 100644
+--- a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
++++ b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/model.rs
+@@ -563,8 +563,15 @@ fn build_placed_lib_inner(
+                     })
+                     .collect()
+             } else if split_data_syms
+-                || matches!(sec_kind(s), Some(SecKind::Tdata | SecKind::Tbss))
++                || matches!(
++                    sec_kind(s),
++                    Some(SecKind::Tdata | SecKind::Tbss | SecKind::Data | SecKind::Bss)
++                )
+             {
++                // Writable `.data`/`.bss` is split per object symbol in single-block libraries too
++                // (as `build_multi_placed_lib` splits every data section): a GOT access to a global
++                // defined there must name that symbol with addend 0, or no placement can relax it
++                // (`CodeBlock.gotPairAt`), and the model has no GOT slot for a data object.
+                 split_data_entries_by_symbol(o, si, s)
+             } else {
+                 vec![DataEntry {
+diff --git a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
+index 50a7fdb..6f7a342 100644
+--- a/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
++++ b/arm64-semantics/tools/rust-obj2lean/src/untrusted_placed/tests.rs
+@@ -2826,3 +2826,53 @@ fn relro_data_is_read_only() {
+         assert_eq!(lib.data[0].relocs.len(), 1, "{name}");
+     }
+ }
++
++#[test]
++fn writable_data_split_per_symbol_for_got() {
++    // A `.bss` holding two globals, the second read through the GOT (`adrp :got:` + `ldr :got_lo12:`),
++    // as GCC emits for a global of another translation unit, e.g. OpenSSL's `OPENSSL_armcap_P` at
++    // `.bss + 12`. The single-block library splits the section per symbol, so the GOT pair names
++    // the symbol with addend 0 (relaxable) and each global is its own data object.
++    use crate::trusted_common::{ObjReloc, ObjSymbol, RelocType, SymBind, SymKind, SymSection};
++    let text_flags = object::elf::SHF_ALLOC as u64 | object::elf::SHF_EXECINSTR as u64;
++    let rw_flags = object::elf::SHF_ALLOC as u64 | object::elf::SHF_WRITE as u64;
++    let words = [0x9000_0000u32, 0xf940_0000u32, 0xd65f_03c0u32]; // adrp x0; ldr x0, [x0]; ret
++    let code: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
++    let got = |rtype, offset| ObjReloc { offset, rtype, sym: 2, addend: 0 };
++    let sections = vec![
++        ObjSection {
++            name: ".text".into(), sh_type: object::elf::SHT_PROGBITS, sh_flags: text_flags, addr: 0,
++            align: 4, entsize: 0, size: 12, file_offset: 0, bytes: code,
++            relocs: vec![got(RelocType::AdrGotPage, 0), got(RelocType::Ld64GotLo12Nc, 4)],
++            is_rel: false, elf_index: 1,
++        },
++        ObjSection {
++            name: ".bss".into(), sh_type: object::elf::SHT_NOBITS, sh_flags: rw_flags, addr: 0,
++            align: 4, entsize: 0, size: 16, file_offset: 0, bytes: vec![], relocs: vec![],
++            is_rel: false, elf_index: 2,
++        },
++    ];
++    let sym = |name: &str, kind, bind, sec, value, size| ObjSymbol {
++        name: name.into(), raw_name: name.into(), kind, bind, vis: 0, sec: SymSection::Sec(sec), value, size,
++    };
++    let obj = crate::trusted_common::ObjObject {
++        name: "beta.o".into(),
++        sections,
++        symbols: vec![
++            sym("entry", SymKind::Func, SymBind::Global, 0, 0, 12),
++            sym("first", SymKind::Object, SymBind::Global, 1, 0, 4),
++            sym("cap", SymKind::Object, SymBind::Global, 1, 12, 4),
++        ],
++        groups: vec![],
++        elf_bytes: vec![],
++    };
++    let lib = build_placed_lib("beta", &[obj], &["entry".into()]).unwrap();
++    assert_eq!(lib.text.relocs.len(), 2);
++    for r in &lib.text.relocs {
++        assert_eq!(r.sym, "cap");
++        assert_eq!(r.addend, 0);
++    }
++    let d = lib.data.iter().find(|d| d.sym == "cap").expect("data object `cap`");
++    assert!(!d.read_only);
++    assert_eq!(d.bytes.len() as u64 + d.zero_tail, 4);
++}
+-- 
+2.54.0
+
