@@ -112,7 +112,8 @@ parameter. Design: [DESIGN-v2.md](DESIGN-v2.md). They change nothing in the 56 b
 A bit Linux reports means the instruction runs; the model may raise `SIGILL` where hardware would not,
 never the reverse. Every group was compared instruction by instruction with qemu-user 10.2.4 and
 Unicorn 2.1.4 (`v2-work/difftest`, about 400,000 cases): no value mismatches, and gating agrees with
-QEMU's CPU models. `V2Proofs/Transfer.lean` proves that a v1 `subroutine_ok` holds on v2 for a CPU
+QEMU's CPU models. The same suite run natively on real hardware (a Google Pixel 11, whose CPU has every
+extension the groups use; about 260,000 cases) found no mismatch either. `V2Proofs/Transfer.lean` proves that a v1 `subroutine_ok` holds on v2 for a CPU
 reporting every bit.
 
 ## C library contracts (`Def_Glibc_*`, `Def_Musl_*`, `Def_Libc_*`, `Def_Link_LinkOk`, `Def_UserSpace_Addr`)
