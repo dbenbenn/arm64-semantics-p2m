@@ -1,0 +1,155 @@
+# difftest run: ext=empty cases=10000 seed=202 spec=base-dpreg backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 2224 instruction forms, 69 mnemonics; Lean MIDR_EL1 410fd493
+
+## sail: match 10000
+(sail: 4 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adc              80      0      0      0      0
+  adcs             80      0      0      0      0
+  add             385      0      0      0      0
+  adds            320      0      0      0      0
+  and             225      0      0      0      0
+  ands            135      0      0      0      0
+  asr              60      0      0      0      0
+  bic             225      0      0      0      0
+  bics            195      0      0      0      0
+  ccmn            885      0      0      0      0
+  ccmp            840      0      0      0      0
+  cinc            185      0      0      0      0
+  cinv            165      0      0      0      0
+  cls              35      0      0      0      0
+  clz              40      0      0      0      0
+  cmn              85      0      0      0      0
+  cmp              95      0      0      0      0
+  cneg            230      0      0      0      0
+  crc32b           30      0      0      0      0
+  crc32cb          35      0      0      0      0
+  crc32ch          25      0      0      0      0
+  crc32cw          30      0      0      0      0
+  crc32cx          35      0      0      0      0
+  crc32h           30      0      0      0      0
+  crc32w           25      0      0      0      0
+  crc32x           30      0      0      0      0
+  csel            970      0      0      0      0
+  cset             65      0      0      0      0
+  csetm            28      0      0      0      0
+  csinc           752      0      0      0      0
+  csinv           728      0      0      0      0
+  csneg           752      0      0      0      0
+  eon             172      0      0      0      0
+  eor             176      0      0      0      0
+  lsl              48      0      0      0      0
+  lsr              48      0      0      0      0
+  madd             60      0      0      0      0
+  mneg             28      0      0      0      0
+  msub             56      0      0      0      0
+  mul              32      0      0      0      0
+  mvn              60      0      0      0      0
+  neg              56      0      0      0      0
+  negs             24      0      0      0      0
+  ngc              32      0      0      0      0
+  ngcs             32      0      0      0      0
+  orn             120      0      0      0      0
+  orr             160      0      0      0      0
+  rbit             32      0      0      0      0
+  rev              32      0      0      0      0
+  rev16            32      0      0      0      0
+  rev32            16      0      0      0      0
+  ror              52      0      0      0      0
+  sbc              32      0      0      0      0
+  sbcs             32      0      0      0      0
+  sdiv             48      0      0      0      0
+  smaddl           28      0      0      0      0
+  smnegl           12      0      0      0      0
+  smsubl           28      0      0      0      0
+  smulh            16      0      0      0      0
+  smull            16      0      0      0      0
+  sub             288      0      0      0      0
+  subs            220      0      0      0      0
+  tst              56      0      0      0      0
+  udiv             56      0      0      0      0
+  umaddl           28      0      0      0      0
+  umnegl            8      0      0      0      0
+  umsubl           32      0      0      0      0
+  umulh            16      0      0      0      0
+  umull            16      0      0      0      0
+
+## qemu: match 10000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adc              80      0      0      0      0
+  adcs             80      0      0      0      0
+  add             385      0      0      0      0
+  adds            320      0      0      0      0
+  and             225      0      0      0      0
+  ands            135      0      0      0      0
+  asr              60      0      0      0      0
+  bic             225      0      0      0      0
+  bics            195      0      0      0      0
+  ccmn            885      0      0      0      0
+  ccmp            840      0      0      0      0
+  cinc            185      0      0      0      0
+  cinv            165      0      0      0      0
+  cls              35      0      0      0      0
+  clz              40      0      0      0      0
+  cmn              85      0      0      0      0
+  cmp              95      0      0      0      0
+  cneg            230      0      0      0      0
+  crc32b           30      0      0      0      0
+  crc32cb          35      0      0      0      0
+  crc32ch          25      0      0      0      0
+  crc32cw          30      0      0      0      0
+  crc32cx          35      0      0      0      0
+  crc32h           30      0      0      0      0
+  crc32w           25      0      0      0      0
+  crc32x           30      0      0      0      0
+  csel            970      0      0      0      0
+  cset             65      0      0      0      0
+  csetm            28      0      0      0      0
+  csinc           752      0      0      0      0
+  csinv           728      0      0      0      0
+  csneg           752      0      0      0      0
+  eon             172      0      0      0      0
+  eor             176      0      0      0      0
+  lsl              48      0      0      0      0
+  lsr              48      0      0      0      0
+  madd             60      0      0      0      0
+  mneg             28      0      0      0      0
+  msub             56      0      0      0      0
+  mul              32      0      0      0      0
+  mvn              60      0      0      0      0
+  neg              56      0      0      0      0
+  negs             24      0      0      0      0
+  ngc              32      0      0      0      0
+  ngcs             32      0      0      0      0
+  orn             120      0      0      0      0
+  orr             160      0      0      0      0
+  rbit             32      0      0      0      0
+  rev              32      0      0      0      0
+  rev16            32      0      0      0      0
+  rev32            16      0      0      0      0
+  ror              52      0      0      0      0
+  sbc              32      0      0      0      0
+  sbcs             32      0      0      0      0
+  sdiv             48      0      0      0      0
+  smaddl           28      0      0      0      0
+  smnegl           12      0      0      0      0
+  smsubl           28      0      0      0      0
+  smulh            16      0      0      0      0
+  smull            16      0      0      0      0
+  sub             288      0      0      0      0
+  subs            220      0      0      0      0
+  tst              56      0      0      0      0
+  udiv             56      0      0      0      0
+  umaddl           28      0      0      0      0
+  umnegl            8      0      0      0      0
+  umsubl           32      0      0      0      0
+  umulh            16      0      0      0      0
+  umull            16      0      0      0      0
+
+## sail vs qemu: match 10000

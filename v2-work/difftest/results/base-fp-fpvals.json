@@ -1,0 +1,458 @@
+{
+ "ext": "empty",
+ "n": 30000,
+ "seed": 106,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "lean_faults": 9579,
+    "match": 17480,
+    "both_fault": 2941
+   },
+   "by_mnemonic": {
+    "fcmpe": {
+     "lean_faults": 122,
+     "match": 122
+    },
+    "fcsel": {
+     "match": 1928,
+     "lean_faults": 960
+    },
+    "scvtf": {
+     "lean_faults": 480,
+     "both_fault": 240,
+     "match": 960
+    },
+    "fccmpe": {
+     "lean_faults": 976,
+     "match": 1952
+    },
+    "fcvtps": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fccmp": {
+     "match": 1952,
+     "lean_faults": 976
+    },
+    "fcvtau": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fcvtzu": {
+     "match": 960,
+     "lean_faults": 480,
+     "both_fault": 240
+    },
+    "fsqrt": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvt": {
+     "lean_faults": 120,
+     "match": 120
+    },
+    "fminnm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fabs": {
+     "match": 122,
+     "lean_faults": 61
+    },
+    "fcvtzs": {
+     "match": 960,
+     "both_fault": 240,
+     "lean_faults": 480
+    },
+    "fmsub": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "fnmsub": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtms": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "frintn": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtnu": {
+     "lean_faults": 240,
+     "match": 480,
+     "both_fault": 240
+    },
+    "?": {
+     "both_fault": 61
+    },
+    "fmul": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frinta": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtmu": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fmadd": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintx": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtns": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fmov": {
+     "match": 960,
+     "lean_faults": 600
+    },
+    "fcvtpu": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fcmp": {
+     "match": 122,
+     "lean_faults": 122
+    },
+    "bfcvt": {
+     "lean_faults": 61
+    },
+    "fjcvtzs": {
+     "lean_faults": 120
+    },
+    "fcvtas": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fmax": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "ucvtf": {
+     "match": 900,
+     "lean_faults": 480,
+     "both_fault": 240
+    },
+    "fmaxnm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fnmul": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frinti": {
+     "lean_faults": 60,
+     "match": 60
+    },
+    "fneg": {
+     "match": 120
+    },
+    "fsub": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "frintm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint64x": {
+     "lean_faults": 60
+    },
+    "fnmadd": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintz": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintp": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "fmin": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint32z": {
+     "lean_faults": 120
+    },
+    "fadd": {
+     "match": 122,
+     "lean_faults": 61
+    },
+    "fdiv": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint32x": {
+     "lean_faults": 120
+    },
+    "frint64z": {
+     "lean_faults": 60
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unsupported_FP/SIMD:_fpCompare_": 244,
+    "exc:unsupported_FP/SIMD:_fpFixedConv_": 960,
+    "exc:unsupported_FP/SIMD:_fpCondCompare_": 1952,
+    "exc:unsupported_FP/SIMD:_fpCondSelect_": 960,
+    "exc:unsupported_FP/SIMD:_fpDataProc1_": 1142,
+    "exc:unsupported_FP/SIMD:_fpDataProc3_": 240,
+    "exc:unsupported_FP/SIMD:_fmovGprVec_": 3480,
+    "exc:unsupported_FP/SIMD:_fpDataProc2_": 541,
+    "exc:unsupported_FP/SIMD:_fpImm_": 60
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "lean_faults": 9518,
+    "match": 17480,
+    "both_fault": 3002
+   },
+   "by_mnemonic": {
+    "fcmpe": {
+     "lean_faults": 122,
+     "match": 122
+    },
+    "fcsel": {
+     "match": 1928,
+     "lean_faults": 960
+    },
+    "scvtf": {
+     "lean_faults": 480,
+     "both_fault": 240,
+     "match": 960
+    },
+    "fccmpe": {
+     "lean_faults": 976,
+     "match": 1952
+    },
+    "fcvtps": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fccmp": {
+     "match": 1952,
+     "lean_faults": 976
+    },
+    "fcvtau": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fcvtzu": {
+     "match": 960,
+     "lean_faults": 480,
+     "both_fault": 240
+    },
+    "fsqrt": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvt": {
+     "lean_faults": 120,
+     "match": 120
+    },
+    "fminnm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fabs": {
+     "match": 122,
+     "lean_faults": 61
+    },
+    "fcvtzs": {
+     "match": 960,
+     "both_fault": 240,
+     "lean_faults": 480
+    },
+    "fmsub": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "fnmsub": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtms": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "frintn": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtnu": {
+     "lean_faults": 240,
+     "match": 480,
+     "both_fault": 240
+    },
+    "?": {
+     "both_fault": 61
+    },
+    "fmul": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frinta": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtmu": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fmadd": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintx": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fcvtns": {
+     "both_fault": 240,
+     "match": 480,
+     "lean_faults": 240
+    },
+    "fmov": {
+     "match": 960,
+     "lean_faults": 600
+    },
+    "fcvtpu": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fcmp": {
+     "match": 122,
+     "lean_faults": 122
+    },
+    "bfcvt": {
+     "both_fault": 61
+    },
+    "fjcvtzs": {
+     "lean_faults": 120
+    },
+    "fcvtas": {
+     "match": 480,
+     "lean_faults": 240,
+     "both_fault": 240
+    },
+    "fmax": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "ucvtf": {
+     "match": 900,
+     "lean_faults": 480,
+     "both_fault": 240
+    },
+    "fmaxnm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "fnmul": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frinti": {
+     "lean_faults": 60,
+     "match": 60
+    },
+    "fneg": {
+     "match": 120
+    },
+    "fsub": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "frintm": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint64x": {
+     "lean_faults": 60
+    },
+    "fnmadd": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintz": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frintp": {
+     "lean_faults": 60,
+     "match": 120
+    },
+    "fmin": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint32z": {
+     "lean_faults": 120
+    },
+    "fadd": {
+     "match": 122,
+     "lean_faults": 61
+    },
+    "fdiv": {
+     "match": 120,
+     "lean_faults": 60
+    },
+    "frint32x": {
+     "lean_faults": 120
+    },
+    "frint64z": {
+     "lean_faults": 60
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unsupported_FP/SIMD:_fpCompare_": 244,
+    "exc:unsupported_FP/SIMD:_fpFixedConv_": 960,
+    "exc:unsupported_FP/SIMD:_fpCondCompare_": 1952,
+    "exc:unsupported_FP/SIMD:_fpCondSelect_": 960,
+    "exc:unsupported_FP/SIMD:_fpDataProc1_": 1081,
+    "exc:unsupported_FP/SIMD:_fpDataProc3_": 240,
+    "exc:unsupported_FP/SIMD:_fmovGprVec_": 3480,
+    "exc:unsupported_FP/SIMD:_fpDataProc2_": 541,
+    "exc:unsupported_FP/SIMD:_fpImm_": 60
+   }
+  }
+ },
+ "spec": "base-fp",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 498,
+ "mnemonics": 49,
+ "emu_agreement": {
+  "match": 26998,
+  "both_fault": 2941,
+  "fault-differs": 61
+ }
+}

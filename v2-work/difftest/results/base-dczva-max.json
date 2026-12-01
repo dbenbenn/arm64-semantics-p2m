@@ -1,0 +1,69 @@
+{
+ "ext": "empty",
+ "n": 2000,
+ "seed": 109,
+ "cpu": "max,pauth=off",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "mismatch": 92,
+    "lean_faults": 667,
+    "match": 814,
+    "both_fault": 427
+   },
+   "by_mnemonic": {
+    "dc": {
+     "mismatch": 18,
+     "both_fault": 131,
+     "lean_faults": 1
+    },
+    "mrs": {
+     "lean_faults": 666,
+     "match": 814,
+     "both_fault": 296,
+     "mismatch": 74
+    }
+   },
+   "mismatch_explained": {
+    "DC ZVA block size (DCZID_EL0.BS; v1 pins 64 bytes)": 18,
+    "DCZID_EL0 value (v1 pins 4)": 74
+   },
+   "lean_fault_reasons": {
+    "exc:unmodeled_system_register": 666,
+    "exc:permission_fault [tagged address]": 1
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "match": 906,
+    "lean_faults": 452,
+    "both_fault": 642
+   },
+   "by_mnemonic": {
+    "dc": {
+     "match": 18,
+     "both_fault": 132
+    },
+    "mrs": {
+     "lean_faults": 452,
+     "match": 888,
+     "both_fault": 510
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unmodeled_system_register": 452
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "off",
+ "midr": "f0510",
+ "forms": 27,
+ "mnemonics": 2,
+ "emu_agreement": {
+  "mismatch": 462,
+  "match": 888,
+  "both_fault": 419,
+  "fault-differs": 231
+ }
+}

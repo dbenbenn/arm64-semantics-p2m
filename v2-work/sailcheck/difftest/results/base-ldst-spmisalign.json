@@ -1,0 +1,200 @@
+{
+ "ext": "empty",
+ "n": 1500,
+ "seed": 208,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "both_fault": 649,
+    "match": 848,
+    "lean_faults": 3
+   },
+   "by_mnemonic": {
+    "ldp": {
+     "both_fault": 51,
+     "match": 120
+    },
+    "ldur": {
+     "match": 34,
+     "both_fault": 23
+    },
+    "ldr": {
+     "match": 246,
+     "both_fault": 213,
+     "lean_faults": 3
+    },
+    "str": {
+     "both_fault": 153,
+     "match": 129
+    },
+    "swp": {
+     "both_fault": 12,
+     "match": 8
+    },
+    "stur": {
+     "both_fault": 14,
+     "match": 30
+    },
+    "stp": {
+     "both_fault": 61,
+     "match": 96
+    },
+    "strb": {
+     "match": 19,
+     "both_fault": 21
+    },
+    "stnp": {
+     "both_fault": 36,
+     "match": 39
+    },
+    "ldrb": {
+     "both_fault": 18,
+     "match": 39
+    },
+    "ldnp": {
+     "match": 56,
+     "both_fault": 22
+    },
+    "stlr": {
+     "both_fault": 2,
+     "match": 1
+    },
+    "cas": {
+     "both_fault": 4,
+     "match": 5
+    },
+    "ldadd": {
+     "match": 11,
+     "both_fault": 7
+    },
+    "stxr": {
+     "match": 6,
+     "both_fault": 6
+    },
+    "ldapr": {
+     "match": 7,
+     "both_fault": 5
+    },
+    "ldar": {
+     "match": 2,
+     "both_fault": 1
+    }
+   },
+   "clamps": 0,
+   "lean_fault_reasons": {
+    "exc:permission_fault [tagged address: base + offset register]": 2,
+    "exc:permission_fault [tagged base]": 1
+   }
+  },
+  "qemu": {
+   "kinds": {
+    "both_fault": 537,
+    "match": 848,
+    "lean_faults": 115
+   },
+   "by_mnemonic": {
+    "ldp": {
+     "both_fault": 28,
+     "lean_faults": 23,
+     "match": 120
+    },
+    "ldur": {
+     "match": 34,
+     "both_fault": 17,
+     "lean_faults": 6
+    },
+    "ldr": {
+     "match": 246,
+     "both_fault": 195,
+     "lean_faults": 21
+    },
+    "str": {
+     "both_fault": 142,
+     "match": 129,
+     "lean_faults": 11
+    },
+    "swp": {
+     "lean_faults": 6,
+     "match": 8,
+     "both_fault": 6
+    },
+    "stur": {
+     "both_fault": 10,
+     "match": 30,
+     "lean_faults": 4
+    },
+    "stp": {
+     "both_fault": 48,
+     "match": 96,
+     "lean_faults": 13
+    },
+    "strb": {
+     "match": 19,
+     "both_fault": 20,
+     "lean_faults": 1
+    },
+    "stnp": {
+     "both_fault": 28,
+     "match": 39,
+     "lean_faults": 8
+    },
+    "ldrb": {
+     "lean_faults": 3,
+     "match": 39,
+     "both_fault": 15
+    },
+    "ldnp": {
+     "match": 56,
+     "lean_faults": 6,
+     "both_fault": 16
+    },
+    "stlr": {
+     "both_fault": 2,
+     "match": 1
+    },
+    "cas": {
+     "both_fault": 3,
+     "match": 5,
+     "lean_faults": 1
+    },
+    "ldadd": {
+     "match": 11,
+     "both_fault": 4,
+     "lean_faults": 3
+    },
+    "stxr": {
+     "match": 6,
+     "lean_faults": 6
+    },
+    "ldapr": {
+     "match": 7,
+     "lean_faults": 3,
+     "both_fault": 2
+    },
+    "ldar": {
+     "match": 2,
+     "both_fault": 1
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:alignment_fault": 8,
+    "exc:SP_alignment_fault [sp misaligned]": 99,
+    "exc:SP_alignment_fault [tagged address: base + offset register]": 1,
+    "exc:permission_fault [tagged address: base + offset register]": 2,
+    "exc:permission_fault [store-exclusive, monitor not armed: IMPDEF]": 4,
+    "exc:permission_fault [tagged base]": 1
+   }
+  }
+ },
+ "spec": "base-ldst",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 581,
+ "mnemonics": 17,
+ "emu_agreement": {
+  "both_fault": 537,
+  "match": 851,
+  "fault-differs": 112
+ }
+}

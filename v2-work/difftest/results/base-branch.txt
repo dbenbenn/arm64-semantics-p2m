@@ -1,0 +1,100 @@
+# difftest run: ext=empty cases=40000 seed=103 spec=base-branch backends=qemu,unicorn cpu=neoverse-n2,pauth=off pac=off
+# 41 instruction forms, 25 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 23978 cases at the default 4b5c3d2800, 16022 elsewhere
+
+## qemu: match 39413, mismatch 587
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  b               976      0      0      0      0
+  b.al            976      0      0      0      0
+  b.eq            976      0      0      0      0
+  b.ge            976      0      0      0      0
+  b.gt            976      0      0      0      0
+  b.hi            976      0      0      0      0
+  b.hs            976      0      0      0      0
+  b.le            976      0      0      0      0
+  b.lo            976      0      0      0      0
+  b.ls            976      0      0      0      0
+  b.lt            976      0      0      0      0
+  b.mi            976      0      0      0      0
+  b.ne            976      0      0      0      0
+  b.nv            976      0      0      0      0
+  b.pl            976      0      0      0      0
+  b.vc            976      0      0      0      0
+  b.vs            976      0      0      0      0
+  bl              976      0      0      0      0
+  blr            1807      0      0      0    145
+  br             1803      0      0      0    149
+  cbnz           3903      0      0      0      0
+  cbz            3900      0      0      0      0
+  ret            2632      0      0      0    293
+  tbnz           3900      0      0      0      0
+  tbz            3900      0      0      0      0
+
+value mismatches by cause:
+     587  TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)
+
+### mismatch  blr  [pc]  e.g. d63f01a0  blr x13
+minimal reproducer (mismatch):
+word d63f01a0  pc 4b5c3d2800  sp 7e0000f00  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x13 = e70db3195ce71f28
+  pc: lean e70db3195ce71f28 emu db3195ce71f28
+  input line: 313 d63f01a0 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  br  [pc]  e.g. d61f02c0  br x22
+minimal reproducer (mismatch):
+word d61f02c0  pc 4b5c3d2800  sp 7e0001050  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 4fba13f4ee481e10
+  x22 = 9b00004b5c3d2888
+  pc: lean 9b00004b5c3d2888 emu 4b5c3d2888
+  input line: 284 d61f02c0 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  ret  [pc]  e.g. d65f03c0  ret
+minimal reproducer (mismatch):
+word d65f03c0  pc 4b5c3d2800  sp 7e0001050  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 cbf0783109106bd1
+  x30 = d200004b5c3d2884
+  pc: lean d200004b5c3d2884 emu 4b5c3d2884
+  input line: 80 d65f03c0 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...
+
+## unicorn: match 40000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  b               976      0      0      0      0
+  b.al            976      0      0      0      0
+  b.eq            976      0      0      0      0
+  b.ge            976      0      0      0      0
+  b.gt            976      0      0      0      0
+  b.hi            976      0      0      0      0
+  b.hs            976      0      0      0      0
+  b.le            976      0      0      0      0
+  b.lo            976      0      0      0      0
+  b.ls            976      0      0      0      0
+  b.lt            976      0      0      0      0
+  b.mi            976      0      0      0      0
+  b.ne            976      0      0      0      0
+  b.nv            976      0      0      0      0
+  b.pl            976      0      0      0      0
+  b.vc            976      0      0      0      0
+  b.vs            976      0      0      0      0
+  bl              976      0      0      0      0
+  blr            1952      0      0      0      0
+  br             1952      0      0      0      0
+  cbnz           3903      0      0      0      0
+  cbz            3900      0      0      0      0
+  ret            2925      0      0      0      0
+  tbnz           3900      0      0      0      0
+  tbz            3900      0      0      0      0
+
+## qemu vs unicorn: match 39413, mismatch 587
+  mismatch blr e.g. d63f01a0 blr x13: qemu ok / unicorn ok
+    word d63f01a0  pc 4b5c3d2800  sp 7e0000f00  nzcv 8  fpsr 00000000  pages ww (base 7e0000000)
+    (lean=qemu, emu=unicorn) pc: lean db3195ce71f28 emu e70db3195ce71f28
+  mismatch br e.g. d61f02c0 br x22: qemu ok / unicorn ok
+    word d61f02c0  pc 4b5c3d2800  sp 7e0001050  nzcv f  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 4fba13f4ee481e10
+    (lean=qemu, emu=unicorn) pc: lean 4b5c3d2888 emu 9b00004b5c3d2888
+  mismatch ret e.g. d65f03c0 ret: qemu ok / unicorn ok
+    word d65f03c0  pc 4b5c3d2800  sp 7e0001050  nzcv b  fpsr 08000001  pages ww (base 7e0000000)  tpidr_el0 cbf0783109106bd1
+    (lean=qemu, emu=unicorn) pc: lean 4b5c3d2884 emu d200004b5c3d2884

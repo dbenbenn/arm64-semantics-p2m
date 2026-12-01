@@ -1,0 +1,40 @@
+# difftest run: ext=empty cases=20000 seed=111 spec=base-pcrel backends=qemu,unicorn cpu=neoverse-n2,pauth=off pac=off
+# 38 instruction forms, 5 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 3496 cases at the default 4b5c3d2800, 16504 elsewhere
+
+## qemu: both_fault 1518, match 18482
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                  1184
+  ldrsw            exc:permission_fault                                         SIGSEGV                   334
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adr            1054      0      0      0      0
+  adrp           1054      0      0      0      0
+  ldr            2505   1184      0      0      0
+  ldrsw           719    334      0      0      0
+  prfm          13150      0      0      0      0
+
+## unicorn: both_fault 1515, lean_faults 3, match 18482
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         uc:Invalid_memory_read    857
+  ldr              exc:permission_fault                                         uc:Read_from_non-reada    324
+  ldrsw            exc:permission_fault                                         uc:Invalid_memory_read    254
+  ldrsw            exc:permission_fault                                         uc:Read_from_non-reada     80
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adr            1054      0      0      0      0
+  adrp           1054      0      0      0      0
+  ldr            2505   1181      3      0      0
+  ldrsw           719    334      0      0      0
+  prfm          13150      0      0      0      0
+
+lean faults by reason (v2 raises an Exception, unicorn executes):
+       3  exc:permission_fault
+
+lean faults, one example per mnemonic and reason:
+  ldr        580c5049 ldr x9, #100872                          exc:permission_fault
+
+## qemu vs unicorn: both_fault 1515, fault-differs 3, match 18482
+  fault-differs ldr e.g. 580c5049 ldr x9, #100872: qemu sig:11:7e0001000 / unicorn ok

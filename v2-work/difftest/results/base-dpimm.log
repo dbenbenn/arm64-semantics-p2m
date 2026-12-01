@@ -1,0 +1,19 @@
+188 forms in the sampled pool of 306425 words
+30000 cases (10603 distinct words), generated in 5.9s
+cpu neoverse-n2,pauth=off: HWCAP 2ffffffb HWCAP2 773ff MIDR 410fd493
+  2000/30000  12s
+  4000/30000  19s
+  6000/30000  25s
+  8000/30000  32s
+  10000/30000  37s
+  12000/30000  41s
+  14000/30000  47s
+  16000/30000  54s
+  18000/30000  59s
+  20000/30000  63s
+  22000/30000  69s
+  24000/30000  76s
+  26000/30000  82s
+  28000/30000  86s
+  30000/30000  91s
+done in 91s

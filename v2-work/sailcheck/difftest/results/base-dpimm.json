@@ -1,0 +1,199 @@
+{
+ "ext": "empty",
+ "n": 3000,
+ "seed": 201,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 3000
+   },
+   "by_mnemonic": {
+    "sbfx": {
+     "match": 128
+    },
+    "and": {
+     "match": 128
+    },
+    "subs": {
+     "match": 128
+    },
+    "sxth": {
+     "match": 32
+    },
+    "eor": {
+     "match": 128
+    },
+    "mov": {
+     "match": 96
+    },
+    "orr": {
+     "match": 128
+    },
+    "extr": {
+     "match": 176
+    },
+    "bfxil": {
+     "match": 112
+    },
+    "sub": {
+     "match": 256
+    },
+    "tst": {
+     "match": 64
+    },
+    "ubfiz": {
+     "match": 128
+    },
+    "adrp": {
+     "match": 32
+    },
+    "sbfiz": {
+     "match": 112
+    },
+    "ands": {
+     "match": 64
+    },
+    "adds": {
+     "match": 136
+    },
+    "movk": {
+     "match": 128
+    },
+    "cmn": {
+     "match": 128
+    },
+    "lsl": {
+     "match": 48
+    },
+    "cmp": {
+     "match": 128
+    },
+    "add": {
+     "match": 272
+    },
+    "bfi": {
+     "match": 112
+    },
+    "ubfx": {
+     "match": 112
+    },
+    "asr": {
+     "match": 64
+    },
+    "adr": {
+     "match": 32
+    },
+    "ror": {
+     "match": 64
+    },
+    "lsr": {
+     "match": 48
+    },
+    "uxth": {
+     "match": 16
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 3000
+   },
+   "by_mnemonic": {
+    "sbfx": {
+     "match": 128
+    },
+    "and": {
+     "match": 128
+    },
+    "subs": {
+     "match": 128
+    },
+    "sxth": {
+     "match": 32
+    },
+    "eor": {
+     "match": 128
+    },
+    "mov": {
+     "match": 96
+    },
+    "orr": {
+     "match": 128
+    },
+    "extr": {
+     "match": 176
+    },
+    "bfxil": {
+     "match": 112
+    },
+    "sub": {
+     "match": 256
+    },
+    "tst": {
+     "match": 64
+    },
+    "ubfiz": {
+     "match": 128
+    },
+    "adrp": {
+     "match": 32
+    },
+    "sbfiz": {
+     "match": 112
+    },
+    "ands": {
+     "match": 64
+    },
+    "adds": {
+     "match": 136
+    },
+    "movk": {
+     "match": 128
+    },
+    "cmn": {
+     "match": 128
+    },
+    "lsl": {
+     "match": 48
+    },
+    "cmp": {
+     "match": 128
+    },
+    "add": {
+     "match": 272
+    },
+    "bfi": {
+     "match": 112
+    },
+    "ubfx": {
+     "match": 112
+    },
+    "asr": {
+     "match": 64
+    },
+    "adr": {
+     "match": 32
+    },
+    "ror": {
+     "match": 64
+    },
+    "lsr": {
+     "match": 48
+    },
+    "uxth": {
+     "match": 16
+    }
+   }
+  }
+ },
+ "spec": "base-dpimm",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 186,
+ "mnemonics": 28,
+ "emu_agreement": {
+  "match": 3000
+ }
+}

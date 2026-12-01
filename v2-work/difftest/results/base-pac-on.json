@@ -1,0 +1,151 @@
+{
+ "ext": "empty",
+ "n": 4000,
+ "seed": 108,
+ "cpu": "max",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "mismatch": 1279,
+    "match": 1533,
+    "emu_faults": 1188
+   },
+   "by_mnemonic": {
+    "paciaz": {
+     "mismatch": 199,
+     "match": 1
+    },
+    "pacibz": {
+     "mismatch": 195,
+     "match": 5
+    },
+    "pacia1716": {
+     "mismatch": 200
+    },
+    "pacm": {
+     "match": 200
+    },
+    "bti": {
+     "match": 800
+    },
+    "paciasp": {
+     "mismatch": 199,
+     "match": 1
+    },
+    "nop": {
+     "match": 200
+    },
+    "autiaz": {
+     "emu_faults": 199,
+     "mismatch": 1
+    },
+    "autiasp": {
+     "emu_faults": 200
+    },
+    "autibz": {
+     "emu_faults": 193,
+     "mismatch": 2,
+     "match": 5
+    },
+    "autibsp": {
+     "emu_faults": 199,
+     "match": 1
+    },
+    "pacib1716": {
+     "mismatch": 200
+    },
+    "xpaclri": {
+     "mismatch": 82,
+     "match": 118
+    },
+    "hint": {
+     "match": 200
+    },
+    "pacibsp": {
+     "mismatch": 199,
+     "match": 1
+    },
+    "autia1716": {
+     "emu_faults": 198,
+     "mismatch": 2
+    },
+    "autib1716": {
+     "emu_faults": 199,
+     "match": 1
+    }
+   },
+   "mismatch_explained": {
+    "PAC hint with the keys enabled (Linux default): the CPU signs/authenticates; v1: NOP": 1197,
+    "XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP": 82
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "match": 4000
+   },
+   "by_mnemonic": {
+    "paciaz": {
+     "match": 200
+    },
+    "pacibz": {
+     "match": 200
+    },
+    "pacia1716": {
+     "match": 200
+    },
+    "pacm": {
+     "match": 200
+    },
+    "bti": {
+     "match": 800
+    },
+    "paciasp": {
+     "match": 200
+    },
+    "nop": {
+     "match": 200
+    },
+    "autiaz": {
+     "match": 200
+    },
+    "autiasp": {
+     "match": 200
+    },
+    "autibz": {
+     "match": 200
+    },
+    "autibsp": {
+     "match": 200
+    },
+    "pacib1716": {
+     "match": 200
+    },
+    "xpaclri": {
+     "match": 200
+    },
+    "hint": {
+     "match": 200
+    },
+    "pacibsp": {
+     "match": 200
+    },
+    "autia1716": {
+     "match": 200
+    },
+    "autib1716": {
+     "match": 200
+    }
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "os",
+ "midr": "f0510",
+ "forms": 20,
+ "mnemonics": 17,
+ "emu_agreement": {
+  "mismatch": 1279,
+  "match": 1533,
+  "fault-differs": 1188
+ }
+}

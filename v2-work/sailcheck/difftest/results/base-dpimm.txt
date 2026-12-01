@@ -1,0 +1,74 @@
+# difftest run: ext=empty cases=3000 seed=201 spec=base-dpimm backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 186 instruction forms, 28 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 2961 cases at the default 4b5c3d2800, 39 elsewhere
+
+## sail: match 3000
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add             272      0      0      0      0
+  adds            136      0      0      0      0
+  adr              32      0      0      0      0
+  adrp             32      0      0      0      0
+  and             128      0      0      0      0
+  ands             64      0      0      0      0
+  asr              64      0      0      0      0
+  bfi             112      0      0      0      0
+  bfxil           112      0      0      0      0
+  cmn             128      0      0      0      0
+  cmp             128      0      0      0      0
+  eor             128      0      0      0      0
+  extr            176      0      0      0      0
+  lsl              48      0      0      0      0
+  lsr              48      0      0      0      0
+  mov              96      0      0      0      0
+  movk            128      0      0      0      0
+  orr             128      0      0      0      0
+  ror              64      0      0      0      0
+  sbfiz           112      0      0      0      0
+  sbfx            128      0      0      0      0
+  sub             256      0      0      0      0
+  subs            128      0      0      0      0
+  sxth             32      0      0      0      0
+  tst              64      0      0      0      0
+  ubfiz           128      0      0      0      0
+  ubfx            112      0      0      0      0
+  uxth             16      0      0      0      0
+
+## qemu: match 3000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add             272      0      0      0      0
+  adds            136      0      0      0      0
+  adr              32      0      0      0      0
+  adrp             32      0      0      0      0
+  and             128      0      0      0      0
+  ands             64      0      0      0      0
+  asr              64      0      0      0      0
+  bfi             112      0      0      0      0
+  bfxil           112      0      0      0      0
+  cmn             128      0      0      0      0
+  cmp             128      0      0      0      0
+  eor             128      0      0      0      0
+  extr            176      0      0      0      0
+  lsl              48      0      0      0      0
+  lsr              48      0      0      0      0
+  mov              96      0      0      0      0
+  movk            128      0      0      0      0
+  orr             128      0      0      0      0
+  ror              64      0      0      0      0
+  sbfiz           112      0      0      0      0
+  sbfx            128      0      0      0      0
+  sub             256      0      0      0      0
+  subs            128      0      0      0      0
+  sxth             32      0      0      0      0
+  tst              64      0      0      0      0
+  ubfiz           128      0      0      0      0
+  ubfx            112      0      0      0      0
+  uxth             16      0      0      0      0
+
+## sail vs qemu: match 3000

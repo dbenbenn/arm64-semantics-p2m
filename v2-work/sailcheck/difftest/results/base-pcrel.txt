@@ -1,0 +1,34 @@
+# difftest run: ext=empty cases=3000 seed=211 spec=base-pcrel backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 38 instruction forms, 5 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 526 cases at the default 4b5c3d2800, 2474 elsewhere
+
+## sail: both_fault 223, match 2777
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         exc:24:7                  101
+  ldr              exc:permission_fault                                         exc:24:5                   74
+  ldrsw            exc:permission_fault                                         exc:24:7                   30
+  ldrsw            exc:permission_fault                                         exc:24:5                   18
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adr             158      0      0      0      0
+  adrp            158      0      0      0      0
+  ldr             378    175      0      0      0
+  ldrsw           110     48      0      0      0
+  prfm           1973      0      0      0      0
+
+## qemu: both_fault 223, match 2777
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                   175
+  ldrsw            exc:permission_fault                                         SIGSEGV                    48
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adr             158      0      0      0      0
+  adrp            158      0      0      0      0
+  ldr             378    175      0      0      0
+  ldrsw           110     48      0      0      0
+  prfm           1973      0      0      0      0
+
+## sail vs qemu: both_fault 223, match 2777

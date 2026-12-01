@@ -1,0 +1,154 @@
+# difftest run: ext=empty cases=80000 seed=102 spec=base-dpreg backends=qemu,unicorn cpu=neoverse-n2,pauth=off pac=off
+# 2233 instruction forms, 69 mnemonics; Lean MIDR_EL1 410fd493
+
+## qemu: match 80000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adc             540      0      0      0      0
+  adcs            576      0      0      0      0
+  add            3168      0      0      0      0
+  adds           2268      0      0      0      0
+  and            1692      0      0      0      0
+  ands           1008      0      0      0      0
+  asr             468      0      0      0      0
+  bic            1728      0      0      0      0
+  bics           1476      0      0      0      0
+  ccmn           6048      0      0      0      0
+  ccmp           6156      0      0      0      0
+  cinc           1296      0      0      0      0
+  cinv           1260      0      0      0      0
+  cls             288      0      0      0      0
+  clz             288      0      0      0      0
+  cmn             684      0      0      0      0
+  cmp             756      0      0      0      0
+  cneg           1584      0      0      0      0
+  crc32b          216      0      0      0      0
+  crc32cb         288      0      0      0      0
+  crc32ch         216      0      0      0      0
+  crc32cw         180      0      0      0      0
+  crc32cx         252      0      0      0      0
+  crc32h          252      0      0      0      0
+  crc32w          216      0      0      0      0
+  crc32x          252      0      0      0      0
+  csel           6912      0      0      0      0
+  cset            432      0      0      0      0
+  csetm           288      0      0      0      0
+  csinc          6660      0      0      0      0
+  csinv          6696      0      0      0      0
+  csneg          6588      0      0      0      0
+  eon            1584      0      0      0      0
+  eor            1512      0      0      0      0
+  lsl             396      0      0      0      0
+  lsr             360      0      0      0      0
+  madd            504      0      0      0      0
+  mneg            252      0      0      0      0
+  msub            576      0      0      0      0
+  mul             288      0      0      0      0
+  mvn             566      0      0      0      0
+  neg             315      0      0      0      0
+  negs            245      0      0      0      0
+  ngc             280      0      0      0      0
+  ngcs            280      0      0      0      0
+  orn            1015      0      0      0      0
+  orr            1435      0      0      0      0
+  rbit            280      0      0      0      0
+  rev             280      0      0      0      0
+  rev16           280      0      0      0      0
+  rev32           140      0      0      0      0
+  ror             420      0      0      0      0
+  sbc             280      0      0      0      0
+  sbcs            280      0      0      0      0
+  sdiv            455      0      0      0      0
+  smaddl          210      0      0      0      0
+  smnegl          105      0      0      0      0
+  smsubl          280      0      0      0      0
+  smulh           105      0      0      0      0
+  smull           105      0      0      0      0
+  sub            2485      0      0      0      0
+  subs           2100      0      0      0      0
+  tst             560      0      0      0      0
+  udiv            385      0      0      0      0
+  umaddl          245      0      0      0      0
+  umnegl          140      0      0      0      0
+  umsubl          245      0      0      0      0
+  umulh           140      0      0      0      0
+  umull           140      0      0      0      0
+
+## unicorn: match 80000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adc             540      0      0      0      0
+  adcs            576      0      0      0      0
+  add            3168      0      0      0      0
+  adds           2268      0      0      0      0
+  and            1692      0      0      0      0
+  ands           1008      0      0      0      0
+  asr             468      0      0      0      0
+  bic            1728      0      0      0      0
+  bics           1476      0      0      0      0
+  ccmn           6048      0      0      0      0
+  ccmp           6156      0      0      0      0
+  cinc           1296      0      0      0      0
+  cinv           1260      0      0      0      0
+  cls             288      0      0      0      0
+  clz             288      0      0      0      0
+  cmn             684      0      0      0      0
+  cmp             756      0      0      0      0
+  cneg           1584      0      0      0      0
+  crc32b          216      0      0      0      0
+  crc32cb         288      0      0      0      0
+  crc32ch         216      0      0      0      0
+  crc32cw         180      0      0      0      0
+  crc32cx         252      0      0      0      0
+  crc32h          252      0      0      0      0
+  crc32w          216      0      0      0      0
+  crc32x          252      0      0      0      0
+  csel           6912      0      0      0      0
+  cset            432      0      0      0      0
+  csetm           288      0      0      0      0
+  csinc          6660      0      0      0      0
+  csinv          6696      0      0      0      0
+  csneg          6588      0      0      0      0
+  eon            1584      0      0      0      0
+  eor            1512      0      0      0      0
+  lsl             396      0      0      0      0
+  lsr             360      0      0      0      0
+  madd            504      0      0      0      0
+  mneg            252      0      0      0      0
+  msub            576      0      0      0      0
+  mul             288      0      0      0      0
+  mvn             566      0      0      0      0
+  neg             315      0      0      0      0
+  negs            245      0      0      0      0
+  ngc             280      0      0      0      0
+  ngcs            280      0      0      0      0
+  orn            1015      0      0      0      0
+  orr            1435      0      0      0      0
+  rbit            280      0      0      0      0
+  rev             280      0      0      0      0
+  rev16           280      0      0      0      0
+  rev32           140      0      0      0      0
+  ror             420      0      0      0      0
+  sbc             280      0      0      0      0
+  sbcs            280      0      0      0      0
+  sdiv            455      0      0      0      0
+  smaddl          210      0      0      0      0
+  smnegl          105      0      0      0      0
+  smsubl          280      0      0      0      0
+  smulh           105      0      0      0      0
+  smull           105      0      0      0      0
+  sub            2485      0      0      0      0
+  subs           2100      0      0      0      0
+  tst             560      0      0      0      0
+  udiv            385      0      0      0      0
+  umaddl          245      0      0      0      0
+  umnegl          140      0      0      0      0
+  umsubl          245      0      0      0      0
+  umulh           140      0      0      0      0
+  umull           140      0      0      0      0
+
+## qemu vs unicorn: match 80000

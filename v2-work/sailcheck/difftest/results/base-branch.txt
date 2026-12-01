@@ -1,0 +1,116 @@
+# difftest run: ext=empty cases=4000 seed=203 spec=base-branch backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 41 instruction forms, 25 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 2408 cases at the default 4b5c3d2800, 1592 elsewhere
+
+## sail: match 3931, mismatch 69
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  b                98      0      0      0      0
+  b.al             98      0      0      0      0
+  b.eq             98      0      0      0      0
+  b.ge             98      0      0      0      0
+  b.gt             98      0      0      0      0
+  b.hi             98      0      0      0      0
+  b.hs             98      0      0      0      0
+  b.le             98      0      0      0      0
+  b.lo             98      0      0      0      0
+  b.ls             98      0      0      0      0
+  b.lt             98      0      0      0      0
+  b.mi             98      0      0      0      0
+  b.ne             98      0      0      0      0
+  b.nv             98      0      0      0      0
+  b.pl             98      0      0      0      0
+  b.vc             98      0      0      0      0
+  b.vs             98      0      0      0      0
+  bl               98      0      0      0      0
+  blr             176      0      0      0     20
+  br              182      0      0      0     14
+  cbnz            389      0      0      0      0
+  cbz             388      0      0      0      0
+  ret             256      0      0      0     35
+  tbnz            388      0      0      0      0
+  tbz             388      0      0      0      0
+
+value mismatches by cause:
+      69  TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)
+
+### mismatch  blr  [pc]  e.g. d63f02e0  blr x23
+minimal reproducer (mismatch):
+word d63f02e0  pc 70b64ccffc  sp 7e0000f70  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x23 = 50000070b64cd0b8
+  pc: lean 50000070b64cd0b8 emu 70b64cd0b8
+  input line: 149 d63f02e0 00000070b64ccffc 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  br  [pc]  e.g. d61f0220  br x17
+minimal reproducer (mismatch):
+word d61f0220  pc 4b5c3d2800  sp 7e0000f40  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x17 = d400004b5c3d2948
+  pc: lean d400004b5c3d2948 emu 4b5c3d2948
+  input line: 68 d61f0220 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...
+
+### mismatch  ret  [pc]  e.g. d65f02a0  ret x21
+minimal reproducer (mismatch):
+word d65f02a0  pc 4b5c3d2800  sp 7e0000ff0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 5c750a16a376dd57
+  x21 = 1400004b5c3d2914
+  pc: lean 1400004b5c3d2914 emu 4b5c3d2914
+  input line: 141 d65f02a0 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+## qemu: match 3931, mismatch 69
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  b                98      0      0      0      0
+  b.al             98      0      0      0      0
+  b.eq             98      0      0      0      0
+  b.ge             98      0      0      0      0
+  b.gt             98      0      0      0      0
+  b.hi             98      0      0      0      0
+  b.hs             98      0      0      0      0
+  b.le             98      0      0      0      0
+  b.lo             98      0      0      0      0
+  b.ls             98      0      0      0      0
+  b.lt             98      0      0      0      0
+  b.mi             98      0      0      0      0
+  b.ne             98      0      0      0      0
+  b.nv             98      0      0      0      0
+  b.pl             98      0      0      0      0
+  b.vc             98      0      0      0      0
+  b.vs             98      0      0      0      0
+  bl               98      0      0      0      0
+  blr             176      0      0      0     20
+  br              182      0      0      0     14
+  cbnz            389      0      0      0      0
+  cbz             388      0      0      0      0
+  ret             256      0      0      0     35
+  tbnz            388      0      0      0      0
+  tbz             388      0      0      0      0
+
+value mismatches by cause:
+      69  TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)
+
+### mismatch  blr  [pc]  e.g. d63f02e0  blr x23
+minimal reproducer (mismatch):
+word d63f02e0  pc 70b64ccffc  sp 7e0000f70  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x23 = 50000070b64cd0b8
+  pc: lean 50000070b64cd0b8 emu 70b64cd0b8
+  input line: 149 d63f02e0 00000070b64ccffc 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  br  [pc]  e.g. d61f0220  br x17
+minimal reproducer (mismatch):
+word d61f0220  pc 4b5c3d2800  sp 7e0000f40  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x17 = d400004b5c3d2948
+  pc: lean d400004b5c3d2948 emu 4b5c3d2948
+  input line: 68 d61f0220 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...
+
+### mismatch  ret  [pc]  e.g. d65f02a0  ret x21
+minimal reproducer (mismatch):
+word d65f02a0  pc 4b5c3d2800  sp 7e0000ff0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 5c750a16a376dd57
+  x21 = 1400004b5c3d2914
+  pc: lean 1400004b5c3d2914 emu 4b5c3d2914
+  input line: 141 d65f02a0 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+## sail vs qemu: match 4000

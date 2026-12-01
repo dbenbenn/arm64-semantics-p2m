@@ -1,0 +1,73 @@
+# difftest run: ext=empty cases=30000 seed=101 spec=base-dpimm backends=qemu,unicorn cpu=neoverse-n2,pauth=off pac=off
+# 188 instruction forms, 28 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 29595 cases at the default 4b5c3d2800, 405 elsewhere
+
+## qemu: match 30000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add            2560      0      0      0      0
+  adds           1280      0      0      0      0
+  adr             320      0      0      0      0
+  adrp            320      0      0      0      0
+  and            1280      0      0      0      0
+  ands            640      0      0      0      0
+  asr             640      0      0      0      0
+  bfi            1120      0      0      0      0
+  bfxil          1120      0      0      0      0
+  cmn            1280      0      0      0      0
+  cmp            1280      0      0      0      0
+  eor            1280      0      0      0      0
+  extr           1920      0      0      0      0
+  lsl             640      0      0      0      0
+  lsr             480      0      0      0      0
+  mov             960      0      0      0      0
+  movk           1273      0      0      0      0
+  orr            1272      0      0      0      0
+  ror             795      0      0      0      0
+  sbfiz          1272      0      0      0      0
+  sbfx           1113      0      0      0      0
+  sub            2544      0      0      0      0
+  subs           1272      0      0      0      0
+  sxth            159      0      0      0      0
+  tst             636      0      0      0      0
+  ubfiz          1272      0      0      0      0
+  ubfx           1113      0      0      0      0
+  uxtb            159      0      0      0      0
+
+## unicorn: match 30000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add            2560      0      0      0      0
+  adds           1280      0      0      0      0
+  adr             320      0      0      0      0
+  adrp            320      0      0      0      0
+  and            1280      0      0      0      0
+  ands            640      0      0      0      0
+  asr             640      0      0      0      0
+  bfi            1120      0      0      0      0
+  bfxil          1120      0      0      0      0
+  cmn            1280      0      0      0      0
+  cmp            1280      0      0      0      0
+  eor            1280      0      0      0      0
+  extr           1920      0      0      0      0
+  lsl             640      0      0      0      0
+  lsr             480      0      0      0      0
+  mov             960      0      0      0      0
+  movk           1273      0      0      0      0
+  orr            1272      0      0      0      0
+  ror             795      0      0      0      0
+  sbfiz          1272      0      0      0      0
+  sbfx           1113      0      0      0      0
+  sub            2544      0      0      0      0
+  subs           1272      0      0      0      0
+  sxth            159      0      0      0      0
+  tst             636      0      0      0      0
+  ubfiz          1272      0      0      0      0
+  ubfx           1113      0      0      0      0
+  uxtb            159      0      0      0      0
+
+## qemu vs unicorn: match 30000

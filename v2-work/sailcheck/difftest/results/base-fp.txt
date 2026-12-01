@@ -1,0 +1,631 @@
+# difftest run: ext=empty cases=5000 seed=205 spec=base-fp backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 497 instruction forms, 48 mnemonics; Lean MIDR_EL1 410fd493
+
+## sail: both_fault 491, lean_faults 1580, match 2916, mismatch 13
+(sail: 175 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  fcvtau           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtzs           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  ucvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtms           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtns           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtzu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  scvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtpu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtas           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtps           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtnu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  fcvtmu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                   40
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fmovGprVec_                         exc:00:0                    6
+  ?(llvm: invalid) exc:SIGILL:_instruction_not_implemented_by_this_CPU          exc:00:0                    4
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpFixedConv_                        exc:00:0                    1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0     11      0      0      0
+  fabs             11      0     11      0      0
+  fadd             22      0     11      0      0
+  fccmp           336      0    168      0      0
+  fccmpe          320      0    160      0      0
+  fcmp             30      0     10      0      0
+  fcmpe            20      0     10      0      0
+  fcsel           320      0    160      0      0
+  fcvt             20      0     20      0      0
+  fcvtas           80     40     40      0      0
+  fcvtau           80     40     40      0      0
+  fcvtms           80     40     40      0      0
+  fcvtmu           80     40     40      0      0
+  fcvtns           80     40     40      0      0
+  fcvtnu           80     40     40      0      0
+  fcvtps           80     40     40      0      0
+  fcvtpu           80     40     40      0      0
+  fcvtzs          160     40     80      0      0
+  fcvtzu          160     40     80      0      0
+  fdiv             20      0     10      0      0
+  fjcvtzs           0      0     20      0      0
+  fmadd            20      0     10      0      0
+  fmax             20      0     10      0      0
+  fmaxnm           20      0     10      0      0
+  fmin             20      0     10      0      0
+  fminnm           20      0     10      0      0
+  fmov            160      0    100      0      0
+  fmsub            20      0     10      0      0
+  fmul             20      0     10      0      0
+  fneg             10      0     10      0      0
+  fnmadd           20      0     10      0      0
+  fnmsub           20      0     10      0      0
+  fnmul            20      0     10      0      0
+  frint32x          0      0     20      0      0
+  frint32z          0      0     10      0      0
+  frint64x          0      0     20      0      0
+  frint64z          0      0     10      0      0
+  frinta           18      0     10      0      2
+  frinti           20      0     10      0      0
+  frintm           18      0     10      0      2
+  frintn           17      0     10      0      3
+  frintp           17      0     10      0      3
+  frintx           19      0     10      0      1
+  frintz           18      0     10      0      2
+  fsqrt            20      0     10      0      0
+  fsub             20      0     10      0      0
+  scvtf           160     40     80      0      0
+  ucvtf           160     40     80      0      0
+
+value mismatches by cause:
+      13  Isla integer limit (clamp counter > 0; a harness limit, see sailcheck/RESULTS.md section 4)
+
+lean faults by reason (v2 raises an Exception, sail executes):
+     580  exc:unsupported_FP/SIMD:_fmovGprVec_
+     328  exc:unsupported_FP/SIMD:_fpCondCompare_
+     191  exc:unsupported_FP/SIMD:_fpDataProc1_
+     160  exc:unsupported_FP/SIMD:_fpFixedConv_
+     160  exc:unsupported_FP/SIMD:_fpCondSelect_
+      91  exc:unsupported_FP/SIMD:_fpDataProc2_
+      40  exc:unsupported_FP/SIMD:_fpDataProc3_
+      20  exc:unsupported_FP/SIMD:_fpCompare_
+      10  exc:unsupported_FP/SIMD:_fpImm_
+
+lean faults, one example per mnemonic and reason:
+  fabs       1ee0c10b fabs h11, h8                             exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fadd       1ef628bc fadd h28, h5, h22                        exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmp      1eea050a fccmp h8, h10, #10, eq                   exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmpe     1ee876f7 fccmpe h23, h8, #7, vc                   exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmp       1ee521a0 fcmp h13, h5                             exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmpe      1ef22390 fcmpe h28, h18                           exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=16)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcsel      1efd9fa4 fcsel h4, h29, h29, ls                   exc:unsupported_FP/SIMD:_fpCondSelect_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvt       1ee2c122 fcvt d2, h9                              exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=5)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtas     1ee40098 fcvtas w24, h4                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtau     1ee50279 fcvtau w25, h19                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtms     1ef0001f fcvtms wzr, h0                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=2_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtmu     9ef10342 fcvtmu x2, h26                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=2_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtns     1ee00021 fcvtns w1, h1                            exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtnu     9ee103de fcvtnu x30, h30                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtps     1ee8013f fcvtps wzr, h9                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=1_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtpu     1ee90051 fcvtpu w17, h2                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=1_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     1ef80385 fcvtzs w5, h28                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     9ed86f78 fcvtzs x24, h27, #37                     exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=3_opcode=0_scale=27)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     9ef9011f fcvtzu xzr, h8                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     1ed9dddf fcvtzu wzr, h14, #9                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=0_ftype=3_rmode=3_opcode=1_scale=55)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fdiv       1efb1b8a fdiv h10, h28, h27                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fjcvtzs    1e7e02df fjcvtzs wzr, d22                         exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=1_rmode=3_opcode=6)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmadd      1fc43351 fmadd h17, h26, h4, h12                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmax       1ee94989 fmax h9, h12, h9                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnm     1eeb69a4 fmaxnm h4, h13, h11                      exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=6)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmin       1ee0584c fmin h12, h2, h0                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fminnm     1efc7a38 fminnm h24, h17, h28                     exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee700da fmov h26, w6                             exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee0439c fmov h28, h28                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1eed701c fmov h28, #0.84375000                    exc:unsupported_FP/SIMD:_fpImm_(ftype=3_imm8=107)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmsub      1fc3d556 fmsub h22, h10, h3, h21                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmul       1eea0a94 fmul h20, h20, h10                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fneg       1ee14084 fneg h4, h4                              exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmadd     1ff82fae fnmadd h14, h29, h24, h11                exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmsub     1febcc51 fnmsub h17, h2, h11, h19                 exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmul      1efb8817 fnmul h23, h0, h27                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint32x   1e28c3e8 frint32x s8, s31                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=0_opcode=17)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint32z   1e684309 frint32z d9, d24                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=1_opcode=16)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint64x   1e29c2c9 frint64x s9, s22                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=0_opcode=19)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint64z   1e694009 frint64z d9, d0                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=1_opcode=18)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinta     1ee64350 frinta h16, h26                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=12)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinti     1ee7c084 frinti h4, h4                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=15)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintm     1ee541ee frintm h14, h15                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=10)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintn     1ee440b8 frintn h24, h5                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintp     1ee4c0ff frintp h31, h7                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=9)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintx     1ee741f0 frintx h16, h15                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=14)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintz     1ee5c108 frintz h8, h8                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=11)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsqrt      1ee1c129 fsqrt h9, h9                             exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsub       1efd38a5 fsub h5, h5, h29                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      1ee200b6 scvtf h22, w5                            exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      9ec250cd scvtf h13, x6, #44                       exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=0_opcode=2_scale=20)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      1ee30334 ucvtf h20, w25                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      9ec3afe0 ucvtf h0, xzr, #21                       exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=0_opcode=3_scale=43)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+
+### mismatch  frinta  [fpsr,note,v11]  e.g. 1e66424b  frinta d11, d18
+minimal reproducer (mismatch):
+word 1e66424b  pc 4b5c3d2800  sp 7e0001050  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 a432516a40c3b141
+  v18 = 0001000083ff82ba7338000140000813
+  fpsr: lean 00000000 emu 00000010
+  v11: lean 00000000000000007338000140000813 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 1662 1e66424b 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  frinta  [fpsr,note,v5]  e.g. 1e664045  frinta d5, d2
+minimal reproducer (mismatch):
+word 1e664045  pc 4b5c3d2800  sp 7e0000fe0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 dd1a51a00cf17e50
+  v2 = 37ccfa8b267c85516dc12015bbb077d3
+  fpsr: lean 00000000 emu 00000010
+  v5: lean 00000000000000006dc12015bbb077d3 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 4129 1e664045 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  frintm  [note,v12]  e.g. 1e6540ec  frintm d12, d7
+minimal reproducer (mismatch):
+word 1e6540ec  pc 4b5c3d2800  sp 7e0001040  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  v7 = 8518c0bb2c093f884d76585ac158dae7
+  v12: lean 00000000000000004d76585ac158dae7 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 4734 1e6540ec 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  frintm  [note,v15]  e.g. 1e65428f  frintm d15, d20
+minimal reproducer (mismatch):
+word 1e65428f  pc 4b5c3d2800  sp 7e0000fc0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  v20 = dd2c3242cd33be4f55c73ff8267004a2
+  v15: lean 000000000000000055c73ff8267004a2 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 292 1e65428f 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  frintn  [note,v9]  e.g. 1e644129  frintn d9, d9
+minimal reproducer (mismatch):
+word 1e644129  pc 4b5c3d2800  sp 7e0000fc0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 981917e054690de
+  v9 = 9962979879874966521a1610789e43f2
+  fpsr: lean 00000000 emu 00000010
+  v9: lean 0000000000000000521a1610789e43f2 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 2379 1e644129 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  frintp  [fpsr,note,v3]  e.g. 1e64c263  frintp d3, d19
+minimal reproducer (mismatch):
+word 1e64c263  pc 4b5c3d2800  sp 7e0001060  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  v19 = 0f48d30715d4e8c4708cbaa4a5430e44
+  fpsr: lean 00000000 emu 00000010
+  v3: lean 0000000000000000708cbaa4a5430e44 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  input line: 1757 1e64c263 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  frintp  [note,v3]  e.g. 1e64c263  frintp d3, d19
+word 1e64c263  pc 4b5c3d2800  sp 7e0000f00  nzcv 3  fpsr 08000095  pages ww (base 7e0000000)
+  x0 = fb1bfe6c34637143
+  x1 = eaf937cae849a29e
+  x2 = 8b95d739aef4a54b
+  x3 = 00000007e0000f2e
+  x4 = 0000000000000080
+  x5 = 0000000080000000
+  x6 = 9f3f4b2ffd137e58
+  x7 = 49bdabdd8b02213a
+  x8 = aa821c20946f77d1
+  x9 = ec450c0731387110
+  x10 = f53b7f43a9de077f
+  x11 = ffffffffffffffff
+  x12 = fffffffffffffffe
+  x13 = 00000007e0000f68
+  x14 = 00000007e000103b
+  x15 = 00000000ffff0000
+  x16 = 00000007e00010d1
+  x17 = 00000007e0000fcd
+  x18 = 00000007e0000f31
+  x19 = 000000000000001f
+  x20 = 0000000000000001
+  x21 = 9952cd5a757e7c79
+  x22 = 3f0b4cb53302eb14
+  x23 = 06dbb91fdaada076
+  x24 = 22000007e0000f06
+  x25 = 0efde28f251c2b6d
+  x26 = 00000007e0001067
+  x27 = 948315995463df07
+  x28 = 00000007e0000f78
+  x29 = ee8cc21a8e272c80
+  x30 = 454a894b3b74504e
+  v0 = 0001ffff8000a0318c1b3c7363814000
+  v1 = 80808f538dabec1702d0fe99f74a817f
+  v2 = 3c54e299ebba80014b4d80001b178000
+  v3 = 3ff00000e63156be3ff00000d19c5114
+  v4 = 4000000094fc0e073f806fdc3095e88c
+  v5 = d67c1f692771d74fa73e6517b6b8b747
+  v6 = 0d5fdb72d232d25a7ecc770e1335963d
+  v7 = 7fff7fff0001ff9dc70b800083ff3cc5
+  v8 = 4000000000000000686ec2b26c1d4e90
+  v9 = 38267872b488dde9d2eafd1cadf2e34d
+  v10 = 54604259b81f1cf447f0c3d179044c28
+  v11 = df613b53cce620da240f997ce169cca1
+  v12 = 13b513ba0000000131fe9e91c7ac9f00
+  v13 = c00000023cec7fff62a43bff7fff13be
+  v14 = ffc00000fffffffeb973dda8b48b35d1
+  v15 = ff80000011357fa5800000013f80ecfe
+  v16 = 1b2a750edad9a351bee6b542ffb7e501
+  v17 = fffffffffffffffebff0000000000000
+  v18 = 9f4635d63f800000ff7fffff00000000
+  v19 = 853e79387fa3b5ff7f560dfb33bd56c8
+  v20 = 3f8017747fffffff3f8000019133bd85
+  v21 = f2c0b71e82ffbec8cca07a6b296e467c
+  v22 = 7969256b98f6223ff716238e42919562
+  v23 = ffffffffffffffffffffffffffffffff
+  v24 = ffffffffffffffffffffffffffffffff
+  v25 = c000000000000000438b18c87d3cbb2c
+  v26 = 0001fffe000200024b0e151d80010000
+  v27 = fff80000000000007ff0000000000001
+  v28 = 3c3ebc00400070bf000003ffbbff3ec1
+  v29 = 80000001bf7fffff0000000000000000
+  v30 = 798713eff52f8f84674760feb9f6ac69
+  v31 = 3c69599de9680001901080003bbced55
+  mem[7e0000f00..7e0001100) = 9ea0f3f259ee3f5ddf8d4277abb937a796da7583020c25f7af5a9ed5ee78cefe9fae3aa6b1d4a423f9ca615b1907080c3f945d1a1c24c073542aa753a60c8426e05761aa01a263cf1b3575048e4acbc4a5a4b7bd2dd7e56d7c8213fa427b1da573f49e5ea29954da9f87d7a1c64433dcc86536a6f45bc001c19791407092dac10952759e62d9ac920b94af54fa291a7ff264644e814079bc177dfd933548187a4b35e6b59ae4cb8c9f85b93f851ee083643e06ad20cfa564531ccc7aea6260c48114823af9874a21a37eb122fa75a8493b7b3c0b1389cc27d5b9b81c4f822b2e5e59bd42f2b03e198a5663ea365c7c4ef8893bbfa2c7caaa38fe12bc19d638f4d2104545a78cd88462f717de782db349601375469a377a827e699534de937738110f4290db46169b1bb8be72932ce400199faf236509bc31e9714c0f1407c5a2e2c36d77b025341e73f245abe9c3b68c459ebcf4e4238cd7350b6bdc87f0464d2120c48ec77dab3d6208e4f663efdae4287ffa6ba17eae5d1dc75193a184e15c4b0c5316c482b6e7d00d396dd125632cdf3a8cf367ec0122ea0981ab52e11234e1a1bac1cf6549856317928b2c97dd732db0a145d58510f539adc540b5f9c8ccbe2e305da95eecd7a6e06b731c618b59c316113be1d81e86e5ed1adb45230cb012dd46c351413685f11081b9dc15d3fd6ee171973c05d63ee762e83e1da02306
+  v3: lean 00000000000000007f560dfb33bd56c8 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+
+### mismatch  frintx  [fpsr,note,v11]  e.g. 1e67418b  frintx d11, d12
+word 1e67418b  pc 4b5c3d2800  sp 7e0001080  nzcv 0  fpsr 0800000e  pages wr (base 7e0000000)  tpidr_el0 335f3697417eb61a
+  x0 = 2b2290bd66a58fa1
+  x1 = 00000007e0000fa9
+  x2 = ffffffffffffffff
+  x3 = 6a5bbe507da73e98
+  x4 = 6c000007e0000f07
+  x5 = 0000000000000001
+  x6 = 392284d69c54096a
+  x7 = 00000007e0001033
+  x8 = e0000007e0000f74
+  x9 = 00000007e0000f53
+  x10 = 1cfd53f8471ccd06
+  x11 = 76000007e0001093
+  x12 = 000000000000ffff
+  x13 = 00000007e0000ff2
+  x14 = 00000007e00010d1
+  x15 = fffffffffffffffe
+  x16 = 8000000000000001
+  x17 = 5be2aa78674da426
+  x18 = 00000007e0000f26
+  x19 = 09000007e00010bd
+  x20 = 00000007e0001028
+  x21 = 3f1336a6064e9c8e
+  x22 = 00000007e0000f00
+  x23 = 0b7a52deebd8fc21
+  x24 = 04a570738b5a4990
+  x25 = fffffffffffffffe
+  x26 = 00000007e0000f8b
+  x28 = 00000007e0001030
+  x29 = e488c1b5430768d7
+  x30 = c57b63bc6ce4ec36
+  v0 = 7ff00000000000013ff00000c1bc6b83
+  v1 = 00000001800000013f8000003f80009b
+  v2 = f4e1a51c0000000241b204dbff800000
+  v3 = 16c3b7a177090e407bb47b049391edfe
+  v4 = 49448deff3f325059f945b32ac5b58a2
+  v5 = c0000000332192043f80c6cbe44a400d
+  v6 = bae27f2b7b8240a176f9fe2a3446801e
+  v7 = 79c9eba7000000013f80dc082d927b6e
+  v8 = 7f800001ff35155e80000001d420a4d4
+  v9 = 58494e3bfaf57c583f80909ea504374e
+  v10 = ffffffffffffffff284b0e693cbba7a7
+  v11 = aec83d937e21ca0362acb35b4cebd113
+  v12 = 000000000000000173f2031c4075f81c
+  v13 = 8b51b175ac8df8008aab9c5907353602
+  v14 = 8d36ae0ae7950b8e7fc608f58eb17291
+  v15 = 7fb781fe001b3f3de57601a77f936ea1
+  v16 = ffffffffffffffffffffffffffffffff
+  v17 = fd8b02ac6527b6953aa408fc73bd8182
+  v18 = fc9c9be3cb528b7397610f6eddc27299
+  v19 = ffffffffffffffffffffffffffffffff
+  v20 = 4f1078b7df34d95afff0000000000000
+  v21 = 3ff000005683bc00efc71d92df720924
+  v22 = 3f80c92bffffffff44aacc21658dca2c
+  v23 = 4c7e382c212d98acc8ccbe3a448872b9
+  v24 = 2757a5f8b6ad07771c596a2acbfd8b3f
+  v25 = 8d0840001a54bc01400003ffcf7e101b
+  v26 = ae2f7ec308184091d45d7e554d882443
+  v27 = 40000000ffffffff9d890d28ffc00000
+  v29 = 0a25dd7a3f80d6667f8000005ec017c0
+  v30 = 6ed2fffe3c01ffff30477fff3ccbfc01
+  v31 = b421eaadf464ade2eb5cade827f93023
+  mem[7e0000f00..7e0001100) = 03bb75671028f9d037d146a9bab5a86eb07896b9ed1bdafcf54cc9a95f048b4d09f809524026c14279b675a8bbc4c779c3565b355515015b1d4b085a9db8b5169925b55fce6f3aa29ae249949c939f8d1e8a826ae800d4984ebef2bac89d9f3f8ca48c3b6bfeb3c8345ee5b85a98f044cbdd79f0bc37fede1346c693cdc70da2f0e7c1cdc2d176f586100dfe61a859cfcab544d00185a554dda23e8dad12715924eeffac92d241492c0e50721a2f29dce2d961fbe7e533bf7e012f0757ff73ed7a928761554dc60b0072a96fed427a4b6391377f361ef077a932890b84c711d9f3aeee8686f4ff4c0146888453320fe44ceda0c0ae5f4f3d3312dcf5a10d6d4df426f4f5eaa4712d3780b048f96e909b1e83f319b0177d00993b5e443fc5c63b546131605d2e25f424bdf6412887ea0a73a22ed996c7280d434197dc94a5370cb4c8cea23fd769bf3005c19a95014784c868d8eb981eaf118ed39c83d812b215a6b52372b7bcb94de94422540a889596f92983a5b6e3d6c4fdb73fc3b68e4be92253bd52b48d7c67597fbfccc536498df7cf060abb1b9fe15395d8f809ceb7de56196a5c4f8d661841d85b21d5ab6bfabeabe992a25bf82014c7581d5bf9f1d30aaf59185622555dc619a91cc8dd44eeee74b7a44ebf5212cecd07610138814c39d4e7f6ea59c4a9d4b26565784d8987816f79a852fc103f35d63ee21f14f6f5
+  fpsr: lean 0800000e emu 0800001e
+  v11: lean 000000000000000073f2031c4075f81c emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+
+### mismatch  frintz  [fpsr,note,v1]  e.g. 1e65c021  frintz d1, d1
+word 1e65c021  pc 4b5c3d2800  sp 7e0000f80  nzcv a  fpsr 00000000  pages wn (base 7e0000000)
+  x0 = 4120350a293a9f8f
+  x1 = 00000007e00010f2
+  x2 = 00000007e0000fd8
+  x3 = 00000007e0000f16
+  x4 = c47e6c641b6baa11
+  x5 = 66000007e0000ffd
+  x6 = 00000007e0001039
+  x7 = 00000007e00010d7
+  x8 = 00000007e0000f9b
+  x9 = 0000000000000002
+  x10 = 0000000080000000
+  x11 = 62568f90a7abc8eb
+  x12 = 00000000ffffffff
+  x13 = 0000000000010000
+  x14 = f49e1d2c84d71c68
+  x16 = f970e74ff4576e1e
+  x17 = 00000007e0001086
+  x18 = 00000000fffffffe
+  x19 = c45a80bf4922da0d
+  x20 = bce32418787eba11
+  x21 = edc1766714c3edf3
+  x22 = 0000000000000100
+  x23 = 00000007e000108a
+  x24 = 8f989eff82134cbb
+  x25 = 00000007e0001029
+  x26 = 00000007e0000f01
+  x27 = 0000000000000002
+  x28 = 00000007e00010dd
+  x29 = 60d42932811ebb89
+  x30 = 12812cb871b04e2f
+  v0 = 1fc3571d734b7560ee4d67bfab09657b
+  v1 = 6e8d9b2091947fa6ec81c2c3000a88b5
+  v2 = 3f800001c89fe4173f805df240000000
+  v3 = 00000002a9359f8580000000ffffffff
+  v4 = 3f8040787f7fffff63b5906d1d1d3c9a
+  v5 = b9d70c52807fffffbaf727275eb1671f
+  v6 = 3ff00000973b984aec83be485781fd22
+  v7 = 000000000000000012fe7d8effefd693
+  v8 = 2c40768c339005ee8000f7a83cffe0e5
+  v9 = 0000000290d4182e775268b5007fffff
+  v10 = 72d340f74d6bfb2c86bb0a0f9c974e65
+  v11 = 04003c965973896fc36c000000008001
+  v12 = dd1fba8084045ee7800000016803a109
+  v13 = 38896e3a5e3efdfa8000000080000000
+  v14 = fbff7fff6449fbffe5b870dc8000fc00
+  v15 = 80000000000000003ff00000ecf17118
+  v16 = 00000000000000003ff00000005b148c
+  v17 = 7fffffff2da8801c809e3aeb77c0a432
+  v18 = 48843f70c807edf46a31bb238b42416d
+  v19 = 7fce8f40d5eefcfe807f66d92f5137b6
+  v20 = 352e2b89401dcf0181db709f80098169
+  v21 = dcd5b5c37f800000ffc00000fb18e90f
+  v23 = 800000017fffffff400000000e84f55e
+  v24 = 00004fe70001fc13d8c400003cb1c000
+  v25 = 3ff00000000000017ff8000000000000
+  v26 = f6f7a546e7749f7dfff0000000000001
+  v27 = 7fd9ec7f83407b00026702d902febfc6
+  v28 = 357951c12b4c907ede230ee2fa2d3dc4
+  v29 = 0000000299502ce63f8030e800000001
+  v30 = 49ed478e1da97e52c000000000000000
+  v31 = c5a668001e33a73f880b6dbeccab7d81
+  mem[7e0000f00..7e0001100) = 5489b3da89b1e6109007524a8bc6eeb915f4f7933b29ff1e777295c0ae63ee074addd9082d533e1cd24f5ce06d2fdbfe055e93d568213a8d048ad1a8695646469c14e1a32e62d33997acf39aa86e7f595bf1b3e14a7b160dd8fd6e8aa2d67cfa4fa3da9beafe124e0e100f8b3fc26d2dfb68655a962a36a190c47e840ff976998f07cd29dcdf023256cf976e2b1faafc6f20c9b26110d4a754a9dad7b94463d99d5e25a6670397ffe6251e09f0c47c2e5e44e06469427fb00d376b00e7f76fa9697f54e192a5e9be5f2fcdf767fc7c314b9ddd45bd3abeb1464ec7b2b5fa3cdca9e7b83da7d2ce5ed535bb337dd455405e85d24cc70ea3ca2c1b58152cc35494a2623e0a7ad161f1a7816f6d1ac2dfde66335a0f02c92fb845f10a0810327f82fe1cfa026aaa9997b949381a9d2c240397f4fb1378657d78c4307e4fa02fb8e129a45e3ab42b93ecf0228ca7940af41dc59e0d2111e510a75d4306577e10d901b17e9790bc4ce8ff3bbd3cf1c624f0fafd4a7e4ed2bc894e73cfaf463d5186730d4347d4ae0d267e58728aa55c29dcacc7cd065668fb059f212a406a3ec12ccb03f4199a0116bae6526b221eaf2a06a7e13d2e30e6e20f3103a355ff5eb30780e037b44ebae09ae01a76dc3e48571ac71cd42f7a32e256ac58243750ab81e0c6d67f94caa92e5a9371f1844200b1f4001e52101f5cf64d517a936e777f9f7f41
+  fpsr: lean 00000000 emu 00000010
+  v1: lean 0000000000000000ec81c2c3000a88b5 emu 0000000000000000c7cfffffffffffff
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+
+### mismatch  frintz  [note,v10]  e.g. 1e65c04a  frintz d10, d2
+word 1e65c04a  pc 4b5c3d2800  sp 7e0000f20  nzcv c  fpsr 08000088  pages ww (base 7e0000000)  tpidr_el0 e45d3304fc3b8cfa
+  x0 = 00000007e00010bb
+  x1 = 0000000000010000
+  x2 = 0000000000000020
+  x3 = e24bd95af57ac1f6
+  x4 = c2b63bd806d69553
+  x5 = 9263e21ffeb63308
+  x6 = 5d4b922bdda86e3d
+  x7 = 00000007e0001071
+  x8 = e9bdb2cbcd08c75b
+  x9 = 00000007e0000f85
+  x10 = 0000000080000001
+  x11 = fc109b80c93214ab
+  x12 = 00000007e0000f7e
+  x13 = 00000007e0000ff0
+  x14 = 0000000000000080
+  x16 = ef32c1fa4c90d94a
+  x17 = 00000007e0000f44
+  x18 = 000000000000ffff
+  x19 = ffffffffffffffff
+  x20 = aa000007e0000f46
+  x21 = 00000000ffffffff
+  x22 = 00000007e0000fda
+  x23 = ecda9f8751c767e8
+  x24 = 5555555555555555
+  x25 = 00000007e0001046
+  x26 = ff553479044c3962
+  x27 = 0d02c633a9e8fb72
+  x28 = ffffffffffffffc5
+  x29 = 00000007e0001059
+  x30 = 00000007e0000f72
+  v0 = 599b9e405c8eb4e33ff0000000000000
+  v1 = e47a401c99f393453c28ac2b6409cdad
+  v2 = 40000000000000007ad3e7c5518a2796
+  v3 = bc004000fffefffeaec9da5dbc008000
+  v4 = 80fe430015ff80805c740081bdffcb77
+  v5 = 00b86fb7f2fefe475df9994c00d2537f
+  v6 = 47c5bc00800080003ca198c900000002
+  v7 = 5c0f5f792a6b59727f517f4601b150d1
+  v8 = 8604454046a1f82805c727d41a028801
+  v9 = 3f80f59e7f8000004167ef26ff800001
+  v10 = fffffffe80000000e4f5c84b7a496023
+  v11 = 142ab5cb07397b0c8000000000000001
+  v12 = d4de7d166d77a8bd3fc91376326d4c4d
+  v13 = ffffffffffffffffffffffffffffffff
+  v14 = 3f80dd2a3e4d88b608d3d6bd8550e387
+  v15 = 133df4ffa36f8e81fe51207940b540b7
+  v16 = 3c9f97039a127c00349c15cb3c81a477
+  v17 = ffffffffffffffffffffffffffffffff
+  v18 = ced83c0300019d55c0005ad43c11750b
+  v19 = 0f888f98cedf56ea407d368c06f228f1
+  v20 = 0001cb0efc0180013c279dee7e000001
+  v21 = ffff28a1fc0091c93c15ce2efffe0000
+  v22 = 84d50002b1514000233f3c3cc5a77fff
+  v23 = 2da8bdb63f80ac3fffc00000a4f43d05
+  v24 = db6e021460100be8fd5b7fa29f0d297a
+  v25 = 0400110d7bffed19bbff3c8100013c94
+  v26 = 81ab7801a531b23a02957fa2647f724d
+  v27 = 7fffffff7bff3c5a3c9e535340007c00
+  v28 = 5c9705ce94e13396d04a992e4b90d6fa
+  v29 = d3270f5632fbc86c3f8057c680000000
+  v30 = 40000000000000008010000000000000
+  v31 = fea825b9b4b2a6b42f6afc7aaa2163cb
+  mem[7e0000f00..7e0001100) = f9eec96f37bf6fb1b5e13ff3cb6d9792a47cc3aa8f56fa8318d4583c5beb69e742d91761e946fb1f4cf2310fecdfc4f59ce4374739236495f060cabca6795e1eef6982f2e09873e65d54e38616ca42d1a911407c6a17e47fa6c9beea84bfbbb19f4b594f96470a0fd7125f5407df2ab9c58be9528293576d57e02f35d5ed80e3457c51f69a6b967f22a3bfc53e9c5d71dedf98c7706423a76f4710d61c4c6dbf7f8d25d7e1fb8427e344d9d82cca96ec2239efa96d3691f457586988072c0e4607a5734b892aba210b3bc75506c53030ba84a393194e9636f965c974cd3506827c0d63513d1883a3e27aa4f3850b11a33ae852b213d724895d01e00bb82e5d288ccabbd4e214e25e4171a7fd6bf39d2a8e3b5f9d9f5d9a69b8b8c459d7646d86d8004e602778be05233982d604c90ac832283987e0b87146af173f6086b4cd98a96ca33ef1fb4e59efe25f7da47afe31d63d86e1cc1aa8a87caedd44ebde6e5fe92fe3b69e037cac099880477666d05308d8c872ffa386dd5c215d402d08e78fd4b65efaa7def08a0a8300c3d4cf5fd4ad1aaa0b0a30e137f067b780c00aae2d9e5b8f68f06c5b76830540e9a743fd9da38b832948496ecf35ac48c08e1deb28b5ae7ec75ed8b3592f507133a90477d7cb3e4d77dd63b76c77f0500c7ab3211d8b985280031517ddd7cdf2ef39a2bd23484004ffc6d8cd67dcd47ce066b156f6
+  v10: lean 00000000000000007ad3e7c5518a2796 emu 000000000000000047c0000000000000
+  note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+
+## qemu: both_fault 491, lean_faults 1580, match 2929
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  fcvtau           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtzs           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  ucvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtms           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtns           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtzu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  scvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtpu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtas           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtps           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtnu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fcvtmu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fmovGprVec_                         SIGILL                      6
+  ?(llvm: invalid) exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                      4
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpFixedConv_                        SIGILL                      1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0     11      0      0      0
+  fabs             11      0     11      0      0
+  fadd             22      0     11      0      0
+  fccmp           336      0    168      0      0
+  fccmpe          320      0    160      0      0
+  fcmp             30      0     10      0      0
+  fcmpe            20      0     10      0      0
+  fcsel           320      0    160      0      0
+  fcvt             20      0     20      0      0
+  fcvtas           80     40     40      0      0
+  fcvtau           80     40     40      0      0
+  fcvtms           80     40     40      0      0
+  fcvtmu           80     40     40      0      0
+  fcvtns           80     40     40      0      0
+  fcvtnu           80     40     40      0      0
+  fcvtps           80     40     40      0      0
+  fcvtpu           80     40     40      0      0
+  fcvtzs          160     40     80      0      0
+  fcvtzu          160     40     80      0      0
+  fdiv             20      0     10      0      0
+  fjcvtzs           0      0     20      0      0
+  fmadd            20      0     10      0      0
+  fmax             20      0     10      0      0
+  fmaxnm           20      0     10      0      0
+  fmin             20      0     10      0      0
+  fminnm           20      0     10      0      0
+  fmov            160      0    100      0      0
+  fmsub            20      0     10      0      0
+  fmul             20      0     10      0      0
+  fneg             10      0     10      0      0
+  fnmadd           20      0     10      0      0
+  fnmsub           20      0     10      0      0
+  fnmul            20      0     10      0      0
+  frint32x          0      0     20      0      0
+  frint32z          0      0     10      0      0
+  frint64x          0      0     20      0      0
+  frint64z          0      0     10      0      0
+  frinta           20      0     10      0      0
+  frinti           20      0     10      0      0
+  frintm           20      0     10      0      0
+  frintn           20      0     10      0      0
+  frintp           20      0     10      0      0
+  frintx           20      0     10      0      0
+  frintz           20      0     10      0      0
+  fsqrt            20      0     10      0      0
+  fsub             20      0     10      0      0
+  scvtf           160     40     80      0      0
+  ucvtf           160     40     80      0      0
+
+lean faults by reason (v2 raises an Exception, qemu executes):
+     580  exc:unsupported_FP/SIMD:_fmovGprVec_
+     328  exc:unsupported_FP/SIMD:_fpCondCompare_
+     191  exc:unsupported_FP/SIMD:_fpDataProc1_
+     160  exc:unsupported_FP/SIMD:_fpFixedConv_
+     160  exc:unsupported_FP/SIMD:_fpCondSelect_
+      91  exc:unsupported_FP/SIMD:_fpDataProc2_
+      40  exc:unsupported_FP/SIMD:_fpDataProc3_
+      20  exc:unsupported_FP/SIMD:_fpCompare_
+      10  exc:unsupported_FP/SIMD:_fpImm_
+
+lean faults, one example per mnemonic and reason:
+  fabs       1ee0c10b fabs h11, h8                             exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fadd       1ef628bc fadd h28, h5, h22                        exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmp      1eea050a fccmp h8, h10, #10, eq                   exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmpe     1ee876f7 fccmpe h23, h8, #7, vc                   exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmp       1ee521a0 fcmp h13, h5                             exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmpe      1ef22390 fcmpe h28, h18                           exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=16)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcsel      1efd9fa4 fcsel h4, h29, h29, ls                   exc:unsupported_FP/SIMD:_fpCondSelect_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvt       1ee2c122 fcvt d2, h9                              exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=5)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtas     1ee40098 fcvtas w24, h4                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtau     1ee50279 fcvtau w25, h19                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtms     1ef0001f fcvtms wzr, h0                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=2_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtmu     9ef10342 fcvtmu x2, h26                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=2_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtns     1ee00021 fcvtns w1, h1                            exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtnu     9ee103de fcvtnu x30, h30                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtps     1ee8013f fcvtps wzr, h9                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=1_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtpu     1ee90051 fcvtpu w17, h2                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=1_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     1ef80385 fcvtzs w5, h28                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     9ed86f78 fcvtzs x24, h27, #37                     exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=3_opcode=0_scale=27)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     9ef9011f fcvtzu xzr, h8                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     1ed9dddf fcvtzu wzr, h14, #9                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=0_ftype=3_rmode=3_opcode=1_scale=55)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fdiv       1efb1b8a fdiv h10, h28, h27                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fjcvtzs    1e7e02df fjcvtzs wzr, d22                         exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=1_rmode=3_opcode=6)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmadd      1fc43351 fmadd h17, h26, h4, h12                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmax       1ee94989 fmax h9, h12, h9                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnm     1eeb69a4 fmaxnm h4, h13, h11                      exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=6)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmin       1ee0584c fmin h12, h2, h0                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fminnm     1efc7a38 fminnm h24, h17, h28                     exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee700da fmov h26, w6                             exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee0439c fmov h28, h28                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1eed701c fmov h28, #0.84375000                    exc:unsupported_FP/SIMD:_fpImm_(ftype=3_imm8=107)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmsub      1fc3d556 fmsub h22, h10, h3, h21                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmul       1eea0a94 fmul h20, h20, h10                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fneg       1ee14084 fneg h4, h4                              exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmadd     1ff82fae fnmadd h14, h29, h24, h11                exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmsub     1febcc51 fnmsub h17, h2, h11, h19                 exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmul      1efb8817 fnmul h23, h0, h27                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint32x   1e28c3e8 frint32x s8, s31                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=0_opcode=17)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint32z   1e684309 frint32z d9, d24                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=1_opcode=16)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint64x   1e29c2c9 frint64x s9, s22                         exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=0_opcode=19)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frint64z   1e694009 frint64z d9, d0                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=1_opcode=18)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinta     1ee64350 frinta h16, h26                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=12)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinti     1ee7c084 frinti h4, h4                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=15)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintm     1ee541ee frintm h14, h15                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=10)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintn     1ee440b8 frintn h24, h5                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintp     1ee4c0ff frintp h31, h7                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=9)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintx     1ee741f0 frintx h16, h15                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=14)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintz     1ee5c108 frintz h8, h8                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=11)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsqrt      1ee1c129 fsqrt h9, h9                             exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsub       1efd38a5 fsub h5, h5, h29                         exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      1ee200b6 scvtf h22, w5                            exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      9ec250cd scvtf h13, x6, #44                       exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=0_opcode=2_scale=20)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      1ee30334 ucvtf h20, w25                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      9ec3afe0 ucvtf h0, xzr, #21                       exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=0_opcode=3_scale=43)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+
+## sail vs qemu: both_fault 491, match 4496, mismatch 13
+  mismatch frinta e.g. 1e66424b frinta d11, d18: sail ok / qemu ok
+    word 1e66424b  pc 4b5c3d2800  sp 7e0001050  nzcv 9  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 a432516a40c3b141
+    (lean=sail, emu=qemu) fpsr: lean 00000010 emu 00000000
+    (lean=sail, emu=qemu) v11: lean 000000000000000047c0000000000000 emu 00000000000000007338000140000813
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  mismatch frintm e.g. 1e65428f frintm d15, d20: sail ok / qemu ok
+    word 1e65428f  pc 4b5c3d2800  sp 7e0000fc0  nzcv 7  fpsr 00000000  pages wr (base 7e0000000)
+    (lean=sail, emu=qemu) v15: lean 000000000000000047c0000000000000 emu 000000000000000055c73ff8267004a2
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  mismatch frintn e.g. 1e644129 frintn d9, d9: sail ok / qemu ok
+    word 1e644129  pc 4b5c3d2800  sp 7e0000fc0  nzcv c  fpsr 00000095  pages wu (base 7e0000000)  tpidr_el0 981917e054690de
+    (lean=sail, emu=qemu) v9: lean 000000000000000047c0000000000000 emu 0000000000000000521a1610789e43f2
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  mismatch frintp e.g. 1e64c263 frintp d3, d19: sail ok / qemu ok
+    word 1e64c263  pc 4b5c3d2800  sp 7e0001060  nzcv 6  fpsr 00000000  pages ww (base 7e0000000)
+    (lean=sail, emu=qemu) fpsr: lean 00000010 emu 00000000
+    (lean=sail, emu=qemu) v3: lean 000000000000000047c0000000000000 emu 0000000000000000708cbaa4a5430e44
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  mismatch frintx e.g. 1e67418b frintx d11, d12: sail ok / qemu ok
+    word 1e67418b  pc 4b5c3d2800  sp 7e0001080  nzcv 0  fpsr 0800000e  pages wr (base 7e0000000)  tpidr_el0 335f3697417eb61a
+    (lean=sail, emu=qemu) fpsr: lean 0800001e emu 0800000e
+    (lean=sail, emu=qemu) v11: lean 000000000000000047c0000000000000 emu 000000000000000073f2031c4075f81c
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable
+  mismatch frintz e.g. 1e65c021 frintz d1, d1: sail ok / qemu ok
+    word 1e65c021  pc 4b5c3d2800  sp 7e0000f80  nzcv a  fpsr 00000000  pages wn (base 7e0000000)
+    (lean=sail, emu=qemu) fpsr: lean 00000010 emu 00000000
+    (lean=sail, emu=qemu) v1: lean 0000000000000000c7cfffffffffffff emu 0000000000000000ec81c2c3000a88b5
+    (lean=sail, emu=qemu) note: Sail used an integer beyond +-2^126 (Isla i128 limit), result may be unreliable

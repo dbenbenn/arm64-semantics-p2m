@@ -1,0 +1,445 @@
+{
+ "ext": "empty",
+ "n": 10000,
+ "seed": 202,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "cmp": {
+     "match": 95
+    },
+    "add": {
+     "match": 385
+    },
+    "csneg": {
+     "match": 752
+    },
+    "ccmn": {
+     "match": 885
+    },
+    "csinv": {
+     "match": 728
+    },
+    "subs": {
+     "match": 220
+    },
+    "udiv": {
+     "match": 56
+    },
+    "cneg": {
+     "match": 230
+    },
+    "crc32cb": {
+     "match": 35
+    },
+    "adcs": {
+     "match": 80
+    },
+    "csinc": {
+     "match": 752
+    },
+    "umaddl": {
+     "match": 28
+    },
+    "ccmp": {
+     "match": 840
+    },
+    "eor": {
+     "match": 176
+    },
+    "eon": {
+     "match": 172
+    },
+    "adc": {
+     "match": 80
+    },
+    "adds": {
+     "match": 320
+    },
+    "csel": {
+     "match": 970
+    },
+    "bic": {
+     "match": 225
+    },
+    "orn": {
+     "match": 120
+    },
+    "mneg": {
+     "match": 28
+    },
+    "asr": {
+     "match": 60
+    },
+    "cinv": {
+     "match": 165
+    },
+    "cinc": {
+     "match": 185
+    },
+    "mvn": {
+     "match": 60
+    },
+    "crc32b": {
+     "match": 30
+    },
+    "bics": {
+     "match": 195
+    },
+    "sbc": {
+     "match": 32
+    },
+    "csetm": {
+     "match": 28
+    },
+    "ngc": {
+     "match": 32
+    },
+    "crc32cx": {
+     "match": 35
+    },
+    "rbit": {
+     "match": 32
+    },
+    "ands": {
+     "match": 135
+    },
+    "clz": {
+     "match": 40
+    },
+    "sub": {
+     "match": 288
+    },
+    "and": {
+     "match": 225
+    },
+    "crc32x": {
+     "match": 30
+    },
+    "crc32h": {
+     "match": 30
+    },
+    "msub": {
+     "match": 56
+    },
+    "crc32cw": {
+     "match": 30
+    },
+    "tst": {
+     "match": 56
+    },
+    "sdiv": {
+     "match": 48
+    },
+    "umsubl": {
+     "match": 32
+    },
+    "rev16": {
+     "match": 32
+    },
+    "negs": {
+     "match": 24
+    },
+    "orr": {
+     "match": 160
+    },
+    "cls": {
+     "match": 35
+    },
+    "neg": {
+     "match": 56
+    },
+    "smaddl": {
+     "match": 28
+    },
+    "smull": {
+     "match": 16
+    },
+    "cmn": {
+     "match": 85
+    },
+    "lsr": {
+     "match": 48
+    },
+    "madd": {
+     "match": 60
+    },
+    "sbcs": {
+     "match": 32
+    },
+    "smsubl": {
+     "match": 28
+    },
+    "ngcs": {
+     "match": 32
+    },
+    "cset": {
+     "match": 65
+    },
+    "smnegl": {
+     "match": 12
+    },
+    "ror": {
+     "match": 52
+    },
+    "crc32ch": {
+     "match": 25
+    },
+    "lsl": {
+     "match": 48
+    },
+    "umull": {
+     "match": 16
+    },
+    "mul": {
+     "match": 32
+    },
+    "umnegl": {
+     "match": 8
+    },
+    "rev": {
+     "match": 32
+    },
+    "rev32": {
+     "match": 16
+    },
+    "smulh": {
+     "match": 16
+    },
+    "crc32w": {
+     "match": 25
+    },
+    "umulh": {
+     "match": 16
+    }
+   },
+   "clamps": 4
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "cmp": {
+     "match": 95
+    },
+    "add": {
+     "match": 385
+    },
+    "csneg": {
+     "match": 752
+    },
+    "ccmn": {
+     "match": 885
+    },
+    "csinv": {
+     "match": 728
+    },
+    "subs": {
+     "match": 220
+    },
+    "udiv": {
+     "match": 56
+    },
+    "cneg": {
+     "match": 230
+    },
+    "crc32cb": {
+     "match": 35
+    },
+    "adcs": {
+     "match": 80
+    },
+    "csinc": {
+     "match": 752
+    },
+    "umaddl": {
+     "match": 28
+    },
+    "ccmp": {
+     "match": 840
+    },
+    "eor": {
+     "match": 176
+    },
+    "eon": {
+     "match": 172
+    },
+    "adc": {
+     "match": 80
+    },
+    "adds": {
+     "match": 320
+    },
+    "csel": {
+     "match": 970
+    },
+    "bic": {
+     "match": 225
+    },
+    "orn": {
+     "match": 120
+    },
+    "mneg": {
+     "match": 28
+    },
+    "asr": {
+     "match": 60
+    },
+    "cinv": {
+     "match": 165
+    },
+    "cinc": {
+     "match": 185
+    },
+    "mvn": {
+     "match": 60
+    },
+    "crc32b": {
+     "match": 30
+    },
+    "bics": {
+     "match": 195
+    },
+    "sbc": {
+     "match": 32
+    },
+    "csetm": {
+     "match": 28
+    },
+    "ngc": {
+     "match": 32
+    },
+    "crc32cx": {
+     "match": 35
+    },
+    "rbit": {
+     "match": 32
+    },
+    "ands": {
+     "match": 135
+    },
+    "clz": {
+     "match": 40
+    },
+    "sub": {
+     "match": 288
+    },
+    "and": {
+     "match": 225
+    },
+    "crc32x": {
+     "match": 30
+    },
+    "crc32h": {
+     "match": 30
+    },
+    "msub": {
+     "match": 56
+    },
+    "crc32cw": {
+     "match": 30
+    },
+    "tst": {
+     "match": 56
+    },
+    "sdiv": {
+     "match": 48
+    },
+    "umsubl": {
+     "match": 32
+    },
+    "rev16": {
+     "match": 32
+    },
+    "negs": {
+     "match": 24
+    },
+    "orr": {
+     "match": 160
+    },
+    "cls": {
+     "match": 35
+    },
+    "neg": {
+     "match": 56
+    },
+    "smaddl": {
+     "match": 28
+    },
+    "smull": {
+     "match": 16
+    },
+    "cmn": {
+     "match": 85
+    },
+    "lsr": {
+     "match": 48
+    },
+    "madd": {
+     "match": 60
+    },
+    "sbcs": {
+     "match": 32
+    },
+    "smsubl": {
+     "match": 28
+    },
+    "ngcs": {
+     "match": 32
+    },
+    "cset": {
+     "match": 65
+    },
+    "smnegl": {
+     "match": 12
+    },
+    "ror": {
+     "match": 52
+    },
+    "crc32ch": {
+     "match": 25
+    },
+    "lsl": {
+     "match": 48
+    },
+    "umull": {
+     "match": 16
+    },
+    "mul": {
+     "match": 32
+    },
+    "umnegl": {
+     "match": 8
+    },
+    "rev": {
+     "match": 32
+    },
+    "rev32": {
+     "match": 16
+    },
+    "smulh": {
+     "match": 16
+    },
+    "crc32w": {
+     "match": 25
+    },
+    "umulh": {
+     "match": 16
+    }
+   }
+  }
+ },
+ "spec": "base-dpreg",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 2224,
+ "mnemonics": 69,
+ "emu_agreement": {
+  "match": 10000
+ }
+}

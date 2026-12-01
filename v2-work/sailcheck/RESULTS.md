@@ -183,6 +183,19 @@ memory path below Mem (translation, watchpoints), the RPRES square-root estimate
 - v1 vector pairwise FP with Q=1 and FRINT* on huge values (section 4) cannot be checked with
   this harness.
 
+## 7. Since 2026-12-01: one harness, and v1's base instruction set
+
+The harness copy in `difftest/` was merged into `../difftest/difftest.py`; `difftest/difftest.py` is
+now a shim that loads it, so the commands below still work. Check: `focus-sm4` rerun with the merged
+harness (seed 36, 10,000 cases) gives the same per-mnemonic counts on Sail and qemu as the report
+above. The oracle changed with the merge, for the base-ISA runs (none of it affects the instructions
+above): `sailstep` reports the PC after the step (`_PC` when `__BranchTaken`, else PC + 4) and
+TPIDR_EL0; SCTLR_EL1 gets Linux's SA0, DZE, UCT, nTWE and nTWI, TCR_EL1 Linux's TBI0, DCZID_EL0 = 4;
+store-exclusives pass (`__exclusive_always_succeeds`); `tools/patch_ir.py` records ASL
+`EndOfInstruction()` so that hints of unimplemented features (PSB CSYNC, ...) complete as NOPs instead
+of being reported as exceptions. The base-ISA runs against Sail (`difftest/runbase.sh`, reports
+`difftest/results/base-*.txt`) are written up in `../difftest/RESULTS-base.md`.
+
 ## How to rerun
 
 ```

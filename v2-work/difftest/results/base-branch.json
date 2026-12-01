@@ -1,0 +1,188 @@
+{
+ "ext": "empty",
+ "n": 40000,
+ "seed": 103,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "match": 39413,
+    "mismatch": 587
+   },
+   "by_mnemonic": {
+    "bl": {
+     "match": 976
+    },
+    "b.ge": {
+     "match": 976
+    },
+    "b.lt": {
+     "match": 976
+    },
+    "b.hi": {
+     "match": 976
+    },
+    "tbz": {
+     "match": 3900
+    },
+    "blr": {
+     "match": 1807,
+     "mismatch": 145
+    },
+    "cbnz": {
+     "match": 3903
+    },
+    "b.hs": {
+     "match": 976
+    },
+    "br": {
+     "match": 1803,
+     "mismatch": 149
+    },
+    "b.le": {
+     "match": 976
+    },
+    "b.ne": {
+     "match": 976
+    },
+    "tbnz": {
+     "match": 3900
+    },
+    "b.eq": {
+     "match": 976
+    },
+    "b.al": {
+     "match": 976
+    },
+    "b.ls": {
+     "match": 976
+    },
+    "b.nv": {
+     "match": 976
+    },
+    "cbz": {
+     "match": 3900
+    },
+    "b.lo": {
+     "match": 976
+    },
+    "b": {
+     "match": 976
+    },
+    "b.mi": {
+     "match": 976
+    },
+    "ret": {
+     "match": 2632,
+     "mismatch": 293
+    },
+    "b.pl": {
+     "match": 976
+    },
+    "b.vs": {
+     "match": 976
+    },
+    "b.vc": {
+     "match": 976
+    },
+    "b.gt": {
+     "match": 976
+    }
+   },
+   "mismatch_explained": {
+    "TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)": 587
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "match": 40000
+   },
+   "by_mnemonic": {
+    "bl": {
+     "match": 976
+    },
+    "b.ge": {
+     "match": 976
+    },
+    "b.lt": {
+     "match": 976
+    },
+    "b.hi": {
+     "match": 976
+    },
+    "tbz": {
+     "match": 3900
+    },
+    "blr": {
+     "match": 1952
+    },
+    "cbnz": {
+     "match": 3903
+    },
+    "b.hs": {
+     "match": 976
+    },
+    "br": {
+     "match": 1952
+    },
+    "b.le": {
+     "match": 976
+    },
+    "b.ne": {
+     "match": 976
+    },
+    "tbnz": {
+     "match": 3900
+    },
+    "b.eq": {
+     "match": 976
+    },
+    "b.al": {
+     "match": 976
+    },
+    "b.ls": {
+     "match": 976
+    },
+    "b.nv": {
+     "match": 976
+    },
+    "cbz": {
+     "match": 3900
+    },
+    "b.lo": {
+     "match": 976
+    },
+    "b": {
+     "match": 976
+    },
+    "b.mi": {
+     "match": 976
+    },
+    "ret": {
+     "match": 2925
+    },
+    "b.pl": {
+     "match": 976
+    },
+    "b.vs": {
+     "match": 976
+    },
+    "b.vc": {
+     "match": 976
+    },
+    "b.gt": {
+     "match": 976
+    }
+   }
+  }
+ },
+ "spec": "base-branch",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 41,
+ "mnemonics": 25,
+ "emu_agreement": {
+  "match": 39413,
+  "mismatch": 587
+ }
+}

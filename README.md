@@ -70,6 +70,31 @@ its Apache header:
   `P2mProbeArm64`, dependencies first, so the platform's compile and scanner can be tested
   before a real Submit.
 
+## How v1 was checked by execution
+
+Upstream already tests the ISA semantics against Sail Armv9.4-A (Arm's ASL, translated by the REMS
+group) and Unicorn (QEMU 5) in lockstep: a 224-case multi-instruction suite, and single-instruction
+fuzzing of 49 instruction families, 500 cases each per CI pass, branches and PC-relative forms
+included ([`Arm64/Testing/README.md`](https://github.com/google-deepmind/code-verification/blob/8c8d371f1962ac73435c8eb148678991f5c3470d/arm64-semantics/Arm64/Testing/README.md)).
+That fuzzing skips the cases where the Lean model faults, compares 64 bytes of memory, rewrites the PAC
+and BTI hints to NOPs, and runs on no real hardware.
+
+On top of that, [`v2-work/difftest`](v2-work/difftest/RESULTS-base.md) compares v1's whole
+general-purpose instruction set, one instruction from a random state, with qemu-user 10.2.4 and
+Unicorn (about 330,000 cases plus configuration runs) and with Sail-ARM (about 38,000 cases): every
+instruction form v1 decodes (3,500 forms), faults included (page permissions, alignment, SP
+alignment, undefined encodings), both data pages, TPIDR_EL0, and the PC after the step. Branches
+execute for real: the test word sits on its own code page at a varying PC and the runner records
+where the next fetch went, so targets that are misaligned, tagged, non-executable or the instruction
+itself are compared. No case was found where v1 computes a wrong value under its stated assumptions
+or executes what the architecture makes fault. The disagreements are upstream's stated modelling
+choices against real Linux user space (no Top-Byte-Ignore: a branch to a tagged address lands
+elsewhere and a tagged data address faults; no pointer authentication: the PAC hints are NOPs, while
+Linux enables the keys by default), documented fail-closed forms (FP16 scalar, unmodelled system
+registers, non-zero FPCR, unaligned atomics that FEAT_LSE2 allows), CPU parameters (MIDR_EL1,
+DCZID_EL0) and emulator bugs. The same runs are ready for real hardware over adb or ssh
+(`v2-work/difftest/rundevice-base.sh`).
+
 ## The object-file exporter (rust-obj2lean)
 
 Missions turn compiled objects into `PlacedLib` bundles with DeepMind's `rust-obj2lean` (same
@@ -110,7 +135,9 @@ parameter. Design: [DESIGN-v2.md](DESIGN-v2.md). They change nothing in the 56 b
 - `Def_Arm64V2_Hoare`: v1's judgments (`subroutine_ok` and the rest) restated over `Arm64.V2.Step`.
 
 A bit Linux reports means the instruction runs; the model may raise `SIGILL` where hardware would not,
-never the reverse. Every group was compared instruction by instruction with qemu-user 10.2.4 and
+never the reverse. (One exception found on 2026-12-01: the pointer-authentication hints, which v1 and v2 execute as
+NOPs, sign and authenticate on a CPU that reports `HWCAP_PACA` unless the process disables its keys;
+see [`v2-work/difftest/RESULTS-base.md`](v2-work/difftest/RESULTS-base.md) section 4.3.) Every group was compared instruction by instruction with qemu-user 10.2.4 and
 Unicorn 2.1.4 (`v2-work/difftest`, about 400,000 cases): no value mismatches, and gating agrees with
 QEMU's CPU models. The same suite run natively on real hardware (a Google Pixel 11, whose CPU has every
 extension the groups use; about 260,000 cases) found no mismatch either. Against Arm's own specification: Sail-ARM (the REMS group's mechanical

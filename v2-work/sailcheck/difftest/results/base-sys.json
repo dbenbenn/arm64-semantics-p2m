@@ -1,0 +1,320 @@
+{
+ "ext": "empty",
+ "n": 3000,
+ "seed": 207,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "lean_faults": 253,
+    "emu_faults": 178,
+    "match": 2229,
+    "both_fault": 332,
+    "mismatch": 8
+   },
+   "by_mnemonic": {
+    "mrs": {
+     "lean_faults": 168,
+     "emu_faults": 56,
+     "match": 280,
+     "both_fault": 112
+    },
+    "msr": {
+     "match": 196,
+     "both_fault": 112,
+     "lean_faults": 84
+    },
+    "pacibsp": {
+     "emu_faults": 28
+    },
+    "psb": {
+     "match": 28
+    },
+    "dmb": {
+     "match": 376
+    },
+    "dsb": {
+     "match": 364
+    },
+    "clrex": {
+     "match": 58
+    },
+    "udf": {
+     "both_fault": 28
+    },
+    "autibz": {
+     "match": 29
+    },
+    "wfe": {
+     "match": 28
+    },
+    "autiaz": {
+     "match": 29
+    },
+    "brk": {
+     "both_fault": 29
+    },
+    "hint": {
+     "match": 28
+    },
+    "pacm": {
+     "match": 28
+    },
+    "bti": {
+     "match": 116
+    },
+    "gcsb": {
+     "match": 28
+    },
+    "sev": {
+     "match": 28
+    },
+    "pssbb": {
+     "match": 28
+    },
+    "paciasp": {
+     "emu_faults": 28
+    },
+    "paciaz": {
+     "match": 28
+    },
+    "pacibz": {
+     "match": 28
+    },
+    "autiasp": {
+     "emu_faults": 29
+    },
+    "pacia1716": {
+     "match": 28
+    },
+    "tsb": {
+     "match": 28
+    },
+    "dgh": {
+     "match": 29
+    },
+    "nop": {
+     "match": 28
+    },
+    "isb": {
+     "match": 56
+    },
+    "wfi": {
+     "match": 28
+    },
+    "pacib1716": {
+     "match": 28
+    },
+    "autib1716": {
+     "match": 29
+    },
+    "yield": {
+     "match": 28
+    },
+    "esb": {
+     "match": 28
+    },
+    "xpaclri": {
+     "emu_faults": 8,
+     "mismatch": 8,
+     "match": 12
+    },
+    "clrbhb": {
+     "match": 29
+    },
+    "sevl": {
+     "match": 28
+    },
+    "dc": {
+     "both_fault": 51,
+     "lean_faults": 1,
+     "match": 6
+    },
+    "csdb": {
+     "match": 29
+    },
+    "dfb": {
+     "match": 29
+    },
+    "chkfeat": {
+     "match": 29
+    },
+    "autia1716": {
+     "match": 29
+    },
+    "autibsp": {
+     "emu_faults": 29
+    },
+    "ssbb": {
+     "match": 28
+    }
+   },
+   "clamps": 0,
+   "mismatch_explained": {
+    "XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP": 8
+   },
+   "lean_fault_reasons": {
+    "exc:unmodeled_system_register": 224,
+    "exc:unsupported_FPCR_value": 28,
+    "exc:permission_fault [tagged address]": 1
+   }
+  },
+  "qemu": {
+   "kinds": {
+    "lean_faults": 282,
+    "match": 2415,
+    "both_fault": 303
+   },
+   "by_mnemonic": {
+    "mrs": {
+     "lean_faults": 197,
+     "match": 336,
+     "both_fault": 83
+    },
+    "msr": {
+     "match": 196,
+     "both_fault": 112,
+     "lean_faults": 84
+    },
+    "pacibsp": {
+     "match": 28
+    },
+    "psb": {
+     "match": 28
+    },
+    "dmb": {
+     "match": 376
+    },
+    "dsb": {
+     "match": 364
+    },
+    "clrex": {
+     "match": 58
+    },
+    "udf": {
+     "both_fault": 28
+    },
+    "autibz": {
+     "match": 29
+    },
+    "wfe": {
+     "match": 28
+    },
+    "autiaz": {
+     "match": 29
+    },
+    "brk": {
+     "both_fault": 29
+    },
+    "hint": {
+     "match": 28
+    },
+    "pacm": {
+     "match": 28
+    },
+    "bti": {
+     "match": 116
+    },
+    "gcsb": {
+     "match": 28
+    },
+    "sev": {
+     "match": 28
+    },
+    "pssbb": {
+     "match": 28
+    },
+    "paciasp": {
+     "match": 28
+    },
+    "paciaz": {
+     "match": 28
+    },
+    "pacibz": {
+     "match": 28
+    },
+    "autiasp": {
+     "match": 29
+    },
+    "pacia1716": {
+     "match": 28
+    },
+    "tsb": {
+     "match": 28
+    },
+    "dgh": {
+     "match": 29
+    },
+    "nop": {
+     "match": 28
+    },
+    "isb": {
+     "match": 56
+    },
+    "wfi": {
+     "match": 28
+    },
+    "pacib1716": {
+     "match": 28
+    },
+    "autib1716": {
+     "match": 29
+    },
+    "yield": {
+     "match": 28
+    },
+    "esb": {
+     "match": 28
+    },
+    "xpaclri": {
+     "match": 28
+    },
+    "clrbhb": {
+     "match": 29
+    },
+    "sevl": {
+     "match": 28
+    },
+    "dc": {
+     "both_fault": 51,
+     "lean_faults": 1,
+     "match": 6
+    },
+    "csdb": {
+     "match": 29
+    },
+    "dfb": {
+     "match": 29
+    },
+    "chkfeat": {
+     "match": 29
+    },
+    "autia1716": {
+     "match": 29
+    },
+    "autibsp": {
+     "match": 29
+    },
+    "ssbb": {
+     "match": 28
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unmodeled_system_register": 253,
+    "exc:unsupported_FPCR_value": 28,
+    "exc:permission_fault [tagged address]": 1
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 106,
+ "mnemonics": 42,
+ "emu_agreement": {
+  "mismatch": 85,
+  "fault-differs": 207,
+  "match": 2405,
+  "both_fault": 303
+ }
+}

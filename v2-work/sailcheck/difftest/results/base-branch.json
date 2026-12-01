@@ -1,0 +1,195 @@
+{
+ "ext": "empty",
+ "n": 4000,
+ "seed": 203,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 3931,
+    "mismatch": 69
+   },
+   "by_mnemonic": {
+    "tbz": {
+     "match": 388
+    },
+    "tbnz": {
+     "match": 388
+    },
+    "ret": {
+     "match": 256,
+     "mismatch": 35
+    },
+    "b.hi": {
+     "match": 98
+    },
+    "b.lo": {
+     "match": 98
+    },
+    "b.vc": {
+     "match": 98
+    },
+    "blr": {
+     "match": 176,
+     "mismatch": 20
+    },
+    "b.ne": {
+     "match": 98
+    },
+    "cbnz": {
+     "match": 389
+    },
+    "b.gt": {
+     "match": 98
+    },
+    "b.lt": {
+     "match": 98
+    },
+    "b.ls": {
+     "match": 98
+    },
+    "cbz": {
+     "match": 388
+    },
+    "b.nv": {
+     "match": 98
+    },
+    "b": {
+     "match": 98
+    },
+    "b.mi": {
+     "match": 98
+    },
+    "br": {
+     "match": 182,
+     "mismatch": 14
+    },
+    "b.ge": {
+     "match": 98
+    },
+    "b.hs": {
+     "match": 98
+    },
+    "bl": {
+     "match": 98
+    },
+    "b.pl": {
+     "match": 98
+    },
+    "b.al": {
+     "match": 98
+    },
+    "b.vs": {
+     "match": 98
+    },
+    "b.le": {
+     "match": 98
+    },
+    "b.eq": {
+     "match": 98
+    }
+   },
+   "clamps": 0,
+   "mismatch_explained": {
+    "TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)": 69
+   }
+  },
+  "qemu": {
+   "kinds": {
+    "match": 3931,
+    "mismatch": 69
+   },
+   "by_mnemonic": {
+    "tbz": {
+     "match": 388
+    },
+    "tbnz": {
+     "match": 388
+    },
+    "ret": {
+     "match": 256,
+     "mismatch": 35
+    },
+    "b.hi": {
+     "match": 98
+    },
+    "b.lo": {
+     "match": 98
+    },
+    "b.vc": {
+     "match": 98
+    },
+    "blr": {
+     "match": 176,
+     "mismatch": 20
+    },
+    "b.ne": {
+     "match": 98
+    },
+    "cbnz": {
+     "match": 389
+    },
+    "b.gt": {
+     "match": 98
+    },
+    "b.lt": {
+     "match": 98
+    },
+    "b.ls": {
+     "match": 98
+    },
+    "cbz": {
+     "match": 388
+    },
+    "b.nv": {
+     "match": 98
+    },
+    "b": {
+     "match": 98
+    },
+    "b.mi": {
+     "match": 98
+    },
+    "br": {
+     "match": 182,
+     "mismatch": 14
+    },
+    "b.ge": {
+     "match": 98
+    },
+    "b.hs": {
+     "match": 98
+    },
+    "bl": {
+     "match": 98
+    },
+    "b.pl": {
+     "match": 98
+    },
+    "b.al": {
+     "match": 98
+    },
+    "b.vs": {
+     "match": 98
+    },
+    "b.le": {
+     "match": 98
+    },
+    "b.eq": {
+     "match": 98
+    }
+   },
+   "mismatch_explained": {
+    "TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)": 69
+   }
+  }
+ },
+ "spec": "base-branch",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 41,
+ "mnemonics": 25,
+ "emu_agreement": {
+  "match": 4000
+ }
+}

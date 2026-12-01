@@ -1,0 +1,194 @@
+# difftest run: ext=empty cases=1500 seed=208 spec=base-ldst backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 581 instruction forms, 17 mnemonics; Lean MIDR_EL1 410fd493
+# PC: 1481 cases at the default 4b5c3d2800, 19 elsewhere
+
+## sail: both_fault 649, lean_faults 3, match 848
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         exc:24:7                  100
+  str              exc:permission_fault                                         exc:24:47                  66
+  ldr              exc:permission_fault                                         exc:24:5                   57
+  str              exc:permission_fault                                         exc:24:45                  42
+  ldr              exc:SP_alignment_fault                                       exc:26:0                   37
+  stp              exc:permission_fault                                         exc:24:47                  27
+  ldp              exc:permission_fault                                         exc:24:7                   26
+  ldp              exc:SP_alignment_fault                                       exc:26:0                   23
+  str              exc:SP_alignment_fault                                       exc:26:0                   19
+  stnp             exc:permission_fault                                         exc:24:47                  19
+  stp              exc:SP_alignment_fault                                       exc:26:0                   17
+  ldr              exc:permission_fault                                         exc:24:4                   16
+  stp              exc:permission_fault                                         exc:24:4f                  16
+  ldur             exc:permission_fault                                         exc:24:7                   15
+  ldnp             exc:permission_fault                                         exc:24:7                   14
+  stnp             exc:SP_alignment_fault                                       exc:26:0                   13
+  str              exc:permission_fault                                         exc:24:4f                  11
+  str              exc:permission_fault                                         exc:24:44                  10
+  ldnp             exc:SP_alignment_fault                                       exc:26:0                    8
+  stur             exc:permission_fault                                         exc:24:47                   7
+  ldrb             exc:permission_fault                                         exc:24:7                    7
+  ldur             exc:SP_alignment_fault                                       exc:26:0                    7
+  strb             exc:permission_fault                                         exc:24:47                   7
+  strb             exc:SP_alignment_fault                                       exc:26:0                    6
+  ldrb             exc:SP_alignment_fault                                       exc:26:0                    5
+  str              exc:permission_fault                                         exc:24:46                   5
+  ldrb             exc:permission_fault                                         exc:24:5                    5
+  stur             exc:SP_alignment_fault                                       exc:26:0                    5
+  swp              exc:alignment_fault                                          exc:24:21                   4
+  cas              exc:alignment_fault                                          exc:24:21                   4
+  stnp             exc:permission_fault                                         exc:24:4f                   4
+  swp              exc:SP_alignment_fault                                       exc:26:0                    4
+  swp              exc:permission_fault                                         exc:24:7                    3
+  strb             exc:permission_fault                                         exc:24:45                   3
+  ldapr            exc:alignment_fault                                          exc:24:21                   3
+  stxr             exc:permission_fault                                         exc:24:47                   3
+  ldadd            exc:alignment_fault                                          exc:24:21                   3
+  ldr              exc:permission_fault                                         exc:24:6                    3
+  stxr             exc:alignment_fault                                          exc:24:61                   2
+  ldadd            exc:SP_alignment_fault                                       exc:26:0                    2
+  strb             exc:permission_fault                                         exc:24:44                   2
+  ldapr            exc:SP_alignment_fault                                       exc:26:0                    2
+  ldp              exc:permission_fault                                         exc:24:5                    2
+  strb             exc:permission_fault                                         exc:24:4f                   2
+  stur             exc:permission_fault                                         exc:24:4f                   1
+  stlr             exc:permission_fault                                         exc:24:47                   1
+  ldrb             exc:permission_fault                                         exc:24:6                    1
+  strb             exc:permission_fault                                         exc:24:46                   1
+  ldur             exc:permission_fault                                         exc:24:4                    1
+  stlr             exc:alignment_fault                                          exc:24:61                   1
+  swp              exc:permission_fault                                         exc:24:4f                   1
+  ldadd            exc:permission_fault                                         exc:24:4f                   1
+  stp              exc:permission_fault                                         exc:24:44                   1
+  stxr             exc:permission_fault                                         exc:24:45                   1
+  stur             exc:permission_fault                                         exc:24:44                   1
+  ldar             exc:permission_fault                                         exc:24:7                    1
+  ldadd            exc:permission_fault                                         exc:24:7                    1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  cas               5      4      0      0      0
+  ldadd            11      7      0      0      0
+  ldapr             7      5      0      0      0
+  ldar              2      1      0      0      0
+  ldnp             56     22      0      0      0
+  ldp             120     51      0      0      0
+  ldr             246    213      3      0      0
+  ldrb             39     18      0      0      0
+  ldur             34     23      0      0      0
+  stlr              1      2      0      0      0
+  stnp             39     36      0      0      0
+  stp              96     61      0      0      0
+  str             129    153      0      0      0
+  strb             19     21      0      0      0
+  stur             30     14      0      0      0
+  stxr              6      6      0      0      0
+  swp               8     12      0      0      0
+
+lean faults by reason (v2 raises an Exception, sail executes):
+       2  exc:permission_fault [tagged address: base + offset register]
+       1  exc:permission_fault [tagged base]
+
+lean faults, one example per mnemonic and reason:
+  ldr        b8776a7f ldr wzr, [x19, x23]                      exc:permission_fault
+  ldr        3cff7b63 ldr q3, [x27, xzr, lsl #4]               exc:permission_fault
+
+## qemu: both_fault 537, lean_faults 115, match 848
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                   176
+  str              exc:permission_fault                                         SIGSEGV                   134
+  stp              exc:permission_fault                                         SIGSEGV                    44
+  ldp              exc:permission_fault                                         SIGSEGV                    28
+  stnp             exc:permission_fault                                         SIGSEGV                    23
+  ldr              exc:SP_alignment_fault                                       SIGSEGV                    19
+  ldur             exc:permission_fault                                         SIGSEGV                    16
+  strb             exc:permission_fault                                         SIGSEGV                    15
+  ldnp             exc:permission_fault                                         SIGSEGV                    14
+  ldrb             exc:permission_fault                                         SIGSEGV                    13
+  stur             exc:permission_fault                                         SIGSEGV                     9
+  str              exc:SP_alignment_fault                                       SIGSEGV                     8
+  stnp             exc:SP_alignment_fault                                       SIGSEGV                     5
+  strb             exc:SP_alignment_fault                                       SIGSEGV                     5
+  swp              exc:permission_fault                                         SIGSEGV                     4
+  stp              exc:SP_alignment_fault                                       SIGSEGV                     4
+  cas              exc:alignment_fault                                          SIGBUS                      3
+  ldnp             exc:SP_alignment_fault                                       SIGSEGV                     2
+  ldadd            exc:alignment_fault                                          SIGBUS                      2
+  ldrb             exc:SP_alignment_fault                                       SIGSEGV                     2
+  ldadd            exc:permission_fault                                         SIGSEGV                     2
+  stlr             exc:permission_fault                                         SIGSEGV                     1
+  ldur             exc:SP_alignment_fault                                       SIGSEGV                     1
+  ldapr            exc:alignment_fault                                          SIGBUS                      1
+  stlr             exc:alignment_fault                                          SIGSEGV                     1
+  swp              exc:alignment_fault                                          SIGSEGV                     1
+  swp              exc:alignment_fault                                          SIGBUS                      1
+  ldapr            exc:SP_alignment_fault                                       SIGSEGV                     1
+  stur             exc:SP_alignment_fault                                       SIGSEGV                     1
+  ldar             exc:permission_fault                                         SIGSEGV                     1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  cas               5      3      1      0      0
+  ldadd            11      4      3      0      0
+  ldapr             7      2      3      0      0
+  ldar              2      1      0      0      0
+  ldnp             56     16      6      0      0
+  ldp             120     28     23      0      0
+  ldr             246    195     21      0      0
+  ldrb             39     15      3      0      0
+  ldur             34     17      6      0      0
+  stlr              1      2      0      0      0
+  stnp             39     28      8      0      0
+  stp              96     48     13      0      0
+  str             129    142     11      0      0
+  strb             19     20      1      0      0
+  stur             30     10      4      0      0
+  stxr              6      0      6      0      0
+  swp               8      6      6      0      0
+
+lean faults by reason (v2 raises an Exception, qemu executes):
+      99  exc:SP_alignment_fault [sp misaligned]
+       8  exc:alignment_fault
+       4  exc:permission_fault [store-exclusive, monitor not armed: IMPDEF]
+       2  exc:permission_fault [tagged address: base + offset register]
+       1  exc:SP_alignment_fault [tagged address: base + offset register]
+       1  exc:permission_fault [tagged base]
+
+lean faults, one example per mnemonic and reason:
+  cas        c8b27c9e cas x18, x30, [x4]                       exc:alignment_fault
+  ldadd      b82d03ed ldadd w13, w13, [sp]                     exc:SP_alignment_fault
+  ldadd      b82500c6 ldadd w5, w6, [x6]                       exc:alignment_fault
+  ldapr      b8bfc3e4 ldapr w4, [sp]                           exc:SP_alignment_fault
+  ldapr      b8bfc143 ldapr w3, [x10]                          exc:alignment_fault
+  ldnp       6c6fe3ec ldnp d12, d24, [sp, #-264]               exc:SP_alignment_fault
+  ldp        2964afff ldp wzr, w11, [sp, #-220]                exc:SP_alignment_fault
+  ldr        7c755bf5 ldr h21, [sp, w21, uxtw #1]              exc:SP_alignment_fault
+  ldr        b8776a7f ldr wzr, [x19, x23]                      exc:permission_fault
+  ldr        3cff7b63 ldr q3, [x27, xzr, lsl #4]               exc:permission_fault
+  ldrb       3859e7ff ldrb wzr, [sp], #-98                     exc:SP_alignment_fault
+  ldrb       386d6bf1 ldrb w17, [sp, x13]                      exc:SP_alignment_fault
+  ldur       fc5313e8 ldur d8, [sp, #-207]                     exc:SP_alignment_fault
+  stnp       a80d0fff stnp xzr, x3, [sp, #208]                 exc:SP_alignment_fault
+  stp        293a93ff stp wzr, w4, [sp, #-44]                  exc:SP_alignment_fault
+  str        3c8397e3 str q3, [sp], #57                        exc:SP_alignment_fault
+  strb       382eebe8 strb w8, [sp, x14, sxtx]                 exc:SP_alignment_fault
+  stur       3c1d23fd stur b29, [sp, #-46]                     exc:SP_alignment_fault
+  stxr       881f7dce stxr wzr, w14, [x14]                     exc:alignment_fault
+  stxr       c8177e3f stxr w23, xzr, [x17]                     exc:permission_fault
+  swp        b83c83ff swp w28, wzr, [sp]                       exc:SP_alignment_fault
+  swp        f83f823f swp xzr, xzr, [x17]                      exc:alignment_fault
+
+## sail vs qemu: both_fault 537, fault-differs 112, match 851
+  fault-differs cas e.g. c8b27c9e cas x18, x30, [x4]: sail exc:24:21 / qemu ok
+  fault-differs ldadd e.g. b82d03ed ldadd w13, w13, [sp]: sail exc:26:0 / qemu ok
+  fault-differs ldapr e.g. b8bfc143 ldapr w3, [x10]: sail exc:24:21 / qemu ok
+  fault-differs ldnp e.g. 6c6fe3ec ldnp d12, d24, [sp, #-264]: sail exc:26:0 / qemu ok
+  fault-differs ldp e.g. 2964afff ldp wzr, w11, [sp, #-220]: sail exc:26:0 / qemu ok
+  fault-differs ldr e.g. 7c755bf5 ldr h21, [sp, w21, uxtw #1]: sail exc:26:0 / qemu ok
+  fault-differs ldrb e.g. 386d6bf1 ldrb w17, [sp, x13]: sail exc:26:0 / qemu ok
+  fault-differs ldur e.g. fc5313e8 ldur d8, [sp, #-207]: sail exc:26:0 / qemu ok
+  fault-differs stnp e.g. a80d0fff stnp xzr, x3, [sp, #208]: sail exc:26:0 / qemu ok
+  fault-differs stp e.g. 293a93ff stp wzr, w4, [sp, #-44]: sail exc:26:0 / qemu ok
+  fault-differs str e.g. 3c8397e3 str q3, [sp], #57: sail exc:26:0 / qemu ok
+  fault-differs strb e.g. 382eebe8 strb w8, [sp, x14, sxtx]: sail exc:26:0 / qemu ok
+  fault-differs stur e.g. 3c1d23fd stur b29, [sp, #-46]: sail exc:26:0 / qemu ok
+  fault-differs stxr e.g. c8177e3f stxr w23, xzr, [x17]: sail exc:24:47 / qemu ok
+  fault-differs swp e.g. f83f823f swp xzr, xzr, [x17]: sail exc:24:21 / qemu ok

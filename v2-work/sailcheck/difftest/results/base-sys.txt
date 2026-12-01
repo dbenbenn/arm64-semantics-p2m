@@ -1,0 +1,291 @@
+# difftest run: ext=empty cases=3000 seed=207 spec=base-sys backends=sail,qemu cpu=neoverse-n2,pauth=off pac=off
+# 106 instruction forms, 42 mnemonics; Lean MIDR_EL1 410fd493
+
+## sail: both_fault 332, emu_faults 178, lean_faults 253, match 2229, mismatch 8
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  msr              exc:unmodeled_system_register                                exc:00:0                  112
+  mrs              exc:unmodeled_system_register                                exc:00:0                   77
+  dc               exc:permission_fault                                         exc:24:45                  35
+  udf              exc:udf                                                      exc:00:0                   28
+  mrs              exc:unmodeled_system_register                                exc:18:34fb41              28
+  dc               exc:permission_fault                                         exc:24:44                   9
+  dc               exc:permission_fault                                         exc:24:4f                   4
+  dc               exc:permission_fault                                         exc:24:47                   3
+  mrs              exc:unmodeled_system_register                                exc:18:3e03e7               2
+  brk              halted                                                       exc:3c:2687                 1
+  brk              halted                                                       exc:3c:b960                 1
+  brk              halted                                                       exc:3c:739d                 1
+  brk              halted                                                       exc:3c:71c1                 1
+  brk              halted                                                       exc:3c:71fe                 1
+  brk              halted                                                       exc:3c:8fa9                 1
+  brk              halted                                                       exc:3c:91f8                 1
+  brk              halted                                                       exc:3c:8c00                 1
+  brk              halted                                                       exc:3c:ee80                 1
+  brk              halted                                                       exc:3c:9c14                 1
+  brk              halted                                                       exc:3c:fa93                 1
+  brk              halted                                                       exc:3c:4a                   1
+  brk              halted                                                       exc:3c:f100                 1
+  brk              halted                                                       exc:3c:78b9                 1
+  brk              halted                                                       exc:3c:a41c                 1
+  brk              halted                                                       exc:3c:b04f                 1
+  brk              halted                                                       exc:3c:81cc                 1
+  brk              halted                                                       exc:3c:dc5a                 1
+  mrs              exc:unmodeled_system_register                                exc:18:38c183               1
+  brk              halted                                                       exc:3c:7678                 1
+  brk              halted                                                       exc:3c:d0                   1
+  brk              halted                                                       exc:3c:822f                 1
+  brk              halted                                                       exc:3c:237                  1
+  brk              halted                                                       exc:3c:7580                 1
+  brk              halted                                                       exc:3c:5d81                 1
+  brk              halted                                                       exc:3c:61b                  1
+  mrs              exc:unmodeled_system_register                                exc:18:3a02a5               1
+  mrs              exc:unmodeled_system_register                                exc:18:30c361               1
+  brk              halted                                                       exc:3c:e301                 1
+  brk              halted                                                       exc:3c:2f78                 1
+  brk              halted                                                       exc:3c:9f24                 1
+  brk              halted                                                       exc:3c:dff6                 1
+  mrs              exc:unmodeled_system_register                                exc:18:3ec2e5               1
+  mrs              exc:unmodeled_system_register                                exc:18:3c00c1               1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  autia1716        29      0      0      0      0
+  autiasp           0      0      0     29      0
+  autiaz           29      0      0      0      0
+  autib1716        29      0      0      0      0
+  autibsp           0      0      0     29      0
+  autibz           29      0      0      0      0
+  brk               0     29      0      0      0
+  bti             116      0      0      0      0
+  chkfeat          29      0      0      0      0
+  clrbhb           29      0      0      0      0
+  clrex            58      0      0      0      0
+  csdb             29      0      0      0      0
+  dc                6     51      1      0      0
+  dfb              29      0      0      0      0
+  dgh              29      0      0      0      0
+  dmb             376      0      0      0      0
+  dsb             364      0      0      0      0
+  esb              28      0      0      0      0
+  gcsb             28      0      0      0      0
+  hint             28      0      0      0      0
+  isb              56      0      0      0      0
+  mrs             280    112    168     56      0
+  msr             196    112     84      0      0
+  nop              28      0      0      0      0
+  pacia1716        28      0      0      0      0
+  paciasp           0      0      0     28      0
+  paciaz           28      0      0      0      0
+  pacib1716        28      0      0      0      0
+  pacibsp           0      0      0     28      0
+  pacibz           28      0      0      0      0
+  pacm             28      0      0      0      0
+  psb              28      0      0      0      0
+  pssbb            28      0      0      0      0
+  sev              28      0      0      0      0
+  sevl             28      0      0      0      0
+  ssbb             28      0      0      0      0
+  tsb              28      0      0      0      0
+  udf               0     28      0      0      0
+  wfe              28      0      0      0      0
+  wfi              28      0      0      0      0
+  xpaclri          12      0      0      8      8
+  yield            28      0      0      0      0
+
+value mismatches by cause:
+       8  XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP
+
+lean faults by reason (v2 raises an Exception, sail executes):
+     224  exc:unmodeled_system_register
+      28  exc:unsupported_FPCR_value
+       1  exc:permission_fault [tagged address]
+
+lean faults, one example per mnemonic and reason:
+  dc         d50b742d dc zva, x13                              exc:permission_fault
+  mrs        d53b2439 mrs x25, RNDRRS                          exc:unmodeled_system_register
+  msr        d51b42b5 msr DIT, x21                             exc:unmodeled_system_register
+  msr        d51b4419 msr FPCR, x25                            exc:unsupported_FPCR_value
+
+### mismatch  xpaclri  [x30]  e.g. d50320ff  xpaclri
+minimal reproducer (mismatch):
+word d50320ff  pc 4b5c3d2800  sp 7e0000fe0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x30 = 86351398aec7e1cb
+  x30: lean 86351398aec7e1cb emu 86001398aec7e1cb
+  input line: 288 d50320ff 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### emu_faults  autiasp  [err]  e.g. d50323bf  autiasp
+minimal reproducer (emu_faults):
+word d50323bf  pc 4b5c3d2800  sp 7e0001060  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  lean ok   sail err:AssertionFailure(Some("src/instrs64.sail:2471.43-2471.44"),_SourceLoc_{_file:_24,_line1:_2471,_char1:_4,_line2:_2472,_char2:_72_})
+  input line: 71 d50323bf 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...
+
+### emu_faults  autibsp  [err]  e.g. d50323ff  autibsp
+minimal reproducer (emu_faults):
+word d50323ff  pc 4b5c3d2800  sp 7e00010a0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 3a93eeedb31645e7
+  lean ok   sail err:AssertionFailure(Some("src/instrs64.sail:2575.43-2575.44"),_SourceLoc_{_file:_24,_line1:_2575,_char1:_4,_line2:_2576,_char2:_72_})
+  input line: 419 d50323ff 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### emu_faults  mrs  [exc]  e.g. d538000a  mrs x10, MIDR_EL1
+minimal reproducer (emu_faults):
+word d538000a  pc 4b5c3d2800  sp 7e0000f30  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 bd245964d4330d98
+  lean ok   sail exc:18:300141
+  input line: 1 d538000a 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000 ...
+
+### emu_faults  paciasp  [err]  e.g. d503233f  paciasp
+minimal reproducer (emu_faults):
+word d503233f  pc 4b5c3d2800  sp 7e0001010  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 8872a544d296b708
+  lean ok   sail err:AssertionFailure(Some("src/instrs64.sail:39621.43-39621.44"),_SourceLoc_{_file:_24,_line1:_39621,_char1:_4,_line2:_39622,_char2:_72_})
+  input line: 59 d503233f 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...
+
+### emu_faults  pacibsp  [err]  e.g. d503237f  pacibsp
+minimal reproducer (emu_faults):
+word d503237f  pc 4b5c3d2800  sp 7e0001010  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 2e5419703811f071
+  lean ok   sail err:AssertionFailure(Some("src/instrs64.sail:39728.43-39728.44"),_SourceLoc_{_file:_24,_line1:_39728,_char1:_4,_line2:_39729,_char2:_72_})
+  input line: 6 d503237f 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000 ...
+
+### emu_faults  xpaclri  [err]  e.g. d50320ff  xpaclri
+word d50320ff  pc 4b5c3d2800  sp 7e0000f30  nzcv a  fpsr 00000000  pages wr (base 7e0000000)
+  x0 = 0000000040000000
+  x1 = 00000007e00010ba
+  x2 = 2299733db2602168
+  x3 = 00000007e0000f09
+  x4 = 00000007e0000fac
+  x5 = 00000000ffffffff
+  x6 = 8db10d022a4c1515
+  x7 = ffffffffffffffc3
+  x8 = 0000000040000000
+  x9 = de3aa656677dc0bc
+  x10 = 6e7235a19dafdab6
+  x11 = 00000000fffffffe
+  x12 = 00000007e0000fb5
+  x13 = 00000007e0000fb4
+  x14 = eee5e37fcd3eedc1
+  x15 = f019f083cfbfffc2
+  x16 = f34ab4c83ba8749f
+  x17 = 5152417f2aa11c14
+  x18 = d3a1d057aff2c25d
+  x19 = 00000007e0001022
+  x20 = 00000000ffffffff
+  x21 = 00000007e0001002
+  x22 = 00000007e0000f3f
+  x23 = 8000000000000000
+  x24 = aa686ddc2c457aa0
+  x25 = 392e10c280f0612c
+  x26 = 00000007e0000fc0
+  x27 = 0000000000000001
+  x28 = 00000000ffffffff
+  x29 = 4000000000000000
+  x30 = dee586bb90291b69
+  v0 = 80310085fe0c7fd55ae4978cfefac700
+  v1 = 4ba00a6559700623cd8f9d244ab32a19
+  v2 = fefc30dafffffffefc0a3522503d4de4
+  v3 = fbff57c380007fffde971c4bffffbc01
+  v4 = 3b17aeb70597a56e3f80000017aaf22e
+  v5 = 556a3a76bb7ba70133daed770024ef88
+  v6 = f83830032dd9ee91519644a6183becd6
+  v7 = e0a8258c55d01700fee711b10c80801a
+  v8 = ff6686b98040003d43fe40ff00ad7ff3
+  v9 = 00004d02f881e0fec401e880fe02f091
+  v10 = 3cb6ffff8001101efffe0662c000bc00
+  v11 = 3c00fffffb2269ecffff8001b2c20002
+  v12 = 65fef326027f6dc72ba01ead577faaff
+  v13 = 3f7fffffdf1791dd3f803d397fffffff
+  v14 = 0000000180000001bffbe6bb0ac1de4d
+  v15 = 9c66988e0371ae22b998c0a81acb4dfb
+  v16 = 19769ac5e80068b10000000040309534
+  v17 = 3ff0000073fe3d324000000000000000
+  v18 = a5c7c592dc5250dfbf7fffffffffffff
+  v19 = 7fe68001e72f8ee09802968c7801ff1a
+  v20 = 5430c86c58399bd3800000007fffffff
+  v21 = 3f5bc4cb3f80b7673dbb9e40bf800000
+  v22 = ffffffffffffffff3ff00000b7b0acac
+  v23 = fff0000000000001caff23d4b91a01d2
+  v24 = 7f7fffff000000007f7fffff02955835
+  v25 = 3c06a68fffff70a740008000b00dfc01
+  v26 = 808102cf02eac102ff59c8fea364e99b
+  v27 = 370e2cc785781fda5a1f6d936e32562e
+  v28 = 7c00fefe00013c0100013c9ece13ffff
+  v29 = 00000000000000020000000000000001
+  v30 = 24c5a95d60266a11bff0000000000000
+  v31 = 7f7fffff800000017f80000080000001
+  mem[7e0000f00..7e0001100) = 042d4c4b0414c3f6f4c60aac1e8a975ca6eb386c73d7435c58f23f9486ac4e05b2e544466789005b8e2b20784ed7c7e2ce5b24710824c5cb931bd01536718f7e398e1c9b567e3afac271ef32cb09d6c5b385c62ef62aa88d8e861a38681ffab286b3e67e6e176533ed0a70a6072400af686ca0492020913e278b942156cc4d53935972479108c2db4f7fb83520925433195acff996273589390d2fa0ed5dce3c3a4c63ea33b6673bb5e9cdb76eb59426cb7ea17f92edb55cae8009dbeac8400eab309a00852fd83986f501ce5785bef1da2a746869e0b6a8dc819f5ac076e0fc928b5011ddbb7fd4074476dc437397b3b90150b3e3586f0e015bf9f8855fb31c123da7083e01242d16305b51ebf70f088ff4c517013c3e77827f50990385d49b7fbd1fd8a22ee535c9d17800299dced158ba5a3ede7566bac9d8d0b2648fddabbefa10454eb1f1b3b5588e8092fbacf0bff34db5a784488d3daac16a1abd68d81f64f8ea8b3cde7ef3b6927feed082bf974c1bd1c0e0f874b2a40fa59d028d57474bfdf6edb805c7f4c24dfac6139942b17a2c47536c94b0c5589fb22a70971533d1fc4f718812c9ad8b5593f90817af6e4d35209e55b3d041adeeccfded6ac6fc7339fecded38fbe55b1bf29f7d2471311b32e4e78d9682e9d236e73dc42f0b76a612d7c1aad908bb58b61dd7c3b2bb3a6476e084165695b3d9db279007ce00
+  lean ok   sail err:AssertionFailure(Some("src/v8_base.sail:21577.90-21577.91"),_SourceLoc_{_file:_10,_line1:_21576,_char1:_11,_line2:_21580,_char2:_5_})
+
+## qemu: both_fault 303, lean_faults 282, match 2415
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  msr              exc:unmodeled_system_register                                SIGILL                    112
+  mrs              exc:unmodeled_system_register                                SIGILL                     83
+  dc               exc:permission_fault                                         SIGSEGV                    51
+  brk              halted                                                       SIGTRAP                    29
+  udf              exc:udf                                                      SIGILL                     28
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  autia1716        29      0      0      0      0
+  autiasp          29      0      0      0      0
+  autiaz           29      0      0      0      0
+  autib1716        29      0      0      0      0
+  autibsp          29      0      0      0      0
+  autibz           29      0      0      0      0
+  brk               0     29      0      0      0
+  bti             116      0      0      0      0
+  chkfeat          29      0      0      0      0
+  clrbhb           29      0      0      0      0
+  clrex            58      0      0      0      0
+  csdb             29      0      0      0      0
+  dc                6     51      1      0      0
+  dfb              29      0      0      0      0
+  dgh              29      0      0      0      0
+  dmb             376      0      0      0      0
+  dsb             364      0      0      0      0
+  esb              28      0      0      0      0
+  gcsb             28      0      0      0      0
+  hint             28      0      0      0      0
+  isb              56      0      0      0      0
+  mrs             336     83    197      0      0
+  msr             196    112     84      0      0
+  nop              28      0      0      0      0
+  pacia1716        28      0      0      0      0
+  paciasp          28      0      0      0      0
+  paciaz           28      0      0      0      0
+  pacib1716        28      0      0      0      0
+  pacibsp          28      0      0      0      0
+  pacibz           28      0      0      0      0
+  pacm             28      0      0      0      0
+  psb              28      0      0      0      0
+  pssbb            28      0      0      0      0
+  sev              28      0      0      0      0
+  sevl             28      0      0      0      0
+  ssbb             28      0      0      0      0
+  tsb              28      0      0      0      0
+  udf               0     28      0      0      0
+  wfe              28      0      0      0      0
+  wfi              28      0      0      0      0
+  xpaclri          28      0      0      0      0
+  yield            28      0      0      0      0
+
+lean faults by reason (v2 raises an Exception, qemu executes):
+     253  exc:unmodeled_system_register
+      28  exc:unsupported_FPCR_value
+       1  exc:permission_fault [tagged address]
+
+lean faults, one example per mnemonic and reason:
+  dc         d50b742d dc zva, x13                              exc:permission_fault
+  mrs        d53b2439 mrs x25, RNDRRS                          exc:unmodeled_system_register
+  msr        d51b42b5 msr DIT, x21                             exc:unmodeled_system_register
+  msr        d51b4419 msr FPCR, x25                            exc:unsupported_FPCR_value
+
+## sail vs qemu: both_fault 303, fault-differs 207, match 2405, mismatch 85
+  fault-differs autiasp e.g. d50323bf autiasp: sail err:AssertionFailure(Some("src/instrs64.sail:2471.43-2471.44"),_SourceLoc_{_file:_24,_line1:_2471,_char1:_4,_line2:_2472,_char2:_72_}) / qemu ok
+  fault-differs autibsp e.g. d50323ff autibsp: sail err:AssertionFailure(Some("src/instrs64.sail:2575.43-2575.44"),_SourceLoc_{_file:_24,_line1:_2575,_char1:_4,_line2:_2576,_char2:_72_}) / qemu ok
+  fault-differs mrs e.g. d538000a mrs x10, MIDR_EL1: sail exc:18:300141 / qemu ok
+  fault-differs paciasp e.g. d503233f paciasp: sail err:AssertionFailure(Some("src/instrs64.sail:39621.43-39621.44"),_SourceLoc_{_file:_24,_line1:_39621,_char1:_4,_line2:_39622,_char2:_72_}) / qemu ok
+  fault-differs pacibsp e.g. d503237f pacibsp: sail err:AssertionFailure(Some("src/instrs64.sail:39728.43-39728.44"),_SourceLoc_{_file:_24,_line1:_39728,_char1:_4,_line2:_39729,_char2:_72_}) / qemu ok
+  fault-differs xpaclri e.g. d50320ff xpaclri: sail err:AssertionFailure(Some("src/v8_base.sail:21577.90-21577.91"),_SourceLoc_{_file:_10,_line1:_21576,_char1:_11,_line2:_21580,_char2:_5_}) / qemu ok
+  mismatch mrs e.g. d53b2439 mrs x25, RNDRRS: sail ok / qemu ok
+    word d53b2439  pc 4b5c3d2800  sp 7e00010f0  nzcv 7  fpsr 00000000  pages wn (base 7e0000000)
+    (lean=sail, emu=qemu) x25: lean 6784fc033fbf43ef emu a898c6e19400e5b2
+  mismatch xpaclri e.g. d50320ff xpaclri: sail ok / qemu ok
+    word d50320ff  pc 4b5c3d2800  sp 7e0000fe0  nzcv 3  fpsr 00000000  pages wu (base 7e0000000)
+    (lean=sail, emu=qemu) x30: lean 86001398aec7e1cb emu 86351398aec7e1cb

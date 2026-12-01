@@ -1,0 +1,73 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 111,
+ "cpu": "neoverse-n2,pauth=off",
+ "backends": {
+  "qemu": {
+   "kinds": {
+    "both_fault": 1518,
+    "match": 18482
+   },
+   "by_mnemonic": {
+    "ldrsw": {
+     "both_fault": 334,
+     "match": 719
+    },
+    "ldr": {
+     "match": 2505,
+     "both_fault": 1184
+    },
+    "prfm": {
+     "match": 13150
+    },
+    "adrp": {
+     "match": 1054
+    },
+    "adr": {
+     "match": 1054
+    }
+   }
+  },
+  "unicorn": {
+   "kinds": {
+    "both_fault": 1515,
+    "match": 18482,
+    "lean_faults": 3
+   },
+   "by_mnemonic": {
+    "ldrsw": {
+     "both_fault": 334,
+     "match": 719
+    },
+    "ldr": {
+     "match": 2505,
+     "both_fault": 1181,
+     "lean_faults": 3
+    },
+    "prfm": {
+     "match": 13150
+    },
+    "adrp": {
+     "match": 1054
+    },
+    "adr": {
+     "match": 1054
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:permission_fault": 3
+   }
+  }
+ },
+ "spec": "base-pcrel",
+ "pac": "off",
+ "midr": "410fd493",
+ "forms": 38,
+ "mnemonics": 5,
+ "emu_agreement": {
+  "both_fault": 1515,
+  "match": 18482,
+  "fault-differs": 3
+ }
+}
