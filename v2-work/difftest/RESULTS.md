@@ -114,6 +114,34 @@ Sampling the scalar spaces with `isa` (llvm-mc names), these FEAT_FP16 / RDM / D
   SDOT/UDOT vector (non-element).
 - ST2/ST3/ST4 single post-index (v1 takes the class, see section 1).
 
+## Real hardware: Google Pixel 11 (2026-12-01): `results/device-*.txt`
+
+The same runner, run natively on a Pixel 11 (Android 17, Linux 6.12.69, CPU part 0xd8b) over adb
+(`rundevice.sh`, `--backends device`), with v2 gated by the phone's own `AT_HWCAP`/`AT_HWCAP2`. The phone
+reports every extension the four groups use (SM3, SM4, FP16, RDM, DotProd, SHA3, SHA512, ...), so no
+instruction is gated off. No emulator is involved: the reference is the silicon.
+
+| run | cases | match | both fault | v2 faults, device executes | device faults, v2 executes | mismatch |
+|---|---|---|---|---|---|---|
+| simdScalar | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| simdElem | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| simdLane | 20,000 | 15,409 | 4,591 | 0 | 0 | **0** |
+| cryptoSm | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| isa (all four) | 20,000 | 18,235 | 1,765 | 0 | 0 | **0** |
+| v1 classes (`--spec v1 --base-only`) | 20,000 | 13,084 | 5,582 | 1,334 | 0 | **0** |
+| focus FRECPE/FRSQRTE/FRECPX (FP specials) | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus FRECPS/FRSQRTS | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus FCVTXN/FABD/FMULX/FCVTZ*/[SU]CVTF | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus all simdScalar, FP lanes | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus by-element FMUL/FMULX/FMLA/FMLS | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus SM4E/SM4EKEY | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+| focus SM3* | 20,000 | 20,000 | 0 | 0 | 0 | **0** |
+
+Both-faults: v2 `permission_fault` with SIGSEGV (accesses crossing into a ro/none/unmapped page), v2
+"unsupported" with SIGILL (unallocated encodings), and FAMIN/FSCALE, which v2 gates off and the phone
+lacks. The 1,334 "v2 faults, device executes" are all documented fail-closed forms: v1's vector FP
+arithmetic, BFCVTN/BFCVTN2, FMLAL/FMLSL, and ST3 single post-index (v1's `st1SinglePost`).
+
 ## Emulator notes
 
 - Unicorn executes some loads that cross into the PROT_NONE/unmapped second page (LD1R, LD2-LD4,

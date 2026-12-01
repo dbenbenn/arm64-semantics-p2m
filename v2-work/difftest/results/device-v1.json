@@ -1,0 +1,653 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 2,
+ "cpu": "max",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 5582,
+    "match": 13084,
+    "lean_faults": 1334
+   },
+   "by_mnemonic": {
+    "?": {
+     "both_fault": 4454
+    },
+    "srshr": {
+     "match": 27
+    },
+    "scvtf": {
+     "lean_faults": 35
+    },
+    "sshr": {
+     "match": 25
+    },
+    "sqshrun2": {
+     "match": 12
+    },
+    "sli": {
+     "match": 32
+    },
+    "uqshrn2": {
+     "match": 10
+    },
+    "shl": {
+     "match": 28
+    },
+    "sqrshrun2": {
+     "match": 10
+    },
+    "movi": {
+     "match": 21
+    },
+    "sqshrn": {
+     "match": 16
+    },
+    "sqshrun": {
+     "match": 10
+    },
+    "sqshrn2": {
+     "match": 11
+    },
+    "sqshl": {
+     "match": 40
+    },
+    "ucvtf": {
+     "lean_faults": 48
+    },
+    "ushr": {
+     "match": 28
+    },
+    "sri": {
+     "match": 24
+    },
+    "urshr": {
+     "match": 33
+    },
+    "uqshl": {
+     "match": 72
+    },
+    "bic": {
+     "match": 20
+    },
+    "mvni": {
+     "match": 23
+    },
+    "sqshlu": {
+     "match": 22
+    },
+    "shrn2": {
+     "match": 9
+    },
+    "sqrshrn": {
+     "match": 9
+    },
+    "uqshrn": {
+     "match": 13
+    },
+    "fcvtzu": {
+     "lean_faults": 54
+    },
+    "usra": {
+     "match": 21
+    },
+    "ursra": {
+     "match": 27
+    },
+    "rshrn": {
+     "match": 10
+    },
+    "sshll2": {
+     "match": 10
+    },
+    "srsra": {
+     "match": 16
+    },
+    "orr": {
+     "match": 18
+    },
+    "fcvtzs": {
+     "lean_faults": 39
+    },
+    "rshrn2": {
+     "match": 7
+    },
+    "ushll": {
+     "match": 7
+    },
+    "sqrshrn2": {
+     "match": 15
+    },
+    "ssra": {
+     "match": 41
+    },
+    "sqrshrun": {
+     "match": 13
+    },
+    "uqrshrn2": {
+     "match": 8
+    },
+    "shrn": {
+     "match": 6
+    },
+    "sshll": {
+     "match": 6
+    },
+    "uqrshrn": {
+     "match": 12
+    },
+    "ushll2": {
+     "match": 7
+    },
+    "fmov": {
+     "lean_faults": 3,
+     "match": 4
+    },
+    "uhadd": {
+     "match": 29
+    },
+    "cmeq": {
+     "match": 59
+    },
+    "fmlal": {
+     "lean_faults": 8
+    },
+    "fmulx": {
+     "lean_faults": 13
+    },
+    "sminp": {
+     "match": 37
+    },
+    "facgt": {
+     "lean_faults": 22
+    },
+    "mls": {
+     "match": 32
+    },
+    "cmtst": {
+     "match": 34
+    },
+    "uqadd": {
+     "match": 39
+    },
+    "cmge": {
+     "match": 76
+    },
+    "srhadd": {
+     "match": 33
+    },
+    "uaba": {
+     "match": 39
+    },
+    "cmgt": {
+     "match": 53
+    },
+    "sabd": {
+     "match": 36
+    },
+    "uhsub": {
+     "match": 24
+    },
+    "urshl": {
+     "match": 40
+    },
+    "cmhs": {
+     "match": 35
+    },
+    "uqrshl": {
+     "match": 37
+    },
+    "ushl": {
+     "match": 32
+    },
+    "smaxp": {
+     "match": 32
+    },
+    "smax": {
+     "match": 41
+    },
+    "famin": {
+     "both_fault": 19
+    },
+    "eor": {
+     "match": 8
+    },
+    "fadd": {
+     "lean_faults": 21
+    },
+    "smin": {
+     "match": 34
+    },
+    "sqrdmulh": {
+     "match": 30
+    },
+    "umin": {
+     "match": 38
+    },
+    "srshl": {
+     "match": 48
+    },
+    "fcmge": {
+     "lean_faults": 30
+    },
+    "uminp": {
+     "match": 22
+    },
+    "fmul": {
+     "lean_faults": 13
+    },
+    "uabd": {
+     "match": 23
+    },
+    "fabd": {
+     "lean_faults": 16
+    },
+    "add": {
+     "match": 32
+    },
+    "mul": {
+     "match": 26
+    },
+    "bsl": {
+     "match": 10
+    },
+    "sshl": {
+     "match": 29
+    },
+    "uqsub": {
+     "match": 31
+    },
+    "shsub": {
+     "match": 29
+    },
+    "saba": {
+     "match": 28
+    },
+    "shadd": {
+     "match": 21
+    },
+    "sqrshl": {
+     "match": 33
+    },
+    "sqsub": {
+     "match": 24
+    },
+    "frecps": {
+     "lean_faults": 11
+    },
+    "umaxp": {
+     "match": 30
+    },
+    "fcmgt": {
+     "lean_faults": 27
+    },
+    "sqdmulh": {
+     "match": 20
+    },
+    "fmaxnm": {
+     "lean_faults": 13
+    },
+    "fsub": {
+     "lean_faults": 15
+    },
+    "fmaxp": {
+     "lean_faults": 17
+    },
+    "fcmeq": {
+     "lean_faults": 23
+    },
+    "cmhi": {
+     "match": 41
+    },
+    "fmax": {
+     "lean_faults": 23
+    },
+    "sub": {
+     "match": 35
+    },
+    "sqadd": {
+     "match": 28
+    },
+    "mla": {
+     "match": 32
+    },
+    "fmaxnmp": {
+     "lean_faults": 14
+    },
+    "fmla": {
+     "lean_faults": 16
+    },
+    "bit": {
+     "match": 9
+    },
+    "fscale": {
+     "both_fault": 11
+    },
+    "fmin": {
+     "lean_faults": 15
+    },
+    "fminp": {
+     "lean_faults": 12
+    },
+    "addp": {
+     "match": 37
+    },
+    "fminnm": {
+     "lean_faults": 10
+    },
+    "bif": {
+     "match": 6
+    },
+    "famax": {
+     "both_fault": 8
+    },
+    "fdiv": {
+     "lean_faults": 13
+    },
+    "pmul": {
+     "match": 6
+    },
+    "fmlsl": {
+     "lean_faults": 7
+    },
+    "and": {
+     "match": 9
+    },
+    "fmls": {
+     "lean_faults": 10
+    },
+    "faddp": {
+     "lean_faults": 14
+    },
+    "umax": {
+     "match": 29
+    },
+    "urhadd": {
+     "match": 32
+    },
+    "fmlsl2": {
+     "lean_faults": 10
+    },
+    "frsqrts": {
+     "lean_faults": 10
+    },
+    "orn": {
+     "match": 10
+    },
+    "fminnmp": {
+     "lean_faults": 6
+    },
+    "facge": {
+     "lean_faults": 17
+    },
+    "fmlal2": {
+     "lean_faults": 7
+    },
+    "rbit": {
+     "match": 12
+    },
+    "frsqrte": {
+     "lean_faults": 20
+    },
+    "rev64": {
+     "match": 34
+    },
+    "abs": {
+     "match": 36
+    },
+    "fcvtmu": {
+     "lean_faults": 18
+    },
+    "uadalp": {
+     "match": 40
+    },
+    "cmlt": {
+     "match": 32
+    },
+    "suqadd": {
+     "match": 36
+    },
+    "frecpe": {
+     "lean_faults": 19
+    },
+    "usqadd": {
+     "match": 32
+    },
+    "rev32": {
+     "match": 16
+    },
+    "frintp": {
+     "lean_faults": 24
+    },
+    "f1cvtl": {
+     "both_fault": 3
+    },
+    "fcvtau": {
+     "lean_faults": 18
+    },
+    "sqxtun2": {
+     "match": 10
+    },
+    "cmle": {
+     "match": 40
+    },
+    "sqxtn2": {
+     "match": 16
+    },
+    "rev16": {
+     "match": 13
+    },
+    "frint32x": {
+     "lean_faults": 15
+    },
+    "fcvtn": {
+     "lean_faults": 5
+    },
+    "uaddlp": {
+     "match": 34
+    },
+    "bf1cvtl2": {
+     "both_fault": 5
+    },
+    "fcvtpu": {
+     "lean_faults": 9
+    },
+    "ursqrte": {
+     "match": 10
+    },
+    "frint32z": {
+     "lean_faults": 19
+    },
+    "saddlp": {
+     "match": 29
+    },
+    "cls": {
+     "match": 31
+    },
+    "shll2": {
+     "match": 13
+    },
+    "bf1cvtl": {
+     "both_fault": 8
+    },
+    "uqxtn2": {
+     "match": 16
+    },
+    "cnt": {
+     "match": 10
+    },
+    "bf2cvtl2": {
+     "both_fault": 7
+    },
+    "xtn": {
+     "match": 17
+    },
+    "clz": {
+     "match": 23
+    },
+    "sadalp": {
+     "match": 24
+    },
+    "sqabs": {
+     "match": 36
+    },
+    "sqneg": {
+     "match": 28
+    },
+    "frintx": {
+     "lean_faults": 13
+    },
+    "fsqrt": {
+     "lean_faults": 12
+    },
+    "neg": {
+     "match": 30
+    },
+    "mvn": {
+     "match": 18
+    },
+    "frintn": {
+     "lean_faults": 16
+    },
+    "fcvtl": {
+     "lean_faults": 10
+    },
+    "sqxtun": {
+     "match": 12
+    },
+    "urecpe": {
+     "match": 8
+    },
+    "fcvtnu": {
+     "lean_faults": 12
+    },
+    "frintm": {
+     "lean_faults": 13
+    },
+    "shll": {
+     "match": 18
+    },
+    "xtn2": {
+     "match": 15
+    },
+    "fcvtns": {
+     "lean_faults": 17
+    },
+    "fcvtas": {
+     "lean_faults": 16
+    },
+    "frint64z": {
+     "lean_faults": 11
+    },
+    "sqxtn": {
+     "match": 21
+    },
+    "fcvtl2": {
+     "lean_faults": 11
+    },
+    "fcmle": {
+     "lean_faults": 11
+    },
+    "frinta": {
+     "lean_faults": 11
+    },
+    "fcvtn2": {
+     "lean_faults": 9
+    },
+    "frint64x": {
+     "lean_faults": 20
+    },
+    "uqxtn": {
+     "match": 13
+    },
+    "fabs": {
+     "match": 17
+    },
+    "frintz": {
+     "lean_faults": 17
+    },
+    "fcvtms": {
+     "lean_faults": 17
+    },
+    "f2cvtl2": {
+     "both_fault": 4
+    },
+    "f2cvtl": {
+     "both_fault": 4
+    },
+    "fcmlt": {
+     "lean_faults": 18
+    },
+    "fcvtps": {
+     "lean_faults": 10
+    },
+    "f1cvtl2": {
+     "both_fault": 5
+    },
+    "frinti": {
+     "lean_faults": 9
+    },
+    "fcvtxn2": {
+     "lean_faults": 5
+    },
+    "bfcvtn": {
+     "lean_faults": 8
+    },
+    "fneg": {
+     "match": 13
+    },
+    "fcvtxn": {
+     "lean_faults": 4
+    },
+    "bfcvtn2": {
+     "lean_faults": 1
+    },
+    "bf2cvtl": {
+     "both_fault": 3
+    },
+    "pmull2": {
+     "match": 1227
+    },
+    "pmull": {
+     "match": 1273
+    },
+    "aesd": {
+     "match": 644
+    },
+    "aesimc": {
+     "match": 605
+    },
+    "aese": {
+     "match": 610
+    },
+    "aesmc": {
+     "match": 641
+    },
+    "eor3": {
+     "match": 1259
+    },
+    "bcax": {
+     "match": 1241
+    },
+    "st1": {
+     "match": 1074,
+     "both_fault": 483
+    },
+    "ld1r": {
+     "match": 285,
+     "both_fault": 95
+    },
+    "ld1": {
+     "match": 1251,
+     "both_fault": 346
+    },
+    "st3": {
+     "lean_faults": 324,
+     "both_fault": 127
+    }
+   }
+  }
+ },
+ "spec": "v1"
+}

@@ -1,0 +1,14 @@
+6 forms in the sampled pool of 203887 words
+20000 cases (280 distinct words), generated in 38.0s
+device: HWCAP ffffffff HWCAP2 51a8bc9af3ff
+  2000/20000  46s
+  4000/20000  52s
+  6000/20000  58s
+  8000/20000  63s
+  10000/20000  69s
+  12000/20000  75s
+  14000/20000  85s
+  16000/20000  91s
+  18000/20000  98s
+  20000/20000  104s
+done in 104s

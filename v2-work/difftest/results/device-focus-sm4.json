@@ -1,0 +1,22 @@
+{
+ "ext": "cryptoSm",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "max",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "sm4ekey": {
+     "match": 10000
+    },
+    "sm4e": {
+     "match": 10000
+    }
+   }
+  }
+ },
+ "spec": "simd"
+}

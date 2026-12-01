@@ -1,0 +1,37 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "max",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "fcvtzu": {
+     "match": 3809
+    },
+    "scvtf": {
+     "match": 3808
+    },
+    "ucvtf": {
+     "match": 3808
+    },
+    "fabd": {
+     "match": 1906
+    },
+    "fcvtxn": {
+     "match": 953
+    },
+    "fcvtzs": {
+     "match": 3812
+    },
+    "fmulx": {
+     "match": 1904
+    }
+   }
+  }
+ },
+ "spec": "simd"
+}

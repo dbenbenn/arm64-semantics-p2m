@@ -1,0 +1,28 @@
+{
+ "ext": "simdElem",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "max",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "fmla": {
+     "match": 5000
+    },
+    "fmulx": {
+     "match": 5000
+    },
+    "fmls": {
+     "match": 5000
+    },
+    "fmul": {
+     "match": 5000
+    }
+   }
+  }
+ },
+ "spec": "simd"
+}

@@ -1,0 +1,13 @@
+20000 cases (19305 distinct words), generated in 2.3s
+device: HWCAP ffffffff HWCAP2 51a8bc9af3ff
+  2000/20000  9s
+  4000/20000  14s
+  6000/20000  21s
+  8000/20000  28s
+  10000/20000  34s
+  12000/20000  40s
+  14000/20000  46s
+  16000/20000  52s
+  18000/20000  57s
+  20000/20000  63s
+done in 63s

@@ -1,0 +1,9 @@
+# difftest run: ext=simdScalar cases=20000 seed=3 spec=simd backends=device cpu=max
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  frecps        10000      0      0      0      0
+  frsqrts       10000      0      0      0      0

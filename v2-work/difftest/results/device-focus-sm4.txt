@@ -1,0 +1,9 @@
+# difftest run: ext=cryptoSm cases=20000 seed=3 spec=simd backends=device cpu=max
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  sm4e          10000      0      0      0      0
+  sm4ekey       10000      0      0      0      0
