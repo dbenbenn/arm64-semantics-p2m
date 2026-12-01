@@ -5,7 +5,9 @@ Reads test cases from stdin, one per line, runs one v2 step on each
 (`Arm64.V2.decode E` then `Arm64.V2.execDecoded (Cpu.full 0) {} d s`) and prints the resulting
 state, one line per case. Format: see `v2-work/difftest/README.md`.
 
-Usage: `diffstep <ext> [--hwcap H H2 | --decode]` with `<ext>` one of the names in `exts` below.
+Usage: `diffstep <ext> [--hwcap H H2 [MIDR] | --midr MIDR | --decode]` with `<ext>` one of the
+names in `exts` below. An optional input field after the memory window is the initial `TPIDR_EL0`;
+the output line ends with the final `TPIDR_EL0`.
 -/
 import Definitions.Def_Arm64V2_Semantics
 -- Group extensions: add `import Definitions.Def_Arm64V2_<Group>` here and a row to `exts`.
@@ -113,11 +115,12 @@ def runCase (E : Ext) (cpu : Cpu) (fields : Array String) : String := Id.run do
   let perms := (f 70).toList
   let woff := parseHex (f 71)
   let wbytes := parseBytes (f 72)
+  let tpidr : BitVec 64 := if fields.size > 73 then BitVec.ofNat 64 (parseHex (f 73)) else 0#64
   let mem := mkMem membase perms woff wbytes
   let s0 : State :=
     { regs := ⟨fun i => if i.toNat < 31 then xs[i.toNat]! else 0#64⟩
       vregs := ⟨fun i => vs[i.toNat]!⟩
-      sp, pc, pstate := PState.ofBits4 nzcv, mem, fpsr }
+      sp, pc, pstate := PState.ofBits4 nzcv, mem, fpsr, tpidrEl0 := tpidr }
   let s1 : State :=
     match decode E word with
     | none => { s0 with status := .Exception "undecodable" }
@@ -128,12 +131,11 @@ def runCase (E : Ext) (cpu : Cpu) (fields : Array String) : String := Id.run do
   out := out ++ " " ++ bvHex s1.sp ++ " " ++ toHexW 1 (nzcvOf s1.pstate) ++ " " ++ bvHex s1.fpsr
   for i in [0:32] do
     out := out ++ " " ++ bvHex (s1.vregs.read (BitVec.ofNat 5 i))
-  -- Memory bytes that changed (offsets from membase), scanned over the window and 0x300 bytes
-  -- either side (test pointers stay within the window; the emulators scan the whole pages, so a
-  -- store outside this range shows up as a mismatch, never as a silent agreement).
+  -- Memory bytes that changed (offsets from membase), scanned over every page (the emulators
+  -- scan the whole pages too; base-ISA stores reach up to 32 KiB past their base register).
   let mut diffs : List String := []
-  let lo := woff - min woff 0x300
-  let hi := min (perms.length * pageSize) (woff + wbytes.size + 0x300)
+  let lo := 0
+  let hi := perms.length * pageSize
   for off in [lo:hi] do
     let a : BitVec 64 := BitVec.ofNat 64 (membase + off)
     let b1 := s1.mem.read8 a
@@ -141,6 +143,7 @@ def runCase (E : Ext) (cpu : Cpu) (fields : Array String) : String := Id.run do
     if b1 != b0 then
       diffs := (toHexW 4 off ++ ":" ++ bvHex b1) :: diffs
   out := out ++ " " ++ (if diffs.isEmpty then "-" else String.intercalate "," diffs.reverse)
+  out := out ++ " " ++ bvHex s1.tpidrEl0
   return out
 
 end Arm64.V2.DiffTest
@@ -158,6 +161,8 @@ def main (args : List String) : IO UInt32 := do
     -- `diffstep <ext> --hwcap <hwcap> <hwcap2>`: run on that CPU instead of `Cpu.full 0`.
     let cpu : Arm64.V2.Cpu := match args.drop 1 with
       | ["--hwcap", h, h2] => { hwcap := BitVec.ofNat 64 (parseHex h), hwcap2 := BitVec.ofNat 64 (parseHex h2), midr := 0#64 }
+      | ["--hwcap", h, h2, m] => { hwcap := BitVec.ofNat 64 (parseHex h), hwcap2 := BitVec.ofNat 64 (parseHex h2), midr := BitVec.ofNat 64 (parseHex m) }
+      | ["--midr", m] => Arm64.V2.Cpu.full (BitVec.ofNat 64 (parseHex m))
       | _ => Arm64.V2.Cpu.full 0
     -- `diffstep <ext> --decode`: one hex word per line in, `1` if v1 rejects it and the
     -- extension accepts it, `b` if v1 accepts it, `0` otherwise.

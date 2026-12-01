@@ -1,4 +1,10 @@
-// Trampoline copied at run time to a fixed two-page area: page 0 code (RWX), page 1 context.
+// Trampoline copied at run time to a fixed two-page area far from any test PC (TRAMP in
+// runner.c): page 0 code, page 1 context. The test word itself lives on its own code page
+// (see runner.c): entry loads the whole test state and jumps there with `br x9` to a
+// one- or two-instruction pad just before the test word, which loads x9 (and may arm the
+// exclusive monitor). Whatever the test word does, the next fetch traps (the code page is
+// filled with UDF #0, other memory is not executable), and the signal handler resumes at
+// `save` with every register as the instruction left it.
 // Context layout: see runner.c (CTX_* offsets).
         .text
         .balign 4096
@@ -23,6 +29,8 @@ entry:
         stp     d14, d15, [x11, #0xa0]
         mrs     x10, fpcr
         str     x10, [x9, #0x3d0]
+        ldr     x10, [x9, #0x3e8]
+        msr     tpidr_el0, x10
         ldr     x10, [x9, #0x110]
         msr     fpcr, x10
         ldr     x10, [x9, #0x108]
@@ -56,10 +64,11 @@ entry:
         ldp     x26, x27, [x9, #0xd0]
         ldp     x28, x29, [x9, #0xe0]
         ldr     x30, [x9, #0xf0]
-        ldr     x9, [x9, #0x48]
-        b       testword
+        ldr     x9, [x9, #0x3e0]        // the pad's address; the pad loads the test's x9
+        br      x9
 
-save:
+        .global tramp_save
+tramp_save:
         msr     tpidr_el0, x0
         adr     x0, ctx
         str     x1, [x0, #0x08]
@@ -124,13 +133,6 @@ restore:
         mov     sp, x2
         mov     x0, x1
         ret
-
-        .balign 2048
-        .global tramp_testword
-tramp_testword:
-testword:
-        nop
-        b       save
 
         .balign 4096
 ctx:

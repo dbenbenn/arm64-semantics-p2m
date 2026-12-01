@@ -18,7 +18,8 @@ bits 127:0 in both branches of ConstrainUnpredictableBool(Unpredictable_SVEZEROU
 differs only in Z bits above 127, which do not exist for AArch64 AdvSIMD. Nothing else in the
 model reads `_Z` on the paths these instructions take (Z_read/Z_set are SVE-only).
 
-It also makes isla_footprint run the model's top-level decode (SEE retry); see below.
+It also makes isla_footprint run the model's top-level decode (SEE retry), and records ASL
+EndOfInstruction() in a register `isla_eoi`; see below.
 
 usage: patch_ir.py IN.ir OUT.ir
 """
@@ -67,6 +68,8 @@ V_SET = '''fn zV_set(zn, zwidth, zvalue_name) {
 
 DECLS = '''register zisla_V : %fvec(32, %bv128)
 
+register zisla_eoi : %bool
+
 val zisla_vacc128 = "vector_access" : (%vec(%bv128), %i) ->  %bv128
 
 val zisla_vupd128 = "vector_update" : (%vec(%bv128), %i, %bv128) ->  %vec(%bv128)
@@ -88,6 +91,15 @@ m = re.search(r'^fn zisla_footprint_common\(.*?^}', s, flags=re.S | re.M)
 body = m.group(0)
 assert body.count(old) == 1
 s = s[:m.start()] + body.replace(old, 'zz42 = z__DecodeExecute(z__A64, zopcode)') + s[m.end():]
+# ASL EndOfInstruction() ends an instruction early without an exception (a hint whose feature is
+# not implemented, such as PSB CSYNC, then executes as a NOP). Sail throws Error_ExceptionTaken
+# for it, which isla_footprint's catch-all cannot tell apart from other exceptions: record it in
+# a new register `isla_eoi` that the runner resets to false and reads back.
+old_eoi = '''fn zEndOfInstruction(zgsz3139) {
+'''
+assert s.count(old_eoi) == 1
+s = s.replace(old_eoi, old_eoi + '''  zisla_eoi = true;
+''')
 s = replace_fn(s, 'zV_read', V_READ)
 s = replace_fn(s, 'zV_set', V_SET)
 i = s.index('register z_Z : ')

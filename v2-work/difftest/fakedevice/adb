@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fake adb for testing the device backend without a device (see common.sh).
+. "$(dirname "$0")/common.sh"
+[ "$1" = "-s" ] && shift 2
+case "$1" in
+  push) mkdir -p "$ROOT$(dirname "$3")"; cp "$2" "$ROOT$3" ;;
+  shell) shift; [ "$1" = "-T" ] && shift; devrun "$@" ;;
+  *) echo "fake adb: unsupported $*" >&2; exit 1 ;;
+esac

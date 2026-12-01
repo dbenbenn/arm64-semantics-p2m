@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake scp (see common.sh): scp [-q] [-o OPT] SRC HOST:DST
+. "$(dirname "$0")/common.sh"
+while [ "${1#-}" != "$1" ]; do [ "$1" = "-o" ] && shift; shift; done
+dst=${2#*:}
+mkdir -p "$ROOT$(dirname "$dst")"; cp "$1" "$ROOT$dst"

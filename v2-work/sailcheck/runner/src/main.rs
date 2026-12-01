@@ -3,16 +3,21 @@
 // state in the line format of the difftest harness (v2-work/difftest in arm64-semantics-p2m).
 //
 // Input line (difftest Case.line()):
-//   id word pc x0..x30 sp nzcv fpsr v0..v31 membase perms woff winhex
+//   id word pc x0..x30 sp nzcv fpsr v0..v31 membase perms woff winhex [tpidr]
 // Output line:
-//   id ok pc x0..x30 sp nzcv fpsr v0..v31 mem      (mem: changed bytes "off:bb,..." or "-")
+//   id ok pc x0..x30 sp nzcv fpsr v0..v31 mem tpidr (mem: changed bytes "off:bb,..." or "-")
+//   (pc: the PC after the step, _PC if the instruction branched (__BranchTaken), else pc + 4)
 //   id exc:EC[:ISS]                                (an exception was taken; EC from ESR_EL1)
 //   id err:<text>                                  (Isla failed; not an architectural result)
 //
 // The instruction runs at EL0 (AArch64, SP_EL0) with the stage 1 MMU on: identity-mapped
 // 4 KiB pages, Normal write-back memory, the data window's two pages mapped per the case's
 // permissions (w: EL0 RW, r: EL0 RO, n/u: invalid descriptor). FP/SIMD is enabled
-// (CPACR_EL1.FPEN = 0b11), FPCR = 0.
+// (CPACR_EL1.FPEN = 0b11), FPCR = 0. As under Linux, TCR_EL1.TBI0 = 1 (top byte ignored for EL0
+// data and instruction addresses, TBID0 = 0) and the pointer-authentication keys are disabled
+// (SCTLR_EL1.EnIA/EnIB/EnDA/EnDB = 0, so the PAC hints are NOPs, as v1 models them).
+// Store-exclusives pass: Sail-ARM's monitor is a stub (IsExclusiveLocal = true) and
+// __exclusive_always_succeeds is set, the state after a matching load-exclusive.
 
 use crossbeam::channel;
 use sha2::Sha256;
@@ -51,6 +56,7 @@ struct Case {
     perms: Vec<u8>,
     woff: usize,
     win: Vec<u8>,
+    tpidr: u64,
 }
 
 fn hx(s: &str) -> u64 {
@@ -81,6 +87,7 @@ fn parse_case(line: &str) -> Case {
         perms: f[70].as_bytes().to_vec(),
         woff: hx(f[71]) as usize,
         win,
+        tpidr: if f.len() > 73 { hx(f[73]) } else { 0 },
     }
 }
 
@@ -172,6 +179,9 @@ struct Regs {
     fpcr: Name,
     z: Name,
     pc: Name,
+    branch_taken: Name,
+    tpidr_el0: Name,
+    excl_always: Name,
     esr_el1: Name,
     bits: Name,
     sctlr_el1: Name,
@@ -278,6 +288,10 @@ fn run_attempt<'ir>(
     }
     put(Loc::Id(rg.sp_el0), bits(c.sp, 64));
     put(Loc::Id(rg.pc), bits(c.pc, 64));
+    put(Loc::Id(rg.branch_taken), Val::Bool(false));
+    put(Loc::Id(rg.tpidr_el0), bits(c.tpidr, 64));
+    put(Loc::Id(rg.excl_always), Val::Bool(true));
+    put(Loc::Id(rg.sym("isla_eoi")), Val::Bool(false));
     if let Some(n) = see {
         put(Loc::Id(rg.sym("SEE")), Val::I128(n));
     }
@@ -307,10 +321,12 @@ fn run_attempt<'ir>(
     put(Loc::Id(rg.fpsr), st(bits(c.fpsr, 64)));
     put(Loc::Id(rg.fpcr), st(bits(0, 64)));
     // stage 1 translation for EL1&0
-    // SCTLR_EL1: M C SA0=0 I, plus UMA (9) and UCI (26) from the isla config
-    put(Loc::Id(rg.sctlr_el1), st(bits(0x4000200 | 1 | 4 | (1 << 12), 64)));
+    // SCTLR_EL1: M C I, UMA (9) and UCI (26) from the isla config; as Linux sets them for EL0:
+    // SA0 (4, SP alignment check), DZE (14, DC ZVA allowed), UCT (15, CTR_EL0), nTWE (18). nTWI
+    // (16) is set too: Linux traps an EL0 WFI and skips it, which nTWI = 1 models as a no-op.
+    put(Loc::Id(rg.sctlr_el1), st(bits(0x4000200 | 1 | 4 | (1 << 12) | (1 << 4) | (1 << 14) | (1 << 15) | (1 << 16) | (1 << 18), 64)));
     // TCR_EL1: T0SZ=16, IRGN0=ORGN0=01, SH0=11, TG0=4K, EPD1=1, IPS=48-bit
-    let tcr: u64 = 16 | (1 << 8) | (1 << 10) | (3 << 12) | (1 << 23) | (5u64 << 32);
+    let tcr: u64 = 16 | (1 << 8) | (1 << 10) | (3 << 12) | (1 << 23) | (5u64 << 32) | (1u64 << 37);
     put(Loc::Id(rg.tcr_el1), st(bits(tcr, 64)));
     put(Loc::Id(rg.ttbr0_el1), st(bits128(PT_BASE as u128)));
     // TTBR0_EL1_read takes bits 63:0 from the AArch32 TTBR0_NS
@@ -320,6 +336,9 @@ fn run_attempt<'ir>(
         put(Loc::Id(rg.sym(r)), st(bits(0, 64)));
     }
     put(Loc::Id(rg.mair_el1), st(bits(0xff, 64)));
+    // DCZID_EL0.BS = 4 (64-byte DC ZVA blocks), as on the qemu CPU (neoverse-n2) and the value
+    // v1 pins; Sail-ARM's IMPLEMENTATION DEFINED reset value is 8.
+    put(Loc::Id(rg.sym("DCZID_EL0")), st(bits(4, 64)));
     put(Loc::Id(rg.cpacr_el1), st(bits(3 << 20, 64)));
     // V registers: isla_V : vector(32, bits(128)), see tools/patch_ir.py
     let vs: Vec<Val<B>> = c.v.iter().map(|v| bits128(*v)).collect();
@@ -377,7 +396,11 @@ fn run_attempt<'ir>(
                 Val::Struct(m) => to_u128(&cval(m.get(&rg.f_el).ok_or("no EL")?, &mut model)?, 0, 2),
                 _ => return Err("pstate not a struct".into()),
             };
-            if !ok || el != 0 {
+            // ASL EndOfInstruction() (e.g. PSB CSYNC, ESB without their features: the hint ends as a
+            // NOP) throws Error_ExceptionTaken without taking an exception; tools/patch_ir.py makes it
+            // set isla_eoi. The instruction has then completed at EL0 and the PC advances.
+            let end_of_instruction = !ok && el == 0 && matches!(get(rg.sym("isla_eoi")), Ok(Val::Bool(true)));
+            if (!ok && !end_of_instruction) || el != 0 {
                 if ok {
                     let esr = get(rg.esr_el1)?;
                     if let Val::Struct(m) = &esr {
@@ -411,7 +434,16 @@ fn run_attempt<'ir>(
                 };
                 return Ok(format!("{} exc:{}", id, ec));
             }
-            let mut out = vec![id.clone(), "ok".into(), format!("{:016x}", pc0.wrapping_add(4))];
+            let taken = match get(rg.branch_taken)? {
+                Val::Bool(b) => b,
+                other => cval(&other, &mut model)?[0],
+            };
+            let pc1 = if taken {
+                to_u128(&cval(&get(rg.pc)?, &mut model)?, 0, 64) as u64
+            } else {
+                pc0.wrapping_add(4)
+            };
+            let mut out = vec![id.clone(), "ok".into(), format!("{:016x}", pc1)];
             for i in 0..31 {
                 let b = cval(&get(rg.r[i])?, &mut model)?;
                 out.push(format!("{:016x}", to_u128(&b, 0, 64)));
@@ -475,6 +507,7 @@ fn run_attempt<'ir>(
             }
             diffs.extend(outside);
             out.push(if diffs.is_empty() { "-".into() } else { diffs.join(",") });
+            out.push(format!("{:016x}", to_u128(&cval(&get(rg.tpidr_el0)?, &mut model)?, 0, 64)));
             Ok(out.join(" "))
         })();
         results.lock().unwrap().push(r);
@@ -521,7 +554,7 @@ fn main() {
     let symtab = &shared_state.symtab;
     let field = |n: &str| symtab.get(&zencode::encode(n)).unwrap_or_else(|| panic!("no field {}", n));
     let mut names = HashMap::new();
-    for n in PSTATE_FIELDS.iter().map(|(n, _)| n.to_string()).chain(ZERO_REGS.iter().map(|n| n.to_string())).chain(["TTBR0_NS", "SEE", "Error_See"].iter().map(|n| n.to_string())) {
+    for n in PSTATE_FIELDS.iter().map(|(n, _)| n.to_string()).chain(ZERO_REGS.iter().map(|n| n.to_string())).chain(["TTBR0_NS", "SEE", "Error_See", "DCZID_EL0", "isla_eoi"].iter().map(|n| n.to_string())) {
         names.insert(n.clone(), symtab.get(&zencode::encode(&n)).unwrap_or_else(|| panic!("no symbol {}", n)));
     }
     let rg = Regs {
@@ -539,6 +572,9 @@ fn main() {
         fpcr: sreg(symtab, "FPCR"),
         z: sreg(symtab, "isla_V"),
         pc: sreg(symtab, "_PC"),
+        branch_taken: sreg(symtab, "__BranchTaken"),
+        tpidr_el0: sreg(symtab, "TPIDR_EL0"),
+        excl_always: sreg(symtab, "__exclusive_always_succeeds"),
         esr_el1: sreg(symtab, "ESR_EL1"),
         bits: field("bits"),
         sctlr_el1: sreg(symtab, "SCTLR_EL1"),

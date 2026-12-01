@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake ssh for testing the device backend without a device (see common.sh): ssh [-o OPT] HOST CMD...
+. "$(dirname "$0")/common.sh"
+while [ "$1" = "-o" ]; do shift 2; done
+shift   # host
+devrun "$@"
