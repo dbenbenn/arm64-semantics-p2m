@@ -115,6 +115,26 @@ Unicorn 2.1.4 (`v2-work/difftest`, about 400,000 cases): no value mismatches, an
 QEMU's CPU models. `V2Proofs/Transfer.lean` proves that a v1 `subroutine_ok` holds on v2 for a CPU
 reporting every bit.
 
+## C library contracts (`Def_Glibc_*`, `Def_Musl_*`, `Def_Libc_*`, `Def_Link_LinkOk`, `Def_UserSpace_Addr`)
+
+A mission whose code calls a C library function assumes of it only a shared contract, in the form of
+DeepMind's external C hook contracts (`cExtern`). These bundles hold those contracts and two
+predicates the machine-code missions share.
+
+- `Def_Arm64_Surface_CType`, `Def_Musl_StringContracts`, `Def_Musl_ExternHooks`: republished from
+  upstream (C-type vocabulary; musl 1.2.5's `memcpy`, `memset`, `memcmp` and the other string
+  functions; the hook form), with the same `MODIFIED for prove2.me` notices as above.
+- `Def_Glibc_Base`, `Def_Glibc_Getauxval`, `Def_Glibc_Getenv`, `Def_Glibc_Strtoul`: glibc 2.41 (the
+  version Debian trixie ships) as its source behaves, `errno` included. `Glibc.strtoulRun` is
+  `strtoul`'s full conversion. The glibc files they follow are in [`libc-sources/glibc-2.41`](libc-sources/glibc-2.41)
+  (LGPL 2.1 or later, as their headers say).
+- `Def_Libc_ExplicitBzero`: `explicit_bzero`. `Def_Link_LinkOk`: link sanity for a placed library.
+  `Def_UserSpace_Addr`: memory a contract owns lies below `2^48`, as in any AArch64 Linux process.
+
+Checked by execution: [`LibcTests/strtoul`](LibcTests/strtoul) compares `Glibc.strtoulRun` with
+glibc's `strtoul` on 2,954 strings and bases (value, `errno`, `*endptr`): no mismatches. The README
+there says how to rerun it.
+
 ## Later upstream versions
 
 Published bundles are frozen, so a later upstream revision cannot replace these. It would go
@@ -126,3 +146,5 @@ import.
 Apache License 2.0. Upstream's `LICENSE` is included unchanged. Every file keeps upstream's
 copyright header (Google LLC) and carries the modification notice that section 4(b) of the
 license requires.
+Files new for prove2.me are under the same license. The glibc excerpts in `libc-sources/` keep
+glibc's own license, the GNU LGPL 2.1 or later, stated in each file's header.
