@@ -1,0 +1,15 @@
+# difftest run: ext=simdScalar cases=20000 seed=3 spec=simd backends=device cpu=device pac=os
+# 21 instruction forms, 7 mnemonics; Lean MIDR_EL1 51df805e; device hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fabd           1906      0      0      0      0
+  fcvtxn          953      0      0      0      0
+  fcvtzs         3812      0      0      0      0
+  fcvtzu         3809      0      0      0      0
+  fmulx          1904      0      0      0      0
+  scvtf          3808      0      0      0      0
+  ucvtf          3808      0      0      0      0

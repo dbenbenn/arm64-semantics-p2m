@@ -1,0 +1,45 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "fcvtzu": {
+     "match": 3809
+    },
+    "scvtf": {
+     "match": 3808
+    },
+    "ucvtf": {
+     "match": 3808
+    },
+    "fabd": {
+     "match": 1906
+    },
+    "fcvtxn": {
+     "match": 953
+    },
+    "fcvtzs": {
+     "match": 3812
+    },
+    "fmulx": {
+     "match": 1904
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "51df804e",
+ "forms": 21,
+ "mnemonics": 7,
+ "device": {
+  "transport": "adb PIXEL4 cpus f0",
+  "info": "hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df804e pac_enabled_keys -1"
+ }
+}

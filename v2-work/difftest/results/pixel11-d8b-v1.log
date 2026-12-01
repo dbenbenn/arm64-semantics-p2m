@@ -1,0 +1,13 @@
+20000 cases (19305 distinct words), generated in 1.8s
+device (adb PIXEL11 cpus 3f): hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 15
+  2000/20000  8s
+  4000/20000  14s
+  6000/20000  19s
+  8000/20000  25s
+  10000/20000  30s
+  12000/20000  36s
+  14000/20000  41s
+  16000/20000  47s
+  18000/20000  53s
+  20000/20000  59s
+done in 60s

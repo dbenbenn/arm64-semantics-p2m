@@ -1,0 +1,16 @@
+# difftest run: ext=empty cases=20000 seed=111 spec=base-pcrel backends=device cpu=device pac=off
+# 38 instruction forms, 5 mnemonics; Lean MIDR_EL1 411fd8c0; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8c0 pac_enabled_keys 0
+# PC: 3496 cases at the default 4b5c3d2800, 16504 elsewhere
+
+## device: both_fault 1518, match 18482
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                  1184
+  ldrsw            exc:permission_fault                                         SIGSEGV                   334
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adr            1054      0      0      0      0
+  adrp           1054      0      0      0      0
+  ldr            2505   1184      0      0      0
+  ldrsw           719    334      0      0      0
+  prfm          13150      0      0      0      0

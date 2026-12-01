@@ -142,6 +142,23 @@ Both-faults: v2 `permission_fault` with SIGSEGV (accesses crossing into a ro/non
 lacks. The 1,334 "v2 faults, device executes" are all documented fail-closed forms: v1's vector FP
 arithmetic, BFCVTN/BFCVTN2, FMLAL/FMLSL, and ST3 single post-index (v1's `st1SinglePost`).
 
+## Real hardware, one core type at a time (2026-12-01): `results/pixel11-*`, `results/pixel4-*`
+
+The same 13 runs (260,000 cases) on each core type of two phones, pinned with `taskset` and with v2
+gated by that core's `AT_HWCAP`s and run with its `MIDR_EL1` (`rundevice-pixel11.sh`,
+`rundevice-pixel4.sh`; devices described in RESULTS-base.md section 6):
+
+| core | match | both fault | v2 faults, device executes | device faults, v2 executes | mismatch |
+|---|---|---|---|---|---|
+| Pixel 11, Arm 0xd8b | 246,728 | 11,938 | 1,334 | 0 | **0** |
+| Pixel 11, Arm 0xd8c | 246,728 | 11,938 | 1,334 | 0 | **0** |
+| Pixel 4, Kryo 485 Silver (0x805) | 183,886 | 74,886 | 1,228 | 0 | **0** |
+| Pixel 4, Kryo 485 Gold (0x804) | 183,886 | 74,886 | 1,228 | 0 | **0** |
+
+The Pixel 4 has no SM3 or SM4: its 60,000 SM3/SM4 cases per core type SIGILL on the device and in v2
+alike, which compares the feature gating on silicon from the other side. The "v2 faults" cases are the
+documented fail-closed forms of v1 (vector FP, BFCVTN, FMLAL, ST3 single post-index).
+
 ## Emulator notes
 
 - Unicorn executes some loads that cross into the PROT_NONE/unmapped second page (LD1R, LD2-LD4,

@@ -1,0 +1,141 @@
+# difftest run: ext=empty cases=20000 seed=106 spec=base-fp backends=device cpu=device pac=off
+# 498 instruction forms, 49 mnemonics; Lean MIDR_EL1 51df804e; device hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df804e pac_enabled_keys -1
+
+## device: both_fault 2322, lean_faults 6026, match 11652
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ucvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtas           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtnu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtns           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtzs           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtmu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtzu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtau           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtps           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtms           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fcvtpu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  scvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  fjcvtzs          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  frint32x         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  frint32z         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  bfcvt            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  frint64z         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frint64x         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fmovGprVec_                         SIGILL                     17
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpFixedConv_                        SIGILL                     12
+  ?(llvm: invalid) exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                      7
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpDataProc3_                        SIGILL                      2
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpDataProc2_                        SIGILL                      2
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpCompare_                          SIGILL                      1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0     41      0      0      0
+  bfcvt             0     41      0      0      0
+  fabs             82      0     41      0      0
+  fadd             82      0     41      0      0
+  fccmp          1312      0    656      0      0
+  fccmpe         1296      0    648      0      0
+  fcmp             80      0     80      0      0
+  fcmpe            80      0     80      0      0
+  fcsel          1280      0    640      0      0
+  fcvt             80      0     80      0      0
+  fcvtas          320    160    160      0      0
+  fcvtau          320    160    160      0      0
+  fcvtms          320    160    160      0      0
+  fcvtmu          320    160    160      0      0
+  fcvtns          320    160    160      0      0
+  fcvtnu          320    160    160      0      0
+  fcvtps          320    160    160      0      0
+  fcvtpu          320    160    160      0      0
+  fcvtzs          640    160    320      0      0
+  fcvtzu          640    160    320      0      0
+  fdiv             80      0     40      0      0
+  fjcvtzs           0     80      0      0      0
+  fmadd            80      0     40      0      0
+  fmax             80      0     40      0      0
+  fmaxnm           80      0     40      0      0
+  fmin             80      0     40      0      0
+  fminnm           80      0     40      0      0
+  fmov            640      0    400      0      0
+  fmsub            80      0     40      0      0
+  fmul             80      0     40      0      0
+  fneg             80      0      0      0      0
+  fnmadd           80      0     40      0      0
+  fnmsub           80      0     40      0      0
+  fnmul            80      0     40      0      0
+  frint32x          0     80      0      0      0
+  frint32z          0     80      0      0      0
+  frint64x          0     40      0      0      0
+  frint64z          0     40      0      0      0
+  frinta           80      0     40      0      0
+  frinti           40      0     40      0      0
+  frintm           80      0     40      0      0
+  frintn           80      0     40      0      0
+  frintp           80      0     40      0      0
+  frintx           80      0     40      0      0
+  frintz           80      0     40      0      0
+  fsqrt            80      0     40      0      0
+  fsub             80      0     40      0      0
+  scvtf           640    160    320      0      0
+  ucvtf           600    160    320      0      0
+
+lean faults by reason (v2 raises an Exception, device executes):
+    2240  exc:unsupported_FP/SIMD:_fmovGprVec_
+    1304  exc:unsupported_FP/SIMD:_fpCondCompare_
+     640  exc:unsupported_FP/SIMD:_fpCondSelect_
+     640  exc:unsupported_FP/SIMD:_fpFixedConv_
+     481  exc:unsupported_FP/SIMD:_fpDataProc1_
+     361  exc:unsupported_FP/SIMD:_fpDataProc2_
+     160  exc:unsupported_FP/SIMD:_fpCompare_
+     160  exc:unsupported_FP/SIMD:_fpDataProc3_
+      40  exc:unsupported_FP/SIMD:_fpImm_
+
+lean faults, one example per mnemonic and reason:
+  fabs       1ee0c20e fabs h14, h16                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fadd       1ef02ad6 fadd h22, h22, h16                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmp      1eeb85c8 fccmp h14, h11, #8, hi                   exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fccmpe     1efba49d fccmpe h4, h27, #13, ge                  exc:unsupported_FP/SIMD:_fpCondCompare_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmp       1efe2240 fcmp h18, h30                            exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcmpe      1ef92210 fcmpe h16, h25                           exc:unsupported_FP/SIMD:_fpCompare_(ftype=3_op=0_opcode2=16)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcsel      1eec7fdd fcsel h29, h30, h12, vc                  exc:unsupported_FP/SIMD:_fpCondSelect_(ftype=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvt       1ee24273 fcvt s19, h19                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=4)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtas     1ee403ff fcvtas wzr, h31                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtau     1ee5014a fcvtau w10, h10                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtms     9ef00135 fcvtms x21, h9                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=2_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtmu     1ef1003f fcvtmu wzr, h1                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=2_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtns     9ee0021f fcvtns xzr, h16                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtnu     9ee101b8 fcvtnu x24, h13                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtps     9ee80144 fcvtps x4, h10                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=1_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtpu     1ee90338 fcvtpu w24, h25                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=1_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     9ef8003f fcvtzs xzr, h1                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzs     1ed8a11d fcvtzs w29, h8, #24                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=0_ftype=3_rmode=3_opcode=0_scale=40)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     1ef903bf fcvtzu wzr, h29                          exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fcvtzu     9ed92d3f fcvtzu xzr, h9, #53                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=3_opcode=1_scale=11)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fdiv       1efa1b13 fdiv h19, h24, h26                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmadd      1fdc3803 fmadd h3, h0, h28, h14                   exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmax       1eee48ed fmax h13, h7, h14                        exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=4)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmaxnm     1ee869e7 fmaxnm h7, h15, h8                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=6)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmin       1eee5acc fmin h12, h22, h14                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=5)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fminnm     1efb7bde fminnm h30, h30, h27                     exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee7023f fmov h31, w17                            exc:unsupported_FP/SIMD:_fmovGprVec_(sf=0_ftype=3_rmode=0_opcode=7)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ee0403d fmov h29, h1                             exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmov       1ef1d000 fmov h0, #-3.75000000                    exc:unsupported_FP/SIMD:_fpImm_(ftype=3_imm8=142)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmsub      1fde9679 fmsub h25, h19, h30, h5                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=0_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fmul       1ef90ae4 fmul h4, h23, h25                        exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmadd     1ffa1bbd fnmadd h29, h29, h26, h6                 exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=0)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmsub     1fe7871f fnmsub h31, h24, h7, h1                  exc:unsupported_FP/SIMD:_fpDataProc3_(ftype=3_o1=1_o0=1)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fnmul      1ee7895b fnmul h27, h10, h7                       exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinta     1ee6427e frinta h30, h19                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=12)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frinti     1ee7c302 frinti h2, h24                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=15)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintm     1ee542ab frintm h11, h21                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=10)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintn     1ee442e9 frintn h9, h23                           exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=8)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintp     1ee4c16b frintp h11, h11                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=9)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintx     1ee743f8 frintx h24, h31                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=14)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  frintz     1ee5c22c frintz h12, h17                          exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=11)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsqrt      1ee1c308 fsqrt h8, h24                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  fsub       1ee83a39 fsub h25, h17, h8                        exc:unsupported_FP/SIMD:_fpDataProc2_(ftype=3_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      9ee203eb scvtf h11, xzr                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=2)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  scvtf      9ec2726f scvtf h15, x19, #36                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=1_ftype=3_rmode=0_opcode=2_scale=28)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      9ee303ee ucvtf h14, xzr                           exc:unsupported_FP/SIMD:_fmovGprVec_(sf=1_ftype=3_rmode=0_opcode=3)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA
+  ucvtf      1ec3d3f6 ucvtf h22, wzr, #12                      exc:unsupported_FP/SIMD:_fpFixedConv_(sf=0_ftype=3_rmode=0_opcode=3_scale=52)_—_FP16_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA

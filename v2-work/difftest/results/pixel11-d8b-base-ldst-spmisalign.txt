@@ -1,0 +1,85 @@
+# difftest run: ext=empty cases=4000 seed=208 spec=base-ldst backends=device cpu=device pac=off
+# 581 instruction forms, 17 mnemonics; Lean MIDR_EL1 411fd8b1; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0
+# PC: 3959 cases at the default 4b5c3d2800, 41 elsewhere
+
+## device: both_fault 1777, lean_faults 32, match 2191
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  str              exc:permission_fault                                         SIGSEGV                   477
+  ldr              exc:permission_fault                                         SIGSEGV                   412
+  stp              exc:permission_fault                                         SIGSEGV                   119
+  str              exc:SP_alignment_fault                                       SIGBUS                     91
+  ldr              exc:SP_alignment_fault                                       SIGBUS                     85
+  ldp              exc:permission_fault                                         SIGSEGV                    76
+  stp              exc:SP_alignment_fault                                       SIGBUS                     72
+  ldrb             exc:permission_fault                                         SIGSEGV                    53
+  strb             exc:permission_fault                                         SIGSEGV                    50
+  ldp              exc:SP_alignment_fault                                       SIGBUS                     46
+  stnp             exc:permission_fault                                         SIGSEGV                    42
+  ldnp             exc:permission_fault                                         SIGSEGV                    34
+  stur             exc:permission_fault                                         SIGSEGV                    28
+  stnp             exc:SP_alignment_fault                                       SIGBUS                     24
+  ldnp             exc:SP_alignment_fault                                       SIGBUS                     21
+  ldur             exc:permission_fault                                         SIGSEGV                    20
+  stur             exc:SP_alignment_fault                                       SIGBUS                     16
+  ldadd            exc:permission_fault                                         SIGSEGV                    13
+  stxr             exc:permission_fault                                         SIGSEGV                    12
+  swp              exc:permission_fault                                         SIGSEGV                    12
+  ldrb             exc:SP_alignment_fault                                       SIGBUS                     11
+  ldur             exc:SP_alignment_fault                                       SIGBUS                     11
+  strb             exc:SP_alignment_fault                                       SIGBUS                      9
+  swp              exc:SP_alignment_fault                                       SIGBUS                      6
+  cas              exc:alignment_fault                                          SIGBUS                      4
+  stxr             exc:alignment_fault                                          SIGBUS                      4
+  ldapr            exc:permission_fault                                         SIGSEGV                     3
+  ldapr            exc:alignment_fault                                          SIGBUS                      3
+  ldadd            exc:alignment_fault                                          SIGBUS                      3
+  ldadd            exc:alignment_fault                                          SIGSEGV                     2
+  swp              exc:alignment_fault                                          SIGSEGV                     2
+  stxr             exc:alignment_fault                                          SIGSEGV                     2
+  swp              exc:alignment_fault                                          SIGBUS                      2
+  ldapr            exc:SP_alignment_fault                                       SIGBUS                      2
+  cas              exc:SP_alignment_fault                                       SIGBUS                      2
+  stlr             exc:permission_fault                                         SIGSEGV                     2
+  ldar             exc:permission_fault                                         SIGSEGV                     2
+  stlr             exc:alignment_fault                                          SIGBUS                      1
+  ldadd            exc:SP_alignment_fault                                       SIGBUS                      1
+  cas              exc:permission_fault                                         SIGSEGV                     1
+  ldapr            exc:alignment_fault                                          SIGSEGV                     1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  cas              12      7      2      0      0
+  ldadd            17     19      6      0      0
+  ldapr            15      9      4      0      0
+  ldar              5      2      0      0      0
+  ldnp            127     55      0      0      0
+  ldp             277    122      0      0      0
+  ldr             577    497      4      0      0
+  ldrb             69     64      0      0      0
+  ldur            102     31      0      0      0
+  stlr              3      3      1      0      0
+  stnp            109     66      0      0      0
+  stp             276    191      2      0      0
+  str             406    568      4      0      0
+  strb             60     59      1      0      0
+  stur             88     44      0      0      0
+  stxr             13     18      5      0      0
+  swp              35     22      3      0      0
+
+lean faults by reason (v2 raises an Exception, device executes):
+      21  exc:alignment_fault
+       6  exc:permission_fault [tagged address: base + offset register]
+       5  exc:permission_fault [tagged base]
+
+lean faults, one example per mnemonic and reason:
+  cas        c8b77dda cas x23, x26, [x14]                      exc:alignment_fault
+  ldadd      b82e0157 ldadd w14, w23, [x10]                    exc:alignment_fault
+  ldapr      b8bfc01f ldapr wzr, [x0]                          exc:alignment_fault
+  ldr        bc75ea39 ldr s25, [x17, x21, sxtx]                exc:permission_fault
+  ldr        fc76c8d9 ldr d25, [x6, w22, sxtw]                 exc:permission_fault
+  stlr       889fff58 stlr w24, [x26]                          exc:alignment_fault
+  stp        29bbfc6b stp w11, wzr, [x3, #-36]!                exc:permission_fault
+  str        f8246831 str x17, [x1, x4]                        exc:permission_fault
+  strb       3820ebe8 strb w8, [sp, x0, sxtx]                  exc:permission_fault
+  stxr       881f7f4c stxr wzr, w12, [x26]                     exc:alignment_fault
+  swp        f83681ff swp x22, xzr, [x15]                      exc:alignment_fault

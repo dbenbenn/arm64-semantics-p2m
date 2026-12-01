@@ -1,0 +1,237 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 106,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 11652,
+    "lean_faults": 6026,
+    "both_fault": 2322
+   },
+   "by_mnemonic": {
+    "fccmp": {
+     "match": 1312,
+     "lean_faults": 656
+    },
+    "fmov": {
+     "match": 640,
+     "lean_faults": 400
+    },
+    "fnmul": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fccmpe": {
+     "match": 1296,
+     "lean_faults": 648
+    },
+    "fminnm": {
+     "lean_faults": 40,
+     "match": 80
+    },
+    "ucvtf": {
+     "both_fault": 160,
+     "lean_faults": 320,
+     "match": 600
+    },
+    "fabs": {
+     "lean_faults": 41,
+     "match": 82
+    },
+    "fcvtms": {
+     "lean_faults": 160,
+     "match": 320,
+     "both_fault": 160
+    },
+    "fcsel": {
+     "lean_faults": 640,
+     "match": 1280
+    },
+    "scvtf": {
+     "lean_faults": 320,
+     "match": 640,
+     "both_fault": 160
+    },
+    "fcvtns": {
+     "match": 320,
+     "both_fault": 160,
+     "lean_faults": 160
+    },
+    "fcvtas": {
+     "match": 320,
+     "both_fault": 160,
+     "lean_faults": 160
+    },
+    "fcvtzu": {
+     "match": 640,
+     "both_fault": 160,
+     "lean_faults": 320
+    },
+    "fcmp": {
+     "lean_faults": 80,
+     "match": 80
+    },
+    "frintx": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fcvtps": {
+     "match": 320,
+     "both_fault": 160,
+     "lean_faults": 160
+    },
+    "fjcvtzs": {
+     "both_fault": 80
+    },
+    "fcvtzs": {
+     "match": 640,
+     "lean_faults": 320,
+     "both_fault": 160
+    },
+    "fcvtau": {
+     "match": 320,
+     "both_fault": 160,
+     "lean_faults": 160
+    },
+    "frint32x": {
+     "both_fault": 80
+    },
+    "fcmpe": {
+     "lean_faults": 80,
+     "match": 80
+    },
+    "fcvtpu": {
+     "match": 320,
+     "lean_faults": 160,
+     "both_fault": 160
+    },
+    "fmadd": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fcvtmu": {
+     "match": 320,
+     "lean_faults": 160,
+     "both_fault": 160
+    },
+    "frinta": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fadd": {
+     "lean_faults": 41,
+     "match": 82
+    },
+    "fcvtnu": {
+     "both_fault": 160,
+     "match": 320,
+     "lean_faults": 160
+    },
+    "fnmsub": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "frintm": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fdiv": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fsub": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fmaxnm": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fmax": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "frintz": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fmin": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fmul": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "frintp": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fnmadd": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "frint32z": {
+     "both_fault": 80
+    },
+    "fneg": {
+     "match": 80
+    },
+    "fcvt": {
+     "match": 80,
+     "lean_faults": 80
+    },
+    "bfcvt": {
+     "both_fault": 41
+    },
+    "frinti": {
+     "match": 40,
+     "lean_faults": 40
+    },
+    "?": {
+     "both_fault": 41
+    },
+    "frintn": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fsqrt": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "fmsub": {
+     "match": 80,
+     "lean_faults": 40
+    },
+    "frint64z": {
+     "both_fault": 40
+    },
+    "frint64x": {
+     "both_fault": 40
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unsupported_FP/SIMD:_fpDataProc2_": 361,
+    "exc:unsupported_FP/SIMD:_fpDataProc1_": 481,
+    "exc:unsupported_FP/SIMD:_fmovGprVec_": 2240,
+    "exc:unsupported_FP/SIMD:_fpCondCompare_": 1304,
+    "exc:unsupported_FP/SIMD:_fpCondSelect_": 640,
+    "exc:unsupported_FP/SIMD:_fpFixedConv_": 640,
+    "exc:unsupported_FP/SIMD:_fpCompare_": 160,
+    "exc:unsupported_FP/SIMD:_fpDataProc3_": 160,
+    "exc:unsupported_FP/SIMD:_fpImm_": 40
+   }
+  }
+ },
+ "spec": "base-fp",
+ "pac": "off",
+ "midr": "51df805e",
+ "forms": 498,
+ "mnemonics": 49,
+ "device": {
+  "transport": "adb PIXEL4 cpus 0f",
+  "info": "hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1"
+ }
+}

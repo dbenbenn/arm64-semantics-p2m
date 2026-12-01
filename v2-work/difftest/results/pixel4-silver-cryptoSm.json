@@ -1,0 +1,51 @@
+{
+ "ext": "cryptoSm",
+ "n": 20000,
+ "seed": 1,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 20000
+   },
+   "by_mnemonic": {
+    "sm3tt1b": {
+     "both_fault": 2222
+    },
+    "sm4ekey": {
+     "both_fault": 2222
+    },
+    "sm3tt1a": {
+     "both_fault": 2222
+    },
+    "sm3partw1": {
+     "both_fault": 2223
+    },
+    "sm3tt2b": {
+     "both_fault": 2222
+    },
+    "sm3partw2": {
+     "both_fault": 2223
+    },
+    "sm3tt2a": {
+     "both_fault": 2222
+    },
+    "sm4e": {
+     "both_fault": 2222
+    },
+    "sm3ss1": {
+     "both_fault": 2222
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "51df805e",
+ "forms": 9,
+ "mnemonics": 9,
+ "device": {
+  "transport": "adb PIXEL4 cpus 0f",
+  "info": "hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1"
+ }
+}

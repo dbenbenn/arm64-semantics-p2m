@@ -1,0 +1,82 @@
+{
+ "ext": "empty",
+ "n": 4000,
+ "seed": 108,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "mismatch": 1282,
+    "match": 1518,
+    "emu_faults": 1200
+   },
+   "by_mnemonic": {
+    "paciaz": {
+     "mismatch": 200
+    },
+    "pacibz": {
+     "mismatch": 200
+    },
+    "pacia1716": {
+     "mismatch": 200
+    },
+    "pacm": {
+     "match": 200
+    },
+    "bti": {
+     "match": 800
+    },
+    "paciasp": {
+     "mismatch": 200
+    },
+    "nop": {
+     "match": 200
+    },
+    "autiaz": {
+     "emu_faults": 200
+    },
+    "autiasp": {
+     "emu_faults": 200
+    },
+    "autibz": {
+     "emu_faults": 200
+    },
+    "autibsp": {
+     "emu_faults": 200
+    },
+    "pacib1716": {
+     "mismatch": 200
+    },
+    "xpaclri": {
+     "mismatch": 82,
+     "match": 118
+    },
+    "hint": {
+     "match": 200
+    },
+    "pacibsp": {
+     "mismatch": 200
+    },
+    "autia1716": {
+     "emu_faults": 200
+    },
+    "autib1716": {
+     "emu_faults": 200
+    }
+   },
+   "mismatch_explained": {
+    "PAC hint with the keys enabled (Linux default): the CPU signs/authenticates; v1: NOP": 1200,
+    "XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP": 82
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "os",
+ "midr": "411fd8b1",
+ "forms": 20,
+ "mnemonics": 17,
+ "device": {
+  "transport": "adb PIXEL11 cpus 3f",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 15"
+ }
+}

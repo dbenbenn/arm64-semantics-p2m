@@ -1,0 +1,33 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "frecpx": {
+     "match": 6666
+    },
+    "frecpe": {
+     "match": 6668
+    },
+    "frsqrte": {
+     "match": 6666
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "411fd8b1",
+ "forms": 6,
+ "mnemonics": 3,
+ "device": {
+  "transport": "adb PIXEL11 cpus 3f",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 15"
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 1,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "neg": {
+     "match": 98
+    },
+    "sqrshrn": {
+     "match": 294
+    },
+    "cmge": {
+     "match": 198
+    },
+    "fcvtns": {
+     "match": 196
+    },
+    "fcvtpu": {
+     "match": 196
+    },
+    "sqneg": {
+     "match": 392
+    },
+    "sqadd": {
+     "match": 392
+    },
+    "facge": {
+     "match": 196
+    },
+    "sshl": {
+     "match": 98
+    },
+    "uqsub": {
+     "match": 392
+    },
+    "frsqrte": {
+     "match": 196
+    },
+    "sqshl": {
+     "match": 784
+    },
+    "sqshrun": {
+     "match": 294
+    },
+    "sqshrn": {
+     "match": 294
+    },
+    "suqadd": {
+     "match": 392
+    },
+    "uqshl": {
+     "match": 784
+    },
+    "sqrshrun": {
+     "match": 294
+    },
+    "sqxtn": {
+     "match": 294
+    },
+    "uqrshrn": {
+     "match": 294
+    },
+    "fcmlt": {
+     "match": 196
+    },
+    "sqrdmulh": {
+     "match": 196
+    },
+    "fcmeq": {
+     "match": 392
+    },
+    "uqxtn": {
+     "match": 294
+    },
+    "scvtf": {
+     "match": 392
+    },
+    "srsra": {
+     "match": 98
+    },
+    "cmhs": {
+     "match": 98
+    },
+    "fcvtmu": {
+     "match": 196
+    },
+    "sqabs": {
+     "match": 392
+    },
+    "uqrshl": {
+     "match": 392
+    },
+    "fcvtnu": {
+     "match": 196
+    },
+    "ucvtf": {
+     "match": 392
+    },
+    "uqshrn": {
+     "match": 294
+    },
+    "srshl": {
+     "match": 98
+    },
+    "urshl": {
+     "match": 98
+    },
+    "sshr": {
+     "match": 98
+    },
+    "fcmgt": {
+     "match": 392
+    },
+    "abs": {
+     "match": 99
+    },
+    "fmaxp": {
+     "match": 196
+    },
+    "sqsub": {
+     "match": 392
+    },
+    "fcvtzs": {
+     "match": 392
+    },
+    "usra": {
+     "match": 98
+    },
+    "fmaxnmp": {
+     "match": 196
+    },
+    "ushl": {
+     "match": 98
+    },
+    "ushr": {
+     "match": 98
+    },
+    "cmeq": {
+     "match": 198
+    },
+    "sli": {
+     "match": 98
+    },
+    "fcmge": {
+     "match": 392
+    },
+    "facgt": {
+     "match": 196
+    },
+    "sqdmlsl": {
+     "match": 196
+    },
+    "fminp": {
+     "match": 196
+    },
+    "fcmle": {
+     "match": 196
+    },
+    "frecpe": {
+     "match": 196
+    },
+    "sqxtun": {
+     "match": 294
+    },
+    "cmlt": {
+     "match": 98
+    },
+    "shl": {
+     "match": 98
+    },
+    "cmgt": {
+     "match": 198
+    },
+    "usqadd": {
+     "match": 392
+    },
+    "cmtst": {
+     "match": 98
+    },
+    "fcvtxn": {
+     "match": 98
+    },
+    "fcvtau": {
+     "match": 196
+    },
+    "sqshlu": {
+     "match": 392
+    },
+    "fcvtzu": {
+     "match": 392
+    },
+    "frecpx": {
+     "match": 196
+    },
+    "srshr": {
+     "match": 98
+    },
+    "sub": {
+     "match": 98
+    },
+    "fcvtps": {
+     "match": 196
+    },
+    "urshr": {
+     "match": 98
+    },
+    "faddp": {
+     "match": 196
+    },
+    "sqdmlal": {
+     "match": 196
+    },
+    "ssra": {
+     "match": 98
+    },
+    "sqdmulh": {
+     "match": 196
+    },
+    "frecps": {
+     "match": 196
+    },
+    "fcvtms": {
+     "match": 196
+    },
+    "cmle": {
+     "match": 98
+    },
+    "sri": {
+     "match": 98
+    },
+    "sqdmull": {
+     "match": 196
+    },
+    "sqrshl": {
+     "match": 392
+    },
+    "fminnmp": {
+     "match": 196
+    },
+    "uqadd": {
+     "match": 392
+    },
+    "fcvtas": {
+     "match": 196
+    },
+    "fabd": {
+     "match": 196
+    },
+    "frsqrts": {
+     "match": 196
+    },
+    "add": {
+     "match": 99
+    },
+    "fmulx": {
+     "match": 196
+    },
+    "cmhi": {
+     "match": 98
+    },
+    "ursra": {
+     "match": 98
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "411fd8b1",
+ "forms": 204,
+ "mnemonics": 86,
+ "device": {
+  "transport": "adb PIXEL11 cpus 3f",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 15"
+ }
+}

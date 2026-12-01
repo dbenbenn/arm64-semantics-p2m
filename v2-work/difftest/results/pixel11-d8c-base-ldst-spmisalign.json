@@ -1,0 +1,109 @@
+{
+ "ext": "empty",
+ "n": 4000,
+ "seed": 208,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 1777,
+    "match": 2191,
+    "lean_faults": 32
+   },
+   "by_mnemonic": {
+    "ldur": {
+     "both_fault": 31,
+     "match": 102
+    },
+    "ldnp": {
+     "match": 127,
+     "both_fault": 55
+    },
+    "ldr": {
+     "match": 577,
+     "both_fault": 497,
+     "lean_faults": 4
+    },
+    "ldp": {
+     "both_fault": 122,
+     "match": 277
+    },
+    "ldrb": {
+     "match": 69,
+     "both_fault": 64
+    },
+    "str": {
+     "both_fault": 568,
+     "match": 406,
+     "lean_faults": 4
+    },
+    "ldadd": {
+     "lean_faults": 6,
+     "match": 17,
+     "both_fault": 19
+    },
+    "stnp": {
+     "both_fault": 66,
+     "match": 109
+    },
+    "stp": {
+     "both_fault": 191,
+     "match": 276,
+     "lean_faults": 2
+    },
+    "stur": {
+     "match": 88,
+     "both_fault": 44
+    },
+    "stxr": {
+     "both_fault": 18,
+     "match": 13,
+     "lean_faults": 5
+    },
+    "swp": {
+     "both_fault": 22,
+     "match": 35,
+     "lean_faults": 3
+    },
+    "strb": {
+     "both_fault": 59,
+     "match": 60,
+     "lean_faults": 1
+    },
+    "cas": {
+     "match": 12,
+     "both_fault": 7,
+     "lean_faults": 2
+    },
+    "stlr": {
+     "both_fault": 3,
+     "match": 3,
+     "lean_faults": 1
+    },
+    "ldapr": {
+     "both_fault": 9,
+     "lean_faults": 4,
+     "match": 15
+    },
+    "ldar": {
+     "match": 5,
+     "both_fault": 2
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:alignment_fault": 21,
+    "exc:permission_fault [tagged base]": 5,
+    "exc:permission_fault [tagged address: base + offset register]": 6
+   }
+  }
+ },
+ "spec": "base-ldst",
+ "pac": "off",
+ "midr": "411fd8c0",
+ "forms": 581,
+ "mnemonics": 17,
+ "device": {
+  "transport": "adb PIXEL11 cpus 40",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8c0 pac_enabled_keys 0"
+ }
+}

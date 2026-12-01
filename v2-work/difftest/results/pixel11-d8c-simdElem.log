@@ -1,0 +1,14 @@
+114 forms in the sampled pool of 82072 words
+20000 cases (19977 distinct words), generated in 5.9s
+device (adb PIXEL11 cpus 40): hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8c0 pac_enabled_keys 15
+  2000/20000  12s
+  4000/20000  18s
+  6000/20000  23s
+  8000/20000  30s
+  10000/20000  35s
+  12000/20000  41s
+  14000/20000  47s
+  16000/20000  52s
+  18000/20000  58s
+  20000/20000  64s
+done in 64s

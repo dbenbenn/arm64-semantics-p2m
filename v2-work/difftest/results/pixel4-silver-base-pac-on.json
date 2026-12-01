@@ -1,0 +1,75 @@
+{
+ "ext": "empty",
+ "n": 4000,
+ "seed": 108,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 4000
+   },
+   "by_mnemonic": {
+    "paciaz": {
+     "match": 200
+    },
+    "pacibz": {
+     "match": 200
+    },
+    "pacia1716": {
+     "match": 200
+    },
+    "pacm": {
+     "match": 200
+    },
+    "bti": {
+     "match": 800
+    },
+    "paciasp": {
+     "match": 200
+    },
+    "nop": {
+     "match": 200
+    },
+    "autiaz": {
+     "match": 200
+    },
+    "autiasp": {
+     "match": 200
+    },
+    "autibz": {
+     "match": 200
+    },
+    "autibsp": {
+     "match": 200
+    },
+    "pacib1716": {
+     "match": 200
+    },
+    "xpaclri": {
+     "match": 200
+    },
+    "hint": {
+     "match": 200
+    },
+    "pacibsp": {
+     "match": 200
+    },
+    "autia1716": {
+     "match": 200
+    },
+    "autib1716": {
+     "match": 200
+    }
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "os",
+ "midr": "51df805e",
+ "forms": 20,
+ "mnemonics": 17,
+ "device": {
+  "transport": "adb PIXEL4 cpus 0f",
+  "info": "hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1"
+ }
+}

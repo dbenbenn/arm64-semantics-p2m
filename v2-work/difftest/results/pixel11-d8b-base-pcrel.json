@@ -1,0 +1,42 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 111,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 1518,
+    "match": 18482
+   },
+   "by_mnemonic": {
+    "ldrsw": {
+     "both_fault": 334,
+     "match": 719
+    },
+    "ldr": {
+     "match": 2505,
+     "both_fault": 1184
+    },
+    "prfm": {
+     "match": 13150
+    },
+    "adrp": {
+     "match": 1054
+    },
+    "adr": {
+     "match": 1054
+    }
+   }
+  }
+ },
+ "spec": "base-pcrel",
+ "pac": "off",
+ "midr": "411fd8b1",
+ "forms": 38,
+ "mnemonics": 5,
+ "device": {
+  "transport": "adb PIXEL11 cpus 3f",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0"
+ }
+}

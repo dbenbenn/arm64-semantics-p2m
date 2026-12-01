@@ -8,7 +8,9 @@ bits and the emulated `MIDR_EL1` read). One instruction per case, from a random 
   its `MIDR_EL1`), and **Unicorn 2.1.4** (QEMU 5 based): `runbase.sh`, reports `results/base-*.txt`;
 - **Sail-ARM v9.4** (the REMS translation of Arm's ASL) under Isla, with qemu as the third side:
   `../sailcheck/difftest/runbase.sh`, reports `../sailcheck/difftest/results/base-*.txt`;
-- **real hardware**: `rundevice-base.sh` (adb or ssh), not run yet.
+- **real hardware**: four core designs in two phones (Pixel 11, Pixel 4), one core type at a time:
+  `rundevice-pixel11.sh`, `rundevice-pixel4.sh`, reports `results/pixel11-*-base-*.txt`,
+  `results/pixel4-*-base-*.txt` (section 6).
 
 Compared after every step: X0-X30, SP, **PC**, NZCV, V0-V31, FPSR (v1's bits), TPIDR_EL0 and every
 changed byte of the two data pages; faults are compared as faults. Reports list per mnemonic the
@@ -72,7 +74,7 @@ From upstream's `arm64-semantics/Arm64/Testing/README.md` and code at `8c8d371f`
   execute must fail closed).
 - **Store-exclusives with an armed monitor** (the runner executes the matching load-exclusive first),
   so the success path is compared too.
-- **Real hardware**: the same runner is ready to run natively (adb or ssh, section 6).
+- **Real hardware**: the same runner natively on four core designs (section 6): no emulator in the loop.
 
 ## 3. How the cases are built
 
@@ -313,10 +315,8 @@ produced after these fixes.
 
 ## 5. What is not covered
 
-- **Real hardware**: not run yet (section 6). Expected differences there, from the classes above: TBI
-  (branches and data), DCZID if the CPU's block size is not 64 bytes, the MIDR value (matched: Lean
-  runs with the device's), the PAC hints in the `pac-on` run, XPACLRI if the CPU has FEAT_PAuth, SP
-  alignment and LSE2 as in 4.4; anything else would be new.
+- **Real hardware**: two phones, four core designs (section 6). Not run: a Raspberry Pi (Cortex-A72,
+  no crypto extensions), whose ssh transport is tested only with the stand-in.
 - **SVC** (system calls; a separate layer, upstream tests it with qemu-aarch64 and the host kernel),
   **MSR SVCR** (would switch the runner into SME streaming mode), and the AdvSIMD structure loads/stores
   (tested with v1's SIMD classes, `RESULTS.md`) are not sampled. `UDF #0` is not decoded by v1.
@@ -335,21 +335,62 @@ produced after these fixes.
 - **Isla limits** above: Sail's verdict is missing for 64-bit CASP, some PAC SP forms, and FRINT of huge
   values (qemu covers them).
 
-## 6. Hardware runs
+## 6. Hardware runs (2026-12-01)
 
-The same runs, natively, with the device as the only oracle (`rundevice-base.sh`; reports
-`results/<NAME>-base-*.txt`, monitor section `<NAME>-base-difftest`):
+The same runs, natively, with the device as the only oracle. Each phone was run one core type at a time
+(`taskset`, `DEVICE_CPUS`), and Lean ran with that core's `AT_HWCAP`s and `MIDR_EL1`, so a run tests
+one core design:
+
+| device | cores | MIDR part | OS, kernel | transport |
+|---|---|---|---|---|
+| Pixel 11 | 0-5 | 0xd8b (Arm) | Android 17, Linux 6.12.69 | adb over Wi-Fi |
+| Pixel 11 | 6 | 0xd8c (Arm) | same | same |
+| Pixel 4 | 0-3 | 0x805 (Qualcomm Kryo 485 Silver, Cortex-A55 derived) | GrapheneOS, Android 13, Linux 4.14 | adb over USB |
+| Pixel 4 | 4-7 | 0x804 (Qualcomm Kryo 485 Gold, Cortex-A76 derived) | same | same |
+
+The Pixel 11 has FEAT_PAuth (`HWCAP_PACA`), SHA3, SM3, SM4; the Pixel 4 has neither PAuth nor SHA3, SM3,
+SM4. The 11 runs of `rundevice-base.sh` per core type, 248,000 cases each (columns as in section 4:
+match / both fault / v1 faults, device executes / device faults, v1 executes / value mismatch):
+
+| core | match | both fault | v1 faults | device faults | mismatch | mismatch causes |
+|---|---|---|---|---|---|---|
+| Pixel 11, 0xd8b | 199,247 | 28,161 | 17,743 | 1,200 | 1,649 | PAC keys on 1,200; TBI 292; XPACLRI 157 |
+| Pixel 11, 0xd8c | 199,247 | 28,161 | 17,743 | 1,200 | 1,649 | same |
+| Pixel 4, 0x805 | 200,774 | 32,799 | 14,134 | 0 | 293 | TBI 292; spurious store-exclusive failure 1 |
+| Pixel 4, 0x804 | 200,775 | 32,799 | 14,134 | 0 | 292 | TBI 292 |
+
+Every value mismatch has a known cause, and none is a v1 error:
+- **TBI** (4.1): branches to a tagged address.
+- **PAC hints with the keys enabled** (4.2), in the `pac-on` run only, on the Pixel 11: the CPU signs X30/X17;
+  the 1,200 "device faults" are the six AUT* forms authenticating an unsigned pointer (SIGILL, FEAT_FPAC),
+  200 each.
+- **XPACLRI** (4.2): the Pixel 11 strips the PAC field even with the keys off. Its kernel uses a 39-bit
+  VA and sets TBID0, so the field is bits 63:39 (the classifier first assumed 48 bits).
+- **Spurious store-exclusive failure**: an STLXR on a Silver core failed (status 1, nothing stored)
+  although the harness had armed the monitor. The architecture allows this. v1 models it with
+  `State.exclFails`, which the harness leaves empty. Two more such failures in the first Silver `ldst`
+  run did not recur on its rerun with the same seed.
+
+The "v1 faults, device executes" cases are the documented fail-closed forms of 4.4 and tagged data
+addresses (4.1). Seven mnemonics among them (byte atomics, `ldurb`, `ldursb`, `stlr`) did not occur in
+the qemu runs, which used other seeds; qemu on the identical cases (seed 104) refuses the same way, as
+tagged base and tagged base-plus-offset addresses. The run with SP misaligned (`ldst-spmisalign`) agrees
+too: the phones enforce SP alignment (SCTLR_EL1.SA0), as v1 does, and qemu-user does not.
+
+The v2 suite of `rundevice.sh` (`../difftest/RESULTS.md`) also ran on every core type. The Pixel 4
+lacks SM3 and SM4, so all 60,000 SM3/SM4 cases per core type SIGILL on the device and fail in v2
+(feature gating, compared on silicon).
+
+How to run (reports `results/<NAME>-base-*.txt`, monitor section `<NAME>-base-difftest`):
 
 ```
 cd v2-work/difftest
-lake build diffstep && qemu/build.sh                       # once: the Lean exe and the static runner
-ADB_SERIAL=100.x.y.z:PORT ./rundevice-base.sh              # Pixel 11 over adb (NAME=device)
-DEVICE_SSH=pi@raspberrypi NAME=pi ./rundevice-base.sh      # a Raspberry Pi over ssh (key login)
+lake build diffstep && qemu/build.sh                                  # once: the Lean exe and the static runner
+ADB_SERIAL=100.x.y.z:PORT ./rundevice-pixel11.sh                      # both phones' drivers, per core type
+DEVICE_CPUS=f0 NAME=mydevice ADB_SERIAL=... ./rundevice-base.sh       # any adb device, pinned to cores 4-7
+DEVICE_SSH=pi@raspberrypi NAME=pi ./rundevice-base.sh                 # a Linux board over ssh (key login)
 ```
 
-`N` (default 20,000) scales the runs; about 300,000 cases in all (11 runs: the seven classes with
-`--pac off`, the literal/ADR run, an SP-misalignment run, the PAC hints with the kernel's default keys,
-and all of `base`). Before a long run, one case checks the device:
-`ADB_SERIAL=... python3 difftest.py one --backends device --base 8b020020`. The runner reports
-`pac_enabled_keys` (`runner --info`), which the report header records. Both transports were tested only
-with the stand-ins in `fakedevice/` (qemu-aarch64 `-cpu cortex-a72`).
+The runner keeps every page W^X: GrapheneOS refuses anonymous executable memory, so the code pages
+are executable views of a memfd (or an unlinked file), written through a separate writable view.
+`python3 difftest.py one --backends device --base WORD` copies the runner over and checks one case.

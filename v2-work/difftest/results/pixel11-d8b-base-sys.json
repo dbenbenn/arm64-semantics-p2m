@@ -1,0 +1,168 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 107,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 16023,
+    "lean_faults": 1712,
+    "both_fault": 2194,
+    "mismatch": 71
+   },
+   "by_mnemonic": {
+    "mrs": {
+     "match": 2267,
+     "lean_faults": 1148,
+     "both_fault": 742
+    },
+    "msr": {
+     "match": 1323,
+     "both_fault": 751,
+     "lean_faults": 558
+    },
+    "tsb": {
+     "match": 188
+    },
+    "bti": {
+     "match": 756
+    },
+    "isb": {
+     "match": 378
+    },
+    "autia1716": {
+     "match": 189
+    },
+    "pacm": {
+     "match": 188
+    },
+    "pacia1716": {
+     "match": 188
+    },
+    "pssbb": {
+     "match": 188
+    },
+    "dsb": {
+     "match": 2457
+    },
+    "dmb": {
+     "match": 2457
+    },
+    "clrex": {
+     "match": 378
+    },
+    "paciaz": {
+     "match": 188
+    },
+    "autiasp": {
+     "match": 189
+    },
+    "esb": {
+     "match": 189
+    },
+    "xpaclri": {
+     "mismatch": 71,
+     "match": 117
+    },
+    "dc": {
+     "both_fault": 324,
+     "match": 48,
+     "lean_faults": 6
+    },
+    "clrbhb": {
+     "match": 189
+    },
+    "brk": {
+     "both_fault": 189
+    },
+    "pacib1716": {
+     "match": 188
+    },
+    "hint": {
+     "match": 189
+    },
+    "pacibsp": {
+     "match": 188
+    },
+    "paciasp": {
+     "match": 188
+    },
+    "wfi": {
+     "match": 188
+    },
+    "sev": {
+     "match": 188
+    },
+    "yield": {
+     "match": 188
+    },
+    "dfb": {
+     "match": 189
+    },
+    "autibz": {
+     "match": 189
+    },
+    "chkfeat": {
+     "match": 189
+    },
+    "ssbb": {
+     "match": 188
+    },
+    "sevl": {
+     "match": 188
+    },
+    "udf": {
+     "both_fault": 188
+    },
+    "wfe": {
+     "match": 188
+    },
+    "pacibz": {
+     "match": 188
+    },
+    "autibsp": {
+     "match": 189
+    },
+    "autib1716": {
+     "match": 189
+    },
+    "psb": {
+     "match": 188
+    },
+    "csdb": {
+     "match": 189
+    },
+    "gcsb": {
+     "match": 189
+    },
+    "autiaz": {
+     "match": 189
+    },
+    "dgh": {
+     "match": 189
+    },
+    "nop": {
+     "match": 188
+    }
+   },
+   "mismatch_explained": {
+    "XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP": 71
+   },
+   "lean_fault_reasons": {
+    "exc:unmodeled_system_register": 1525,
+    "exc:unsupported_FPCR_value": 181,
+    "exc:permission_fault [tagged address]": 6
+   }
+  }
+ },
+ "spec": "base-sys",
+ "pac": "off",
+ "midr": "411fd8b1",
+ "forms": 106,
+ "mnemonics": 42,
+ "device": {
+  "transport": "adb PIXEL11 cpus 3f",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0"
+ }
+}

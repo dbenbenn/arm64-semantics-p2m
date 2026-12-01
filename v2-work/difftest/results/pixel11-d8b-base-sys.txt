@@ -1,0 +1,76 @@
+# difftest run: ext=empty cases=20000 seed=107 spec=base-sys backends=device cpu=device pac=off
+# 106 instruction forms, 42 mnemonics; Lean MIDR_EL1 411fd8b1; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0
+
+## device: both_fault 2194, lean_faults 1712, match 16023, mismatch 71
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  msr              exc:unmodeled_system_register                                SIGILL                    751
+  mrs              exc:unmodeled_system_register                                SIGILL                    742
+  dc               exc:permission_fault                                         SIGSEGV                   324
+  brk              halted                                                       SIGTRAP                   189
+  udf              exc:udf                                                      SIGILL                    188
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  autia1716       189      0      0      0      0
+  autiasp         189      0      0      0      0
+  autiaz          189      0      0      0      0
+  autib1716       189      0      0      0      0
+  autibsp         189      0      0      0      0
+  autibz          189      0      0      0      0
+  brk               0    189      0      0      0
+  bti             756      0      0      0      0
+  chkfeat         189      0      0      0      0
+  clrbhb          189      0      0      0      0
+  clrex           378      0      0      0      0
+  csdb            189      0      0      0      0
+  dc               48    324      6      0      0
+  dfb             189      0      0      0      0
+  dgh             189      0      0      0      0
+  dmb            2457      0      0      0      0
+  dsb            2457      0      0      0      0
+  esb             189      0      0      0      0
+  gcsb            189      0      0      0      0
+  hint            189      0      0      0      0
+  isb             378      0      0      0      0
+  mrs            2267    742   1148      0      0
+  msr            1323    751    558      0      0
+  nop             188      0      0      0      0
+  pacia1716       188      0      0      0      0
+  paciasp         188      0      0      0      0
+  paciaz          188      0      0      0      0
+  pacib1716       188      0      0      0      0
+  pacibsp         188      0      0      0      0
+  pacibz          188      0      0      0      0
+  pacm            188      0      0      0      0
+  psb             188      0      0      0      0
+  pssbb           188      0      0      0      0
+  sev             188      0      0      0      0
+  sevl            188      0      0      0      0
+  ssbb            188      0      0      0      0
+  tsb             188      0      0      0      0
+  udf               0    188      0      0      0
+  wfe             188      0      0      0      0
+  wfi             188      0      0      0      0
+  xpaclri         117      0      0      0     71
+  yield           188      0      0      0      0
+
+value mismatches by cause:
+      71  XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP
+
+lean faults by reason (v2 raises an Exception, device executes):
+    1525  exc:unmodeled_system_register
+     181  exc:unsupported_FPCR_value
+       6  exc:permission_fault [tagged address]
+
+lean faults, one example per mnemonic and reason:
+  dc         d50b7436 dc zva, x22                              exc:permission_fault
+  mrs        d53b42b5 mrs x21, DIT                             exc:unmodeled_system_register
+  msr        d51b42b5 msr DIT, x21                             exc:unmodeled_system_register
+  msr        d51b4411 msr FPCR, x17                            exc:unsupported_FPCR_value
+
+### mismatch  xpaclri  [x30]  e.g. d50320ff  xpaclri
+minimal reproducer (mismatch):
+word d50320ff  pc 4b5c3d2800  sp 7e0001070  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 da1c3a71d13f1cdc
+  x30 = 55e7a6042e8df8f5
+  x30: lean 55e7a6042e8df8f5 emu ffffff842e8df8f5
+  input line: 27 d50320ff 0000004b5c3d2800 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 000000 ...

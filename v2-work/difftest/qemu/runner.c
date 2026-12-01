@@ -27,7 +27,15 @@
 // branch to itself, the loop timer (SIGVTALRM). The handler sees a PC other than the test
 // word's, records it as the landing PC, and resumes at tramp_save with every register as the
 // instruction left them. A signal at the test word's own PC is a fault of the instruction.
+//
+// No page is ever writable and executable at once (W^X; hardened systems such as GrapheneOS refuse
+// anonymous executable memory with EACCES). The trampoline's code page and the two code pages are
+// MAP_SHARED views, read-only and executable, of a backing file (a memfd, or an unlinked file next
+// to the runner where a memfd cannot be mapped executable); the runner writes them only through a
+// second, read-write and non-executable view of the same file, then cleans and invalidates the caches
+// for the executable addresses.
 #define _GNU_SOURCE
+#include <fcntl.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -38,6 +46,7 @@
 #include <sys/prctl.h>
 #include <sys/time.h>
 #include <ucontext.h>
+#include <unistd.h>
 
 #define TRAMP 0x2c7a6c3000ull   // far from the test PCs and from sums of the edge values
 #define PAGE 4096ull
@@ -129,6 +138,42 @@ static uint8_t init_mem[64 * PAGE];
 
 static uint64_t code_lo;  // current code region [code_lo, code_lo + 3 pages), 0 if none
 
+// Backing file of the executable pages: [0, PAGE) the trampoline's code, [PAGE, 3*PAGE) the two code
+// pages. xrw is its writable view (never executable).
+static int xfd = -1;
+static uint8_t *xrw;
+#define XTRAMP 0
+#define XCODE PAGE
+
+static int exec_mappable(int fd) {
+  void *p = mmap(0, PAGE, PROT_READ | PROT_EXEC, MAP_SHARED, fd, 0);
+  if (p == MAP_FAILED) return 0;
+  munmap(p, PAGE);
+  return 1;
+}
+
+static int open_backing(const char *argv0) {
+  int fd = memfd_create("difftest-code", MFD_CLOEXEC);
+  if (fd >= 0 && (ftruncate(fd, 3 * PAGE) || !exec_mappable(fd))) { close(fd); fd = -1; }
+  if (fd < 0) {
+    char path[4096];
+    const char *sl = strrchr(argv0, '/');
+    if (sl) snprintf(path, sizeof path, "%.*s/.difftest-code.%d", (int)(sl - argv0), argv0, (int)getpid());
+    else snprintf(path, sizeof path, ".difftest-code.%d", (int)getpid());
+    fd = open(path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0700);
+    if (fd < 0) { perror("open code file"); return -1; }
+    unlink(path);
+    if (ftruncate(fd, 3 * PAGE) || !exec_mappable(fd)) { perror("code file not executable"); close(fd); return -1; }
+  }
+  xrw = mmap(0, 3 * PAGE, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+  if (xrw == MAP_FAILED) { perror("mmap code alias"); close(fd); return -1; }
+  xfd = fd;
+  return 0;
+}
+
+// The writable alias of an address on the two code pages.
+static uint32_t *W(uint32_t *p) { return (uint32_t *)(xrw + XCODE + ((uint64_t)p - code_lo)); }
+
 static int overlaps(uint64_t a, uint64_t alen, uint64_t b, uint64_t blen) { return a < b + blen && b < a + alen; }
 
 // Map the three-page code region for pc. Returns 0 if pc cannot be placed there.
@@ -139,18 +184,22 @@ static int place_code(uint64_t pc, uint64_t membase, uint64_t rlen) {
   if (lo != code_lo) {
     if (code_lo) munmap((void *)code_lo, 3 * PAGE);
     code_lo = 0;
-    void *p = mmap((void *)lo, 3 * PAGE, PROT_READ | PROT_WRITE | PROT_EXEC,
-                   MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    void *p = mmap((void *)lo, 2 * PAGE, PROT_READ | PROT_EXEC, MAP_SHARED | MAP_FIXED_NOREPLACE, xfd, XCODE);
     if (p != (void *)lo) {
-      if (p != MAP_FAILED) munmap(p, 3 * PAGE);
+      if (p != MAP_FAILED) munmap(p, 2 * PAGE);
       return 0;
     }
-    if (mprotect((void *)(lo + 2 * PAGE), PAGE, PROT_READ | PROT_WRITE)) return 0;
+    void *q = mmap((void *)(lo + 2 * PAGE), PAGE, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    if (q != (void *)(lo + 2 * PAGE)) {
+      if (q != MAP_FAILED) munmap(q, PAGE);
+      munmap(p, 2 * PAGE);
+      return 0;
+    }
     code_lo = lo;
-  } else {
-    if (mprotect((void *)lo, 2 * PAGE, PROT_READ | PROT_WRITE | PROT_EXEC)) return 0;
-    memset((void *)lo, 0, 3 * PAGE);
   }
+  memset(xrw + XCODE, 0, 2 * PAGE);          // UDF #0 everywhere (through the writable view)
+  memset((void *)(lo + 2 * PAGE), 0, PAGE);  // slot page
   return 1;
 }
 
@@ -184,12 +233,17 @@ int main(int argc, char **argv) {
       return 0;
     }
   }
-  void *t = mmap((void *)TRAMP, 2 * PAGE, PROT_READ | PROT_WRITE | PROT_EXEC,
-                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+  if (open_backing(argv[0])) return 1;
+  // tramp.S: one page of code, then one page of zeros (the context, CTX), which a fresh anonymous page
+  // reproduces.
+  if ((size_t)(tramp_end - tramp_start) != 2 * PAGE) { fprintf(stderr, "tramp.S layout changed\n"); return 1; }
+  memcpy(xrw + XTRAMP, tramp_start, PAGE);
+  void *t = mmap((void *)TRAMP, PAGE, PROT_READ | PROT_EXEC, MAP_SHARED | MAP_FIXED_NOREPLACE, xfd, XTRAMP);
   if (t != (void *)TRAMP) { perror("mmap tramp"); return 1; }
-  memcpy(t, tramp_start, (size_t)(tramp_end - tramp_start));
-  __builtin___clear_cache((char *)t, (char *)t + 2 * PAGE);
-  if (mprotect(t, PAGE, PROT_READ | PROT_EXEC)) { perror("mprotect tramp"); return 1; }
+  void *t2 = mmap((void *)(TRAMP + PAGE), PAGE, PROT_READ | PROT_WRITE,
+                  MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+  if (t2 != (void *)(TRAMP + PAGE)) { perror("mmap tramp data"); return 1; }
+  __builtin___clear_cache((char *)t, (char *)t + PAGE);
   static char altstack[1 << 16];
   stack_t ss = { .ss_sp = altstack, .ss_size = sizeof altstack, .ss_flags = 0 };
   sigaltstack(&ss, 0);
@@ -281,24 +335,24 @@ int main(int argc, char **argv) {
     if (arm && reload) {
       pad = pc - 12;
       slotldr = code - 3; armw = code - 2; slotldr2 = code - 1;
-      *armw = arm;
+      *W(armw) = arm;
     } else if (arm) {
       pad = pc - 8;
       if (arm_first) { armw = code - 2; slotldr = code - 1; }
       else { slotldr = code - 2; armw = code - 1; }
-      *armw = arm;
+      *W(armw) = arm;
     } else {
       slotldr = code - 1;
     }
     for (uint32_t *ld = slotldr; ld; ld = (ld == slotldr ? slotldr2 : 0)) {
       int64_t off = (int64_t)(slot - (uint64_t)ld);
-      *ld = 0x58000009u | ((uint32_t)((off >> 2) & 0x7ffff) << 5);   // LDR x9, slot
+      *W(ld) = 0x58000009u | ((uint32_t)((off >> 2) & 0x7ffff) << 5);   // LDR x9, slot
     }
-    *code = w;
-    __builtin___clear_cache((char *)(code - 3), (char *)(code + 1));
-    // The code pages are read-only and executable while the word runs: a store that reaches them
+    *W(code) = w;
+    // Clean the data written through the alias and invalidate the instruction cache, by the
+    // executable addresses. The code pages stay read-only and executable: a store that reaches them
     // faults instead of changing the pad or the word.
-    if (mprotect((void *)code_lo, 2 * PAGE, PROT_READ | PROT_EXEC)) { perror("mprotect code"); return 1; }
+    __builtin___clear_cache((char *)code_lo, (char *)(code_lo + 2 * PAGE));
     *(uint64_t *)((uint8_t *)CTX + CTX_PAD) = pad;
 
     g_sig = 0;

@@ -13,7 +13,7 @@ N=${N:-20000}
 MON=~/.claude/skills/monitor/section.py
 i=0
 run() { out=$1; shift; i=$((i+1))
-  python3 $MON set $NAME-base-difftest --phase "Runs=$((i-1))/11:running:$out" >/dev/null 2>&1
+  python3 $MON set $NAME-base-difftest --title "v1 base ISA on real hardware: $NAME" --state running --phase "Runs=$((i-1))/11:running:$out" >/dev/null 2>&1
   python3 difftest.py run --backends device --reduce 8 --out results/$NAME-base-$out.txt "$@" > /dev/null 2> results/$NAME-base-$out.log
   python3 $MON set $NAME-base-difftest --note "last: $out: $(grep -m1 '^## device' results/$NAME-base-$out.txt)" >/dev/null 2>&1; }
 run dpimm --space base-dpimm --pac off -n $N --seed 101
@@ -31,4 +31,4 @@ run ldst-spmisalign --space base-ldst --sp-misalign 0.3 --pac off -n 4000 --seed
 run pac-on --space base-sys --pac os -n 4000 --seed 108 \
   --mnemonics paciasp,autiasp,pacibsp,autibsp,paciaz,autiaz,pacibz,autibz,pacia1716,autia1716,pacib1716,autib1716,xpaclri,pacm,bti,hint,nop
 run all --space base --pac off -n $((N * 2)) --seed 110
-python3 $MON set $NAME-base-difftest --phase "Runs=11/11:done" >/dev/null 2>&1
+python3 $MON set $NAME-base-difftest --title "v1 base ISA on real hardware: $NAME" --state done --phase "Runs=11/11:done" >/dev/null 2>&1

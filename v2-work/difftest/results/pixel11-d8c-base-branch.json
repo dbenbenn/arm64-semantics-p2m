@@ -1,0 +1,106 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 103,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 19713,
+    "mismatch": 287
+   },
+   "by_mnemonic": {
+    "b.vc": {
+     "match": 488
+    },
+    "b.nv": {
+     "match": 488
+    },
+    "cbnz": {
+     "match": 1952
+    },
+    "b.gt": {
+     "match": 488
+    },
+    "cbz": {
+     "match": 1952
+    },
+    "b.pl": {
+     "match": 488
+    },
+    "tbz": {
+     "match": 1948
+    },
+    "b.ne": {
+     "match": 488
+    },
+    "ret": {
+     "match": 1324,
+     "mismatch": 140
+    },
+    "b.hi": {
+     "match": 488
+    },
+    "br": {
+     "match": 913,
+     "mismatch": 63
+    },
+    "b.le": {
+     "match": 488
+    },
+    "b": {
+     "match": 488
+    },
+    "b.vs": {
+     "match": 488
+    },
+    "b.hs": {
+     "match": 488
+    },
+    "b.mi": {
+     "match": 488
+    },
+    "tbnz": {
+     "match": 1948
+    },
+    "bl": {
+     "match": 488
+    },
+    "b.ls": {
+     "match": 488
+    },
+    "b.al": {
+     "match": 488
+    },
+    "b.lt": {
+     "match": 488
+    },
+    "b.lo": {
+     "match": 488
+    },
+    "b.ge": {
+     "match": 488
+    },
+    "blr": {
+     "match": 892,
+     "mismatch": 84
+    },
+    "b.eq": {
+     "match": 488
+    }
+   },
+   "mismatch_explained": {
+    "TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)": 287
+   }
+  }
+ },
+ "spec": "base-branch",
+ "pac": "off",
+ "midr": "411fd8c0",
+ "forms": 41,
+ "mnemonics": 25,
+ "device": {
+  "transport": "adb PIXEL11 cpus 40",
+  "info": "hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8c0 pac_enabled_keys 0"
+ }
+}

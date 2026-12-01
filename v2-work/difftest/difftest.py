@@ -629,7 +629,10 @@ class DeviceBackend:
       ssh: DEVICE_SSH=user@host (SSH overrides the ssh binary, SCP the scp binary, DEVICE_DIR the
            directory, default /tmp); for a Linux board such as a Raspberry Pi.
     PAC_OFF (class attribute, set by `--pac off`) makes the runner disable the pointer-authentication
-    keys (PR_PAC_SET_ENABLED_KEYS), the configuration v1 models."""
+    keys (PR_PAC_SET_ENABLED_KEYS), the configuration v1 models.
+    DEVICE_CPUS=MASK (hex, e.g. f0) pins every runner invocation, --hwcap/--info included, to those
+    cores with `taskset`, so a big.LITTLE phone can be tested one core type at a time and MIDR_EL1
+    is the pinned core's."""
     name = 'device'
     PAC_OFF = False
 
@@ -656,10 +659,17 @@ class DeviceBackend:
             return [os.environ.get('SSH', 'ssh'), '-o', 'BatchMode=yes', h]
         return cls.adb() + ['shell'] + (['-T'] if interactive else [])
 
+    @staticmethod
+    def pin():
+        m = os.environ.get('DEVICE_CPUS')
+        return ['taskset', m] if m else []
+
     @classmethod
     def describe(cls):
         h = cls.ssh_host()
-        return ('ssh ' + h) if h else ('adb ' + os.environ.get('ADB_SERIAL', '(default device)'))
+        # the transport only: a device's serial number or network address does not go into reports
+        d = 'ssh' if h else 'adb'
+        return d + ((' cpus ' + os.environ['DEVICE_CPUS']) if os.environ.get('DEVICE_CPUS') else '')
 
     @classmethod
     def push(cls):
@@ -674,17 +684,17 @@ class DeviceBackend:
     @classmethod
     def info(cls):
         """(AT_HWCAP, AT_HWCAP2, MIDR_EL1) of the device."""
-        f = subprocess.run(cls.shell() + [cls.path(), '--hwcap'], capture_output=True,
+        f = subprocess.run(cls.shell() + cls.pin() + [cls.path(), '--hwcap'], capture_output=True,
                            text=True, check=True).stdout.split()
         return int(f[0], 16), int(f[1], 16), int(f[2], 16) if len(f) > 2 else 0
 
     @classmethod
     def info_line(cls):
-        return subprocess.run(cls.shell() + [cls.path(), '--info'] + (['--pac-off'] if cls.PAC_OFF else []),
+        return subprocess.run(cls.shell() + cls.pin() + [cls.path(), '--info'] + (['--pac-off'] if cls.PAC_OFF else []),
                               capture_output=True, text=True).stdout.strip()
 
     def __init__(self):
-        self.pipe = Pipe(self.shell(interactive=True) + [self.path()] + (['--pac-off'] if self.PAC_OFF else []))
+        self.pipe = Pipe(self.shell(interactive=True) + self.pin() + [self.path()] + (['--pac-off'] if self.PAC_OFF else []))
 
     def run(self, cases):
         return [Result.parse(l) for l in self.pipe.run([c.line() for c in cases])]
@@ -881,14 +891,22 @@ def tbi(a):
     return (a & ((1 << 56) - 1)) | (0xff << 56 if (a >> 55) & 1 else 0)
 
 
-def xpac_strip(a, tbid=False):
-    """AArch64 Strip() of an instruction address at EL0 with a 48-bit VA: bits 54:48 become copies of
-    bit 55 and the top byte is kept when top-byte-ignore applies to instruction addresses (TBI0 = 1,
-    TBID0 = 0, Sail's configuration); with TBID0 = 1 bits 63:48 are replaced (qemu-user does this)."""
-    if tbid:
-        return (a & ((1 << 48) - 1)) | (0xffff << 48 if (a >> 55) & 1 else 0)
-    ext = 0x7f if (a >> 55) & 1 else 0
-    return (a & ~(0x7f << 48)) | (ext << 48)
+def xpac_strip(a, tbid=False, va=48):
+    """AArch64 Strip() of an instruction address at EL0 with a `va`-bit VA (TCR_EL1.T0SZ = 64 - va):
+    bits 54:va become copies of bit 55 and the top byte is kept when top-byte-ignore applies to
+    instruction addresses (TBI0 = 1, TBID0 = 0, Sail's configuration); with TBID0 = 1 bits 63:va are
+    replaced (qemu-user does this). Linux uses va = 39 (Android's 4 KiB-page kernels, e.g. the
+    Pixel 11's), 42, 47 or 48."""
+    hi = 64 if tbid else 55
+    m = ((1 << hi) - 1) & ~((1 << va) - 1)
+    return (a & ~m) | (m if (a >> 55) & 1 else 0)
+
+
+def store_exclusive_rs(w):
+    """The status register Rs of a store-exclusive (STXR/STLXR{,B,H}, STXP/STLXP), else None."""
+    if (w & 0x3fe00000) == 0x08000000 or (w & 0xbfe00000) == 0x88200000:
+        return (w >> 16) & 31
+    return None
 
 
 def explain(c, l, e, details):
@@ -901,8 +919,15 @@ def explain(c, l, e, details):
     w = c.word
     if (w & 0x3f20cc00) == 0x38204000 and fields <= {'mem'} | {'x%d' % (w & 31)}:
         return 'LD/ST SMIN/SMAX: Unicorn (QEMU 5) compares unsigned (Lean, qemu 10 and Sail agree)'
-    if w == 0xd50320ff and fields == {'x30'} and e.x[30] in (xpac_strip(l.x[30]), xpac_strip(l.x[30], True)):
+    if w == 0xd50320ff and fields == {'x30'} and e.x[30] in {xpac_strip(l.x[30], t, va) for t in (False, True)
+                                                             for va in (39, 42, 47, 48, 52)}:
         return 'XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP'
+    rs = store_exclusive_rs(w)
+    if rs is not None and 'mem' in fields and e.mem == '-' and (
+            (rs != 31 and fields <= {'mem', 'x%d' % rs} and e.x[rs] == 1 and l.x[rs] == 0)
+            or (rs == 31 and fields == {'mem'})):   # status discarded into WZR: only the store shows
+        return ('store-exclusive failed spuriously on the device (status 1, nothing stored), which the '
+                'architecture allows; v1 models it with State.exclFails, empty here')
     if (w & 0xfffffd1f) == 0xd503211f and fields <= {'x17', 'x30'}:
         # PACIA1716, PACIB1716, AUTIA1716, AUTIB1716, PACIAZ, PACIASP, ... (CRm = 0001 or 0011)
         return 'PAC hint with the keys enabled (Linux default): the CPU signs/authenticates; v1: NOP'
@@ -1358,7 +1383,13 @@ def cmd_one(args):
         DeviceBackend.PAC_OFF = True
         if 'pauth' not in args.cpu:
             args.cpu += ',pauth=off'
-    lean = LeanBackend(args.ext, None, QemuBackend.info(args.cpu)[2])
+    if 'device' in args.backends.split(','):
+        # as `run` does: the device gets the current runner, and Lean the device's HWCAPs and MIDR_EL1
+        DeviceBackend.push()
+        h, h2, midr = DeviceBackend.info()
+        lean = LeanBackend(args.ext, (h, h2), midr)
+    else:
+        lean = LeanBackend(args.ext, None, QemuBackend.info(args.cpu)[2])
     emus = make_backends(args.backends.split(','), args.cpu)
     asm = disasm([int(w, 16) for w in args.words])
     for i, w in enumerate(args.words):

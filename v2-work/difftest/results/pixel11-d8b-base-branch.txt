@@ -1,0 +1,58 @@
+# difftest run: ext=empty cases=20000 seed=103 spec=base-branch backends=device cpu=device pac=off
+# 41 instruction forms, 25 mnemonics; Lean MIDR_EL1 411fd8b1; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0
+# PC: 12054 cases at the default 4b5c3d2800, 7946 elsewhere
+
+## device: match 19713, mismatch 287
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  b               488      0      0      0      0
+  b.al            488      0      0      0      0
+  b.eq            488      0      0      0      0
+  b.ge            488      0      0      0      0
+  b.gt            488      0      0      0      0
+  b.hi            488      0      0      0      0
+  b.hs            488      0      0      0      0
+  b.le            488      0      0      0      0
+  b.lo            488      0      0      0      0
+  b.ls            488      0      0      0      0
+  b.lt            488      0      0      0      0
+  b.mi            488      0      0      0      0
+  b.ne            488      0      0      0      0
+  b.nv            488      0      0      0      0
+  b.pl            488      0      0      0      0
+  b.vc            488      0      0      0      0
+  b.vs            488      0      0      0      0
+  bl              488      0      0      0      0
+  blr             892      0      0      0     84
+  br              913      0      0      0     63
+  cbnz           1952      0      0      0      0
+  cbz            1952      0      0      0      0
+  ret            1324      0      0      0    140
+  tbnz           1948      0      0      0      0
+  tbz            1948      0      0      0      0
+
+value mismatches by cause:
+     287  TBI: branch to a tagged address (v1 keeps the tag in PC; Linux EL0 has TBI0 = 1)
+
+### mismatch  blr  [pc]  e.g. d63f0280  blr x20
+minimal reproducer (mismatch):
+word d63f0280  pc 31a4d38d78  sp 7e0001030  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)  tpidr_el0 50cb76eefb3b1373
+  x20 = 7e000031a4d38ea4
+  pc: lean 7e000031a4d38ea4 emu 31a4d38ea4
+  input line: 1170 d63f0280 00000031a4d38d78 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000 ...
+
+### mismatch  br  [pc]  e.g. d61f0000  br x0
+minimal reproducer (mismatch):
+word d61f0000  pc 4c2e911134  sp 7e0000fd0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x0 = 1e00004c2e9112ac
+  pc: lean 1e00004c2e9112ac emu 4c2e9112ac
+  input line: 130 d61f0000 0000004c2e911134 1e00004c2e9112ac 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...
+
+### mismatch  ret  [pc]  e.g. d65f0260  ret x19
+minimal reproducer (mismatch):
+word d65f0260  pc 2b8a922ff8  sp 7e00010e0  nzcv 0  fpsr 00000000  pages ww (base 7e0000000)
+  x19 = da00002b8a9230a0
+  pc: lean da00002b8a9230a0 emu 2b8a9230a0
+  input line: 106 d65f0260 0000002b8a922ff8 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 00000 ...

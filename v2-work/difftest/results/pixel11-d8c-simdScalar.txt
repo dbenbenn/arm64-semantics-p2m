@@ -1,0 +1,94 @@
+# difftest run: ext=simdScalar cases=20000 seed=1 spec=simd backends=device cpu=device pac=os
+# 204 instruction forms, 86 mnemonics; Lean MIDR_EL1 411fd8c0; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8c0 pac_enabled_keys 15
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  abs              99      0      0      0      0
+  add              99      0      0      0      0
+  cmeq            198      0      0      0      0
+  cmge            198      0      0      0      0
+  cmgt            198      0      0      0      0
+  cmhi             98      0      0      0      0
+  cmhs             98      0      0      0      0
+  cmle             98      0      0      0      0
+  cmlt             98      0      0      0      0
+  cmtst            98      0      0      0      0
+  fabd            196      0      0      0      0
+  facge           196      0      0      0      0
+  facgt           196      0      0      0      0
+  faddp           196      0      0      0      0
+  fcmeq           392      0      0      0      0
+  fcmge           392      0      0      0      0
+  fcmgt           392      0      0      0      0
+  fcmle           196      0      0      0      0
+  fcmlt           196      0      0      0      0
+  fcvtas          196      0      0      0      0
+  fcvtau          196      0      0      0      0
+  fcvtms          196      0      0      0      0
+  fcvtmu          196      0      0      0      0
+  fcvtns          196      0      0      0      0
+  fcvtnu          196      0      0      0      0
+  fcvtps          196      0      0      0      0
+  fcvtpu          196      0      0      0      0
+  fcvtxn           98      0      0      0      0
+  fcvtzs          392      0      0      0      0
+  fcvtzu          392      0      0      0      0
+  fmaxnmp         196      0      0      0      0
+  fmaxp           196      0      0      0      0
+  fminnmp         196      0      0      0      0
+  fminp           196      0      0      0      0
+  fmulx           196      0      0      0      0
+  frecpe          196      0      0      0      0
+  frecps          196      0      0      0      0
+  frecpx          196      0      0      0      0
+  frsqrte         196      0      0      0      0
+  frsqrts         196      0      0      0      0
+  neg              98      0      0      0      0
+  scvtf           392      0      0      0      0
+  shl              98      0      0      0      0
+  sli              98      0      0      0      0
+  sqabs           392      0      0      0      0
+  sqadd           392      0      0      0      0
+  sqdmlal         196      0      0      0      0
+  sqdmlsl         196      0      0      0      0
+  sqdmulh         196      0      0      0      0
+  sqdmull         196      0      0      0      0
+  sqneg           392      0      0      0      0
+  sqrdmulh        196      0      0      0      0
+  sqrshl          392      0      0      0      0
+  sqrshrn         294      0      0      0      0
+  sqrshrun        294      0      0      0      0
+  sqshl           784      0      0      0      0
+  sqshlu          392      0      0      0      0
+  sqshrn          294      0      0      0      0
+  sqshrun         294      0      0      0      0
+  sqsub           392      0      0      0      0
+  sqxtn           294      0      0      0      0
+  sqxtun          294      0      0      0      0
+  sri              98      0      0      0      0
+  srshl            98      0      0      0      0
+  srshr            98      0      0      0      0
+  srsra            98      0      0      0      0
+  sshl             98      0      0      0      0
+  sshr             98      0      0      0      0
+  ssra             98      0      0      0      0
+  sub              98      0      0      0      0
+  suqadd          392      0      0      0      0
+  ucvtf           392      0      0      0      0
+  uqadd           392      0      0      0      0
+  uqrshl          392      0      0      0      0
+  uqrshrn         294      0      0      0      0
+  uqshl           784      0      0      0      0
+  uqshrn          294      0      0      0      0
+  uqsub           392      0      0      0      0
+  uqxtn           294      0      0      0      0
+  urshl            98      0      0      0      0
+  urshr            98      0      0      0      0
+  ursra            98      0      0      0      0
+  ushl             98      0      0      0      0
+  ushr             98      0      0      0      0
+  usqadd          392      0      0      0      0
+  usra             98      0      0      0      0

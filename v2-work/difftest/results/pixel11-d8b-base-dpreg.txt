@@ -1,0 +1,77 @@
+# difftest run: ext=empty cases=40000 seed=102 spec=base-dpreg backends=device cpu=device pac=off
+# 2233 instruction forms, 69 mnemonics; Lean MIDR_EL1 411fd8b1; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 0
+
+## device: match 40000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  adc             270      0      0      0      0
+  adcs            288      0      0      0      0
+  add            1584      0      0      0      0
+  adds           1134      0      0      0      0
+  and             846      0      0      0      0
+  ands            504      0      0      0      0
+  asr             234      0      0      0      0
+  bic             864      0      0      0      0
+  bics            738      0      0      0      0
+  ccmn           3024      0      0      0      0
+  ccmp           3078      0      0      0      0
+  cinc            648      0      0      0      0
+  cinv            630      0      0      0      0
+  cls             144      0      0      0      0
+  clz             144      0      0      0      0
+  cmn             342      0      0      0      0
+  cmp             378      0      0      0      0
+  cneg            792      0      0      0      0
+  crc32b          108      0      0      0      0
+  crc32cb         144      0      0      0      0
+  crc32ch         108      0      0      0      0
+  crc32cw          90      0      0      0      0
+  crc32cx         126      0      0      0      0
+  crc32h          126      0      0      0      0
+  crc32w          108      0      0      0      0
+  crc32x          126      0      0      0      0
+  csel           3456      0      0      0      0
+  cset            216      0      0      0      0
+  csetm           144      0      0      0      0
+  csinc          3330      0      0      0      0
+  csinv          3348      0      0      0      0
+  csneg          3294      0      0      0      0
+  eon             792      0      0      0      0
+  eor             756      0      0      0      0
+  lsl             198      0      0      0      0
+  lsr             180      0      0      0      0
+  madd            252      0      0      0      0
+  mneg            126      0      0      0      0
+  msub            288      0      0      0      0
+  mul             144      0      0      0      0
+  mvn             288      0      0      0      0
+  neg             162      0      0      0      0
+  negs            126      0      0      0      0
+  ngc             144      0      0      0      0
+  ngcs            144      0      0      0      0
+  orn             522      0      0      0      0
+  orr             738      0      0      0      0
+  rbit            144      0      0      0      0
+  rev             144      0      0      0      0
+  rev16           144      0      0      0      0
+  rev32            72      0      0      0      0
+  ror             216      0      0      0      0
+  sbc             144      0      0      0      0
+  sbcs            144      0      0      0      0
+  sdiv            234      0      0      0      0
+  smaddl          108      0      0      0      0
+  smnegl           54      0      0      0      0
+  smsubl          140      0      0      0      0
+  smulh            51      0      0      0      0
+  smull            51      0      0      0      0
+  sub            1207      0      0      0      0
+  subs           1020      0      0      0      0
+  tst             272      0      0      0      0
+  udiv            187      0      0      0      0
+  umaddl          119      0      0      0      0
+  umnegl           68      0      0      0      0
+  umsubl          119      0      0      0      0
+  umulh            68      0      0      0      0
+  umull            68      0      0      0      0

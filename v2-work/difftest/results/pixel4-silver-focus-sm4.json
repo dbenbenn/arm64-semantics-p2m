@@ -1,0 +1,30 @@
+{
+ "ext": "cryptoSm",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 20000
+   },
+   "by_mnemonic": {
+    "sm4ekey": {
+     "both_fault": 10000
+    },
+    "sm4e": {
+     "both_fault": 10000
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "51df805e",
+ "forms": 2,
+ "mnemonics": 2,
+ "device": {
+  "transport": "adb PIXEL4 cpus 0f",
+  "info": "hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1"
+ }
+}

@@ -1,0 +1,26 @@
+# difftest run: ext=simdLane cases=20000 seed=1 spec=simd backends=device cpu=device pac=os
+# 230 instruction forms, 9 mnemonics; Lean MIDR_EL1 51df804e; device hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df804e pac_enabled_keys -1
+
+## device: both_fault 4591, match 15409
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld3r             exc:permission_fault                                         SIGSEGV                   706
+  ld4r             exc:permission_fault                                         SIGSEGV                   642
+  st2              exc:permission_fault                                         SIGSEGV                   620
+  ld2r             exc:permission_fault                                         SIGSEGV                   617
+  st4              exc:permission_fault                                         SIGSEGV                   559
+  ld3              exc:permission_fault                                         SIGSEGV                   413
+  ld2              exc:permission_fault                                         SIGSEGV                   412
+  ld4              exc:permission_fault                                         SIGSEGV                   383
+  st3              exc:permission_fault                                         SIGSEGV                   239
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ld2            1589    412      0      0      0
+  ld2r           2515    617      0      0      0
+  ld3            1675    413      0      0      0
+  ld3r           2513    706      0      0      0
+  ld4            1444    383      0      0      0
+  ld4r           2577    642      0      0      0
+  st2            1294    620      0      0      0
+  st3             457    239      0      0      0
+  st4            1345    559      0      0      0

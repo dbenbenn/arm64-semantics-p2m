@@ -92,8 +92,11 @@ choices against real Linux user space (no Top-Byte-Ignore: a branch to a tagged 
 elsewhere and a tagged data address faults; no pointer authentication: the PAC hints are NOPs, while
 Linux enables the keys by default), documented fail-closed forms (FP16 scalar, unmodelled system
 registers, non-zero FPCR, unaligned atomics that FEAT_LSE2 allows), CPU parameters (MIDR_EL1,
-DCZID_EL0) and emulator bugs. The same runs are ready for real hardware over adb or ssh
-(`v2-work/difftest/rundevice-base.sh`).
+DCZID_EL0) and emulator bugs. The same runs then ran natively on real hardware, on four core designs
+one at a time: the Pixel 11's two (Arm parts 0xd8b and 0xd8c) and the Pixel 4's two (Qualcomm Kryo 485
+Silver and Gold), about a million cases (`v2-work/difftest/RESULTS-base.md` section 6). Every
+mismatch there is one of the causes above, or a store-exclusive that failed spuriously on the phone,
+which the architecture allows and v1 models (`State.exclFails`).
 
 ## The object-file exporter (rust-obj2lean)
 

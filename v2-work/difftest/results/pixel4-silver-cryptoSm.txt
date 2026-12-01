@@ -1,0 +1,26 @@
+# difftest run: ext=cryptoSm cases=20000 seed=1 spec=simd backends=device cpu=device pac=os
+# 9 instruction forms, 9 mnemonics; Lean MIDR_EL1 51df805e; device hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1
+
+## device: both_fault 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  sm3partw1        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2223
+  sm3partw2        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2223
+  sm3tt1b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm4ekey          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm3tt1a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm3tt2b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm3tt2a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm4e             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+  sm3ss1           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   2222
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  sm3partw1         0   2223      0      0      0
+  sm3partw2         0   2223      0      0      0
+  sm3ss1            0   2222      0      0      0
+  sm3tt1a           0   2222      0      0      0
+  sm3tt1b           0   2222      0      0      0
+  sm3tt2a           0   2222      0      0      0
+  sm3tt2b           0   2222      0      0      0
+  sm4e              0   2222      0      0      0
+  sm4ekey           0   2222      0      0      0

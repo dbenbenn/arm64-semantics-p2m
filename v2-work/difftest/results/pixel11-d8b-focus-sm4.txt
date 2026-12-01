@@ -1,0 +1,10 @@
+# difftest run: ext=cryptoSm cases=20000 seed=3 spec=simd backends=device cpu=device pac=os
+# 2 instruction forms, 2 mnemonics; Lean MIDR_EL1 411fd8b1; device hwcap 00000000ffffffff hwcap2 000051a8bc9af3ff midr 00000000411fd8b1 pac_enabled_keys 15
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  sm4e          10000      0      0      0      0
+  sm4ekey       10000      0      0      0      0

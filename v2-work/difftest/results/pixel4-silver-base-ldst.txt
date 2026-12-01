@@ -1,0 +1,634 @@
+# difftest run: ext=empty cases=40000 seed=104 spec=base-ldst backends=device cpu=device pac=off
+# 1945 instruction forms, 225 mnemonics; Lean MIDR_EL1 51df805e; device hwcap 0000000000119fff hwcap2 0000000000000000 midr 0000000051df805e pac_enabled_keys -1
+# PC: 39417 cases at the default 4b5c3d2800, 583 elsewhere
+
+## device: both_fault 15140, lean_faults 85, match 24775
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                  1613
+  str              exc:permission_fault                                         SIGSEGV                  1554
+  ldrsh            exc:permission_fault                                         SIGSEGV                   544
+  stp              exc:permission_fault                                         SIGSEGV                   371
+  ldrsb            exc:permission_fault                                         SIGSEGV                   341
+  ldrsw            exc:permission_fault                                         SIGSEGV                   288
+  strh             exc:permission_fault                                         SIGSEGV                   285
+  ldp              exc:permission_fault                                         SIGSEGV                   273
+  ldrh             exc:permission_fault                                         SIGSEGV                   238
+  ldapursb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldapursh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  stlur            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    220
+  ldapur           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    210
+  strb             exc:permission_fault                                         SIGSEGV                   179
+  stnp             exc:permission_fault                                         SIGSEGV                   153
+  ldapurb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  stur             exc:permission_fault                                         SIGSEGV                   135
+  ldapurh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldrb             exc:permission_fault                                         SIGSEGV                   126
+  ldnp             exc:permission_fault                                         SIGSEGV                   124
+  ldapursw         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  stlurb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stlurh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  ldpsw            exc:permission_fault                                         SIGSEGV                    82
+  stlxp            exc:alignment_fault                                          SIGBUS                     79
+  ldur             exc:permission_fault                                         SIGSEGV                    75
+  stxp             exc:alignment_fault                                          SIGBUS                     72
+  stlxp            exc:permission_fault                                         SIGSEGV                    67
+  ldaddal          exc:permission_fault                                         SIGSEGV                    65
+  ldeora           exc:permission_fault                                         SIGSEGV                    63
+  ldsmaxal         exc:permission_fault                                         SIGSEGV                    62
+  ldumaxa          exc:permission_fault                                         SIGSEGV                    61
+  ldsminal         exc:permission_fault                                         SIGSEGV                    59
+  ldumaxal         exc:permission_fault                                         SIGSEGV                    57
+  ldsetal          exc:permission_fault                                         SIGSEGV                    57
+  ldumaxal         exc:alignment_fault                                          SIGBUS                     56
+  ldsmina          exc:permission_fault                                         SIGSEGV                    55
+  swpl             exc:permission_fault                                         SIGSEGV                    54
+  lduminal         exc:permission_fault                                         SIGSEGV                    54
+  ldclral          exc:alignment_fault                                          SIGBUS                     54
+  stxp             exc:permission_fault                                         SIGSEGV                    53
+  ldaddab          exc:permission_fault                                         SIGSEGV                    53
+  ldsmaxa          exc:permission_fault                                         SIGSEGV                    50
+  ldclra           exc:permission_fault                                         SIGSEGV                    48
+  ldadda           exc:permission_fault                                         SIGSEGV                    47
+  ldclral          exc:permission_fault                                         SIGSEGV                    47
+  ldclra           exc:alignment_fault                                          SIGBUS                     46
+  ldseta           exc:alignment_fault                                          SIGBUS                     46
+  swp              exc:permission_fault                                         SIGSEGV                    46
+  ldumina          exc:permission_fault                                         SIGSEGV                    45
+  ldsmaxa          exc:alignment_fault                                          SIGBUS                     45
+  swpl             exc:alignment_fault                                          SIGBUS                     45
+  swpal            exc:permission_fault                                         SIGSEGV                    45
+  ldumaxa          exc:alignment_fault                                          SIGBUS                     44
+  ldaddal          exc:alignment_fault                                          SIGBUS                     43
+  ldaddalh         exc:permission_fault                                         SIGSEGV                    43
+  ldsminal         exc:alignment_fault                                          SIGBUS                     43
+  ldeora           exc:alignment_fault                                          SIGBUS                     42
+  swplb            exc:permission_fault                                         SIGSEGV                    41
+  caspl            exc:alignment_fault                                          SIGBUS                     41
+  ldsetalb         exc:permission_fault                                         SIGSEGV                    41
+  ldseta           exc:permission_fault                                         SIGSEGV                    41
+  lduminah         exc:permission_fault                                         SIGSEGV                    41
+  ldsmaxal         exc:alignment_fault                                          SIGBUS                     41
+  swpa             exc:alignment_fault                                          SIGBUS                     40
+  ldsminah         exc:permission_fault                                         SIGSEGV                    40
+  ldeoral          exc:permission_fault                                         SIGSEGV                    40
+  ldclrab          exc:permission_fault                                         SIGSEGV                    40
+  ldsetah          exc:permission_fault                                         SIGSEGV                    39
+  swp              exc:alignment_fault                                          SIGBUS                     39
+  casp             exc:alignment_fault                                          SIGBUS                     39
+  ldumina          exc:alignment_fault                                          SIGBUS                     38
+  ldsmina          exc:alignment_fault                                          SIGBUS                     38
+  ldadda           exc:alignment_fault                                          SIGBUS                     38
+  ldursb           exc:permission_fault                                         SIGSEGV                    38
+  ldeoralb         exc:permission_fault                                         SIGSEGV                    38
+  ldsetal          exc:alignment_fault                                          SIGBUS                     38
+  sturb            exc:permission_fault                                         SIGSEGV                    37
+  ldclr            exc:permission_fault                                         SIGSEGV                    37
+  ldumaxalh        exc:permission_fault                                         SIGSEGV                    37
+  ldsminab         exc:permission_fault                                         SIGSEGV                    37
+  ldsminl          exc:permission_fault                                         SIGSEGV                    36
+  ldsmin           exc:permission_fault                                         SIGSEGV                    36
+  lduminal         exc:alignment_fault                                          SIGBUS                     35
+  lduminalh        exc:permission_fault                                         SIGSEGV                    35
+  swplh            exc:permission_fault                                         SIGSEGV                    35
+  ldumaxl          exc:permission_fault                                         SIGSEGV                    35
+  ldsmax           exc:permission_fault                                         SIGSEGV                    34
+  ldsetl           exc:permission_fault                                         SIGSEGV                    34
+  ldumaxah         exc:permission_fault                                         SIGSEGV                    34
+  ldxp             exc:alignment_fault                                          SIGBUS                     34
+  lduminalb        exc:permission_fault                                         SIGSEGV                    33
+  ldsmaxl          exc:permission_fault                                         SIGSEGV                    33
+  ldumin           exc:permission_fault                                         SIGSEGV                    33
+  ldursh           exc:permission_fault                                         SIGSEGV                    33
+  swpalb           exc:permission_fault                                         SIGSEGV                    33
+  ldaxp            exc:alignment_fault                                          SIGBUS                     33
+  ldumin           exc:alignment_fault                                          SIGBUS                     33
+  ldsetlh          exc:permission_fault                                         SIGSEGV                    32
+  stlxr            exc:alignment_fault                                          SIGBUS                     32
+  ldeoral          exc:alignment_fault                                          SIGBUS                     32
+  swpa             exc:permission_fault                                         SIGSEGV                    31
+  ldset            exc:permission_fault                                         SIGSEGV                    31
+  ldclralb         exc:permission_fault                                         SIGSEGV                    31
+  swpab            exc:permission_fault                                         SIGSEGV                    31
+  ldsmin           exc:alignment_fault                                          SIGBUS                     31
+  stumin           exc:permission_fault                                         SIGSEGV                    30
+  ldeoralh         exc:permission_fault                                         SIGSEGV                    30
+  ldeor            exc:permission_fault                                         SIGSEGV                    30
+  ldclrl           exc:permission_fault                                         SIGSEGV                    29
+  stsetl           exc:permission_fault                                         SIGSEGV                    29
+  stxrb            exc:permission_fault                                         SIGSEGV                    29
+  casalh           exc:permission_fault                                         SIGSEGV                    28
+  swpal            exc:alignment_fault                                          SIGBUS                     28
+  ldclralh         exc:permission_fault                                         SIGSEGV                    28
+  casl             exc:alignment_fault                                          SIGBUS                     28
+  ldeor            exc:alignment_fault                                          SIGBUS                     28
+  ldumaxab         exc:permission_fault                                         SIGSEGV                    28
+  ldsminalb        exc:permission_fault                                         SIGSEGV                    28
+  ldsmaxlb         exc:permission_fault                                         SIGSEGV                    28
+  ldsmaxab         exc:permission_fault                                         SIGSEGV                    27
+  ldsminalh        exc:permission_fault                                         SIGSEGV                    27
+  cas              exc:alignment_fault                                          SIGBUS                     27
+  ldclrb           exc:permission_fault                                         SIGSEGV                    27
+  ldadd            exc:alignment_fault                                          SIGBUS                     27
+  ldsminl          exc:alignment_fault                                          SIGBUS                     26
+  ldset            exc:alignment_fault                                          SIGBUS                     26
+  ldadd            exc:permission_fault                                         SIGSEGV                    26
+  lduminl          exc:permission_fault                                         SIGSEGV                    26
+  ldxp             exc:permission_fault                                         SIGSEGV                    26
+  stsmin           exc:permission_fault                                         SIGSEGV                    26
+  ldsmaxalb        exc:permission_fault                                         SIGSEGV                    26
+  ldeorab          exc:permission_fault                                         SIGSEGV                    26
+  ldclrah          exc:permission_fault                                         SIGSEGV                    25
+  ldeorah          exc:permission_fault                                         SIGSEGV                    25
+  swpah            exc:permission_fault                                         SIGSEGV                    25
+  lduminl          exc:alignment_fault                                          SIGBUS                     25
+  stumaxlb         exc:permission_fault                                         SIGSEGV                    25
+  ldsetab          exc:permission_fault                                         SIGSEGV                    25
+  stsmaxl          exc:permission_fault                                         SIGSEGV                    25
+  ldeorl           exc:permission_fault                                         SIGSEGV                    25
+  ldumaxl          exc:alignment_fault                                          SIGBUS                     25
+  lduminab         exc:permission_fault                                         SIGSEGV                    24
+  swph             exc:permission_fault                                         SIGSEGV                    24
+  stxr             exc:alignment_fault                                          SIGBUS                     24
+  stumax           exc:permission_fault                                         SIGSEGV                    24
+  stsetl           exc:alignment_fault                                          SIGBUS                     24
+  ldsmaxalh        exc:permission_fault                                         SIGSEGV                    23
+  ldumax           exc:permission_fault                                         SIGSEGV                    23
+  ldsmax           exc:alignment_fault                                          SIGBUS                     23
+  steor            exc:permission_fault                                         SIGSEGV                    23
+  stlxrb           exc:permission_fault                                         SIGSEGV                    23
+  ldumaxh          exc:permission_fault                                         SIGSEGV                    23
+  ldaddl           exc:alignment_fault                                          SIGBUS                     23
+  ldaddah          exc:permission_fault                                         SIGSEGV                    23
+  stumax           exc:alignment_fault                                          SIGBUS                     23
+  ldsmaxl          exc:alignment_fault                                          SIGBUS                     23
+  ldsetl           exc:alignment_fault                                          SIGBUS                     23
+  cas              exc:permission_fault                                         SIGSEGV                    23
+  swpb             exc:permission_fault                                         SIGSEGV                    23
+  caspal           exc:alignment_fault                                          SIGBUS                     23
+  ldsetalh         exc:permission_fault                                         SIGSEGV                    22
+  ldeorlh          exc:permission_fault                                         SIGSEGV                    22
+  swpalh           exc:permission_fault                                         SIGSEGV                    22
+  ldaddl           exc:permission_fault                                         SIGSEGV                    22
+  ldeorl           exc:alignment_fault                                          SIGBUS                     22
+  ldurb            exc:permission_fault                                         SIGSEGV                    22
+  stuminlb         exc:permission_fault                                         SIGSEGV                    22
+  ldsminlb         exc:permission_fault                                         SIGSEGV                    21
+  stsetlb          exc:permission_fault                                         SIGSEGV                    21
+  stsminlb         exc:permission_fault                                         SIGSEGV                    21
+  stxr             exc:permission_fault                                         SIGSEGV                    21
+  ldclr            exc:alignment_fault                                          SIGBUS                     21
+  lduminlb         exc:permission_fault                                         SIGSEGV                    21
+  ldumaxlb         exc:permission_fault                                         SIGSEGV                    21
+  stadd            exc:permission_fault                                         SIGSEGV                    20
+  ldsmaxalh        exc:alignment_fault                                          SIGBUS                     20
+  ldeorb           exc:permission_fault                                         SIGSEGV                    20
+  ldumaxalb        exc:permission_fault                                         SIGSEGV                    20
+  ldsminb          exc:permission_fault                                         SIGSEGV                    20
+  stsmaxlb         exc:permission_fault                                         SIGSEGV                    20
+  stumaxl          exc:permission_fault                                         SIGSEGV                    20
+  ldclrlh          exc:permission_fault                                         SIGSEGV                    20
+  ldsetlb          exc:permission_fault                                         SIGSEGV                    20
+  stclrl           exc:alignment_fault                                          SIGBUS                     19
+  sturh            exc:permission_fault                                         SIGSEGV                    19
+  stsminl          exc:permission_fault                                         SIGSEGV                    19
+  stumaxl          exc:alignment_fault                                          SIGBUS                     19
+  ldaddb           exc:permission_fault                                         SIGSEGV                    19
+  stsminb          exc:permission_fault                                         SIGSEGV                    19
+  ldaddalb         exc:permission_fault                                         SIGSEGV                    19
+  stumaxh          exc:permission_fault                                         SIGSEGV                    19
+  ldaddlh          exc:permission_fault                                         SIGSEGV                    19
+  ldumaxah         exc:alignment_fault                                          SIGBUS                     19
+  ldclrh           exc:permission_fault                                         SIGSEGV                    19
+  ldsmaxah         exc:permission_fault                                         SIGSEGV                    19
+  ldaddh           exc:permission_fault                                         SIGSEGV                    19
+  lduminh          exc:permission_fault                                         SIGSEGV                    18
+  stsmaxb          exc:permission_fault                                         SIGSEGV                    18
+  stadd            exc:alignment_fault                                          SIGBUS                     18
+  stsmax           exc:permission_fault                                         SIGSEGV                    18
+  ldsetah          exc:alignment_fault                                          SIGBUS                     18
+  lduminlh         exc:permission_fault                                         SIGSEGV                    18
+  ldsetalh         exc:alignment_fault                                          SIGBUS                     18
+  steorh           exc:permission_fault                                         SIGSEGV                    18
+  swpah            exc:alignment_fault                                          SIGBUS                     18
+  steorl           exc:alignment_fault                                          SIGBUS                     18
+  casal            exc:alignment_fault                                          SIGBUS                     18
+  stsmaxl          exc:alignment_fault                                          SIGBUS                     18
+  ldsmaxh          exc:permission_fault                                         SIGSEGV                    17
+  ldumaxlh         exc:permission_fault                                         SIGSEGV                    17
+  ldaddalh         exc:alignment_fault                                          SIGBUS                     17
+  stclr            exc:alignment_fault                                          SIGBUS                     17
+  ldsmaxlh         exc:permission_fault                                         SIGSEGV                    17
+  ldurh            exc:permission_fault                                         SIGSEGV                    17
+  stlxr            exc:permission_fault                                         SIGSEGV                    17
+  lduminb          exc:permission_fault                                         SIGSEGV                    17
+  ldsminlh         exc:permission_fault                                         SIGSEGV                    17
+  caspal           exc:permission_fault                                         SIGSEGV                    16
+  stclr            exc:permission_fault                                         SIGSEGV                    16
+  caspl            exc:permission_fault                                         SIGSEGV                    16
+  ldaddlb          exc:permission_fault                                         SIGSEGV                    16
+  casalb           exc:permission_fault                                         SIGSEGV                    16
+  staddl           exc:alignment_fault                                          SIGBUS                     16
+  ldsmaxb          exc:permission_fault                                         SIGSEGV                    16
+  ldsmaxah         exc:alignment_fault                                          SIGBUS                     16
+  caspa            exc:alignment_fault                                          SIGBUS                     16
+  stsminl          exc:alignment_fault                                          SIGBUS                     16
+  ldumax           exc:alignment_fault                                          SIGBUS                     16
+  casl             exc:permission_fault                                         SIGSEGV                    15
+  ldsminah         exc:alignment_fault                                          SIGBUS                     15
+  ldclralh         exc:alignment_fault                                          SIGBUS                     15
+  stumin           exc:alignment_fault                                          SIGBUS                     15
+  stset            exc:permission_fault                                         SIGSEGV                    15
+  stsminlh         exc:permission_fault                                         SIGSEGV                    15
+  staddlh          exc:permission_fault                                         SIGSEGV                    15
+  ldeorh           exc:permission_fault                                         SIGSEGV                    15
+  steorl           exc:permission_fault                                         SIGSEGV                    15
+  lduminah         exc:alignment_fault                                          SIGBUS                     15
+  ldclrlb          exc:permission_fault                                         SIGSEGV                    15
+  casal            exc:permission_fault                                         SIGSEGV                    15
+  ldsetb           exc:permission_fault                                         SIGSEGV                    15
+  ldsminh          exc:permission_fault                                         SIGSEGV                    15
+  ldclrl           exc:alignment_fault                                          SIGBUS                     14
+  ldeoralh         exc:alignment_fault                                          SIGBUS                     14
+  stclrlb          exc:permission_fault                                         SIGSEGV                    14
+  staddl           exc:permission_fault                                         SIGSEGV                    14
+  lduminh          exc:alignment_fault                                          SIGBUS                     14
+  ldursw           exc:permission_fault                                         SIGSEGV                    14
+  casah            exc:permission_fault                                         SIGSEGV                    14
+  casa             exc:permission_fault                                         SIGSEGV                    14
+  steor            exc:alignment_fault                                          SIGBUS                     14
+  stclrb           exc:permission_fault                                         SIGSEGV                    14
+  ldaddah          exc:alignment_fault                                          SIGBUS                     14
+  stsmin           exc:alignment_fault                                          SIGBUS                     13
+  casp             exc:permission_fault                                         SIGSEGV                    13
+  stsetb           exc:permission_fault                                         SIGSEGV                    13
+  stumaxlh         exc:permission_fault                                         SIGSEGV                    13
+  ldeorah          exc:alignment_fault                                          SIGBUS                     13
+  ldumaxb          exc:permission_fault                                         SIGSEGV                    13
+  stuminh          exc:permission_fault                                         SIGSEGV                    12
+  ldumaxalh        exc:alignment_fault                                          SIGBUS                     12
+  ldapr            exc:alignment_fault                                          SIGBUS                     12
+  stsminh          exc:permission_fault                                         SIGSEGV                    12
+  casb             exc:permission_fault                                         SIGSEGV                    12
+  ldapr            exc:permission_fault                                         SIGSEGV                    12
+  stsmax           exc:alignment_fault                                          SIGBUS                     12
+  cash             exc:permission_fault                                         SIGSEGV                    12
+  stset            exc:alignment_fault                                          SIGBUS                     12
+  stuminb          exc:permission_fault                                         SIGSEGV                    12
+  stumaxb          exc:permission_fault                                         SIGSEGV                    12
+  ldsminalh        exc:alignment_fault                                          SIGBUS                     11
+  ldeorlb          exc:permission_fault                                         SIGSEGV                    11
+  stclrl           exc:permission_fault                                         SIGSEGV                    11
+  caspa            exc:permission_fault                                         SIGSEGV                    11
+  stlxrh           exc:permission_fault                                         SIGSEGV                    11
+  lduminalh        exc:alignment_fault                                          SIGBUS                     11
+  stclrlh          exc:permission_fault                                         SIGSEGV                    11
+  ldclrh           exc:alignment_fault                                          SIGBUS                     10
+  caslh            exc:permission_fault                                         SIGSEGV                    10
+  swph             exc:alignment_fault                                          SIGBUS                     10
+  ldsetlh          exc:alignment_fault                                          SIGBUS                     10
+  steorlb          exc:permission_fault                                         SIGSEGV                    10
+  swpalh           exc:alignment_fault                                          SIGBUS                     10
+  stclrh           exc:alignment_fault                                          SIGBUS                     10
+  steorb           exc:permission_fault                                         SIGSEGV                    10
+  ldsminh          exc:alignment_fault                                          SIGBUS                      9
+  stuminlh         exc:permission_fault                                         SIGSEGV                     9
+  stseth           exc:permission_fault                                         SIGSEGV                     9
+  stsmaxlh         exc:alignment_fault                                          SIGBUS                      9
+  ldseth           exc:alignment_fault                                          SIGBUS                      9
+  caslh            exc:alignment_fault                                          SIGBUS                      9
+  stsetlh          exc:permission_fault                                         SIGSEGV                     9
+  casah            exc:alignment_fault                                          SIGBUS                      9
+  caslb            exc:permission_fault                                         SIGSEGV                     9
+  ldaddh           exc:alignment_fault                                          SIGBUS                      8
+  ldumaxlh         exc:alignment_fault                                          SIGBUS                      8
+  ldxr             exc:alignment_fault                                          SIGBUS                      8
+  casa             exc:alignment_fault                                          SIGBUS                      8
+  ldeorh           exc:alignment_fault                                          SIGBUS                      8
+  lduminlh         exc:alignment_fault                                          SIGBUS                      8
+  stsmaxh          exc:permission_fault                                         SIGSEGV                     8
+  ldarb            exc:permission_fault                                         SIGSEGV                     8
+  stuminl          exc:alignment_fault                                          SIGBUS                      8
+  staddlh          exc:alignment_fault                                          SIGBUS                      7
+  ldsmaxlh         exc:alignment_fault                                          SIGBUS                      7
+  steorh           exc:alignment_fault                                          SIGBUS                      7
+  stlxrh           exc:alignment_fault                                          SIGBUS                      7
+  ldsminlh         exc:alignment_fault                                          SIGBUS                      7
+  ldclrlh          exc:alignment_fault                                          SIGBUS                      7
+  ldaxr            exc:alignment_fault                                          SIGBUS                      7
+  ldaxp            exc:permission_fault                                         SIGSEGV                     7
+  ldsmaxh          exc:alignment_fault                                          SIGBUS                      7
+  ldclrah          exc:alignment_fault                                          SIGBUS                      7
+  stsminh          exc:alignment_fault                                          SIGBUS                      7
+  stseth           exc:alignment_fault                                          SIGBUS                      7
+  steorlh          exc:alignment_fault                                          SIGBUS                      7
+  swplh            exc:alignment_fault                                          SIGBUS                      7
+  stumaxh          exc:alignment_fault                                          SIGBUS                      6
+  stuminl          exc:permission_fault                                         SIGSEGV                     6
+  ldaddlh          exc:alignment_fault                                          SIGBUS                      6
+  ldumaxh          exc:alignment_fault                                          SIGBUS                      6
+  casalh           exc:alignment_fault                                          SIGBUS                      6
+  stsmaxlh         exc:permission_fault                                         SIGSEGV                     6
+  ldarh            exc:alignment_fault                                          SIGBUS                      6
+  staddlb          exc:permission_fault                                         SIGSEGV                     6
+  stclrh           exc:permission_fault                                         SIGSEGV                     6
+  staddh           exc:permission_fault                                         SIGSEGV                     5
+  stxrh            exc:alignment_fault                                          SIGBUS                      5
+  stsminlh         exc:alignment_fault                                          SIGBUS                      5
+  stsmaxh          exc:alignment_fault                                          SIGBUS                      5
+  ldseth           exc:permission_fault                                         SIGSEGV                     5
+  staddh           exc:alignment_fault                                          SIGBUS                      5
+  stumaxlh         exc:alignment_fault                                          SIGBUS                      5
+  ldeorlh          exc:alignment_fault                                          SIGBUS                      5
+  casab            exc:permission_fault                                         SIGSEGV                     5
+  ldxrh            exc:alignment_fault                                          SIGBUS                      4
+  ldaprb           exc:permission_fault                                         SIGSEGV                     4
+  stsetlh          exc:alignment_fault                                          SIGBUS                      4
+  ldaprh           exc:alignment_fault                                          SIGBUS                      4
+  stuminlh         exc:alignment_fault                                          SIGBUS                      4
+  stuminh          exc:alignment_fault                                          SIGBUS                      4
+  ldaprh           exc:permission_fault                                         SIGSEGV                     4
+  stclrlh          exc:alignment_fault                                          SIGBUS                      4
+  ldxrh            exc:permission_fault                                         SIGSEGV                     3
+  staddb           exc:permission_fault                                         SIGSEGV                     3
+  ldxr             exc:permission_fault                                         SIGSEGV                     3
+  steorlh          exc:permission_fault                                         SIGSEGV                     2
+  ldaxr            exc:permission_fault                                         SIGSEGV                     2
+  stxrh            exc:permission_fault                                         SIGSEGV                     2
+  cash             exc:alignment_fault                                          SIGBUS                      1
+  ldarh            exc:permission_fault                                         SIGSEGV                     1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  cas              34     50      0      0      0
+  casa             41     22      0      0      0
+  casab            15      5      1      0      0
+  casah            40     23      0      0      0
+  casal            30     33      0      0      0
+  casalb           26     16      0      0      0
+  casalh           29     34      0      0      0
+  casb             30     12      0      0      0
+  cash             29     13      0      0      0
+  casl             41     43      0      0      0
+  caslb            33      9      0      0      0
+  caslh            23     19      0      0      0
+  casp             32     52      0      0      0
+  caspa            15     27      0      0      0
+  caspal           24     39      0      0      0
+  caspl            48     57      0      0      0
+  ldadd            73     53      0      0      0
+  ldadda          104     85      0      0      0
+  ldaddab          94     53      0      0      0
+  ldaddah          47     37      0      0      0
+  ldaddal         123    108      0      0      0
+  ldaddalb         65     19      0      0      0
+  ldaddalh         87     60      0      0      0
+  ldaddb           43     19      1      0      0
+  ldaddh           36     27      0      0      0
+  ldaddl           81     45      0      0      0
+  ldaddlb          47     16      0      0      0
+  ldaddlh          59     25      0      0      0
+  ldapr            39     24      0      0      0
+  ldaprb           17      4      0      0      0
+  ldaprh           33      8      1      0      0
+  ldapur            0    210      0      0      0
+  ldapurb           0    147      0      0      0
+  ldapurh           0    126      0      0      0
+  ldapursb          0    231      0      0      0
+  ldapursh          0    231      0      0      0
+  ldapursw          0    105      0      0      0
+  ldarb            13      8      0      0      0
+  ldarh            14      7      0      0      0
+  ldaxp            43     40      1      0      0
+  ldaxr            12      9      0      0      0
+  ldclr            68     58      0      0      0
+  ldclra           95     94      0      0      0
+  ldclrab          85     40      1      0      0
+  ldclrah          73     32      0      0      0
+  ldclral          88    101      0      0      0
+  ldclralb         94     31      1      0      0
+  ldclralh         62     43      0      0      0
+  ldclrb           36     27      0      0      0
+  ldclrh           34     29      0      0      0
+  ldclrl           82     43      1      0      0
+  ldclrlb          47     15      1      0      0
+  ldclrlh          36     27      0      0      0
+  ldeor            68     58      0      0      0
+  ldeora          147    105      0      0      0
+  ldeorab          58     26      0      0      0
+  ldeorah          67     38      0      0      0
+  ldeoral          96     72      0      0      0
+  ldeoralb         88     38      0      0      0
+  ldeoralh         82     44      0      0      0
+  ldeorb           43     20      0      0      0
+  ldeorh           40     23      0      0      0
+  ldeorl           79     47      0      0      0
+  ldeorlb          31     11      0      0      0
+  ldeorlh          35     27      1      0      0
+  ldnp            441    124      2      0      0
+  ldp             943    273      2      0      0
+  ldpsw           274     82      1      0      0
+  ldr            1925   1613     11      0      0
+  ldrb            250    126      2      0      0
+  ldrh            244    238      1      0      0
+  ldrsb           618    341      7      0      0
+  ldrsh           750    544      8      0      0
+  ldrsw           340    288      2      0      0
+  ldset            69     57      0      0      0
+  ldseta          102     87      0      0      0
+  ldsetab          58     25      1      0      0
+  ldsetah          69     57      0      0      0
+  ldsetal         115     95      0      0      0
+  ldsetalb         64     41      0      0      0
+  ldsetalh         44     40      0      0      0
+  ldsetb           48     15      0      0      0
+  ldseth           48     14      1      0      0
+  ldsetl           69     57      0      0      0
+  ldsetlb          43     20      0      0      0
+  ldsetlh          42     42      0      0      0
+  ldsmax           69     57      0      0      0
+  ldsmaxa         136     95      0      0      0
+  ldsmaxab         78     27      0      0      0
+  ldsmaxah         70     35      0      0      0
+  ldsmaxal        128    103      0      0      0
+  ldsmaxalb        58     26      0      0      0
+  ldsmaxalh        62     43      0      0      0
+  ldsmaxb          47     16      0      0      0
+  ldsmaxh          38     24      1      0      0
+  ldsmaxl          70     56      0      0      0
+  ldsmaxlb         56     28      0      0      0
+  ldsmaxlh         60     24      0      0      0
+  ldsmin           59     67      0      0      0
+  ldsmina         138     93      0      0      0
+  ldsminab         89     37      0      0      0
+  ldsminah         92     55      0      0      0
+  ldsminal        150    102      0      0      0
+  ldsminalb        98     28      0      0      0
+  ldsminalh        88     38      0      0      0
+  ldsminb          43     20      0      0      0
+  ldsminh          39     24      0      0      0
+  ldsminl          64     62      0      0      0
+  ldsminlb         63     21      0      0      0
+  ldsminlh         39     24      0      0      0
+  ldumax           66     39      0      0      0
+  ldumaxa         126    105      0      0      0
+  ldumaxab         77     28      0      0      0
+  ldumaxah         72     53      1      0      0
+  ldumaxal        118    113      0      0      0
+  ldumaxalb        64     20      0      0      0
+  ldumaxalh        56     49      0      0      0
+  ldumaxb          29     13      0      0      0
+  ldumaxh          34     29      0      0      0
+  ldumaxl          66     60      0      0      0
+  ldumaxlb         42     21      0      0      0
+  ldumaxlh         38     25      0      0      0
+  ldumin           60     66      0      0      0
+  ldumina         106     83      0      0      0
+  lduminab         81     24      0      0      0
+  lduminah         69     56      1      0      0
+  lduminal        121     89      0      0      0
+  lduminalb        93     33      0      0      0
+  lduminalh        59     46      0      0      0
+  lduminb          25     17      0      0      0
+  lduminh          31     32      0      0      0
+  lduminl          96     51      0      0      0
+  lduminlb         42     21      0      0      0
+  lduminlh         37     26      0      0      0
+  ldur            278     75      2      0      0
+  ldurb            57     22      1      0      0
+  ldurh            63     17      0      0      0
+  ldursb          101     38      1      0      0
+  ldursh          107     33      0      0      0
+  ldursw           85     14      1      0      0
+  ldxp             60     60      0      0      0
+  ldxr              9     11      0      0      0
+  ldxrh            13      7      0      0      0
+  prfm           3400      0      0      0      0
+  prfum           720      0      0      0      0
+  rprfm            80      0      0      0      0
+  stadd            42     38      0      0      0
+  staddb           17      3      0      0      0
+  staddh           30     10      0      0      0
+  staddl           30     30      0      0      0
+  staddlb          14      6      0      0      0
+  staddlh          37     22      1      0      0
+  stclr            67     33      0      0      0
+  stclrb           26     14      0      0      0
+  stclrh           24     16      0      0      0
+  stclrl           30     30      0      0      0
+  stclrlb          26     14      0      0      0
+  stclrlh          24     15      1      0      0
+  steor            43     37      0      0      0
+  steorb           30     10      0      0      0
+  steorh           35     25      0      0      0
+  steorl           47     33      0      0      0
+  steorlb          10     10      0      0      0
+  steorlh          11      9      0      0      0
+  stlur             0    220      0      0      0
+  stlurb            0    100      0      0      0
+  stlurh            0    100      0      0      0
+  stlxp           134    146      0      0      0
+  stlxr            71     49      0      0      0
+  stlxrb           37     23      0      0      0
+  stlxrh           22     18      0      0      0
+  stnp            387    153      0      0      0
+  stp             906    371      3      0      0
+  str            1353   1554     13      0      0
+  strb            178    179      3      0      0
+  strh            289    285      6      0      0
+  stset            32     27      1      0      0
+  stsetb           27     13      0      0      0
+  stseth           24     16      0      0      0
+  stsetl           66     53      1      0      0
+  stsetlb          39     21      0      0      0
+  stsetlh          27     13      0      0      0
+  stsmax           70     30      0      0      0
+  stsmaxb          22     18      0      0      0
+  stsmaxh          27     13      0      0      0
+  stsmaxl          37     43      0      0      0
+  stsmaxlb         40     20      0      0      0
+  stsmaxlh         25     15      0      0      0
+  stsmin           61     39      0      0      0
+  stsminb          41     19      0      0      0
+  stsminh          21     19      0      0      0
+  stsminl          65     35      0      0      0
+  stsminlb         39     21      0      0      0
+  stsminlh         40     20      0      0      0
+  stumax           53     47      0      0      0
+  stumaxb          28     12      0      0      0
+  stumaxh          35     25      0      0      0
+  stumaxl          41     39      0      0      0
+  stumaxlb         35     25      0      0      0
+  stumaxlh         22     18      0      0      0
+  stumin           55     45      0      0      0
+  stuminb          28     12      0      0      0
+  stuminh          24     16      0      0      0
+  stuminl          26     14      0      0      0
+  stuminlb         38     22      0      0      0
+  stuminlh         27     13      0      0      0
+  stur            265    135      0      0      0
+  sturb            63     37      0      0      0
+  sturh            61     19      0      0      0
+  stxp            135    125      0      0      0
+  stxr             55     45      0      0      0
+  stxrb            51     29      0      0      0
+  stxrh            13      7      0      0      0
+  swp             114     85      1      0      0
+  swpa             89     71      0      0      0
+  swpab            69     31      0      0      0
+  swpah            57     43      0      0      0
+  swpal           107     73      0      0      0
+  swpalb           67     33      0      0      0
+  swpalh           68     32      0      0      0
+  swpb             37     23      0      0      0
+  swph             66     34      0      0      0
+  swpl            121     99      0      0      0
+  swplb            99     41      0      0      0
+  swplh            78     42      0      0      0
+
+lean faults by reason (v2 raises an Exception, device executes):
+      53  exc:permission_fault [tagged base]
+      32  exc:permission_fault [tagged address: base + offset register]
+
+lean faults, one example per mnemonic and reason:
+  casab      08e07ee0 casab w0, w0, [x23]                      exc:permission_fault
+  ldaddb     383500fc ldaddb w21, w28, [x7]                    exc:permission_fault
+  ldaprh     78bfc27f ldaprh wzr, [x19]                        exc:permission_fault
+  ldaxp      887fc09f ldaxp wzr, w16, [x4]                     exc:permission_fault
+  ldclrab    38bf1158 ldclrab wzr, w24, [x10]                  exc:permission_fault
+  ldclralb   38ef12ff ldclralb w15, wzr, [x23]                 exc:permission_fault
+  ldclrl     b87f132b ldclrl wzr, w11, [x25]                   exc:permission_fault
+  ldclrlb    38601353 ldclrlb w0, w19, [x26]                   exc:permission_fault
+  ldeorlh    787f22f7 ldeorlh wzr, w23, [x23]                  exc:permission_fault
+  ldnp       6c40524f ldnp d15, d20, [x18]                     exc:permission_fault
+  ldp        a9e57ec8 ldp x8, xzr, [x22, #-432]!               exc:permission_fault
+  ldpsw      68c12b49 ldpsw x9, x10, [x26], #8                 exc:permission_fault
+  ldr        b873e9c9 ldr w9, [x14, x19, sxtx]                 exc:permission_fault
+  ldr        bc7b79e3 ldr s3, [x15, x27, lsl #2]               exc:permission_fault
+  ldrb       386a6bea ldrb w10, [sp, x10]                      exc:permission_fault
+  ldrh       7865fbd8 ldrh w24, [x30, x5, sxtx #1]             exc:permission_fault
+  ldrsb      38ea6896 ldrsb w22, [x4, x10]                     exc:permission_fault
+  ldrsb      38dfdc1f ldrsb wzr, [x0, #-3]!                    exc:permission_fault
+  ldrsh      78be6bee ldrsh x14, [sp, x30]                     exc:permission_fault
+  ldrsh      78bc785f ldrsh xzr, [x2, x28, lsl #1]             exc:permission_fault
+  ldrsw      b8b8ea1f ldrsw xzr, [x16, x24, sxtx]              exc:permission_fault
+  ldsetab    38bf3254 ldsetab wzr, w20, [x18]                  exc:permission_fault
+  ldseth     783d32dd ldseth w29, w29, [x22]                   exc:permission_fault
+  ldsmaxh    783f40e7 ldsmaxh wzr, w7, [x7]                    exc:permission_fault
+  ldumaxah   78b8616b ldumaxah w24, w11, [x11]                 exc:permission_fault
+  lduminah   78bf7146 lduminah wzr, w6, [x10]                  exc:permission_fault
+  ldur       7c5e43c3 ldur h3, [x30, #-28]                     exc:permission_fault
+  ldurb      384f60d9 ldurb w25, [x6, #246]                    exc:permission_fault
+  ldursb     38d5c27a ldursb w26, [x19, #-164]                 exc:permission_fault
+  ldursw     b88001fc ldursw x28, [x15]                        exc:permission_fault
+  staddlh    787f035f staddlh wzr, [x26]                       exc:permission_fault
+  stclrlh    787c117f stclrlh w28, [x11]                       exc:permission_fault
+  stp        2913e400 stp w0, w25, [x0, #156]                  exc:permission_fault
+  str        f8216bef str x15, [sp, x1]                        exc:permission_fault
+  str        3c9ddeb5 str q21, [x21, #-35]!                    exc:permission_fault
+  strb       3822e97b strb w27, [x11, x2, sxtx]                exc:permission_fault
+  strb       3822cbc7 strb w7, [x30, w2, sxtw]                 exc:permission_fault
+  strh       7825683d strh w29, [x1, x5]                       exc:permission_fault
+  strh       780c5647 strh w7, [x18], #197                     exc:permission_fault
+  stset      b83931ff stset w25, [x15]                         exc:permission_fault
+  stsetl     b87f307f stsetl wzr, [x3]                         exc:permission_fault
+  swp        f8278205 swp x7, x5, [x16]                        exc:permission_fault
