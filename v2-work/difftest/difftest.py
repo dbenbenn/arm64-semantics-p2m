@@ -34,6 +34,7 @@ UNICORN_PATH = '/nix/store/v5m56nazq2zlh96bm7hcig6g9gnvwjqd-python3.13-unicorn-2
 LLVM_MC = '/nix/store/vravw6d9gh8vmbmmfs5qbgq4nqrmi2y5-llvm-21.1.8/bin/llvm-mc'
 
 PC = 0x300000800            # the default test PC (the runner places the word at the case's pc)
+PC_BASE = 0x4b5c3d2800      # the default PC of base-ISA cases: no sum of edge values lands near it
 TRAMP_FAR = 0x2c7a6c3000    # the runner's trampoline (qemu/runner.c TRAMP), two pages
 MEMBASE = 0x7e0000000       # two pages; the window straddles the page boundary
 WOFF = 0x1000 - 256
@@ -325,6 +326,7 @@ def rand_ptr_aligned(rng):
 
 def base_extras(rng, case):
     w = case.word
+    case.pc = PC_BASE
     for i in range(31):
         if rng.random() < 0.15:
             case.x[i] = rng.choice(X_EDGES)
@@ -879,9 +881,12 @@ def tbi(a):
     return (a & ((1 << 56) - 1)) | (0xff << 56 if (a >> 55) & 1 else 0)
 
 
-def xpac_strip(a):
-    """AArch64 Strip() of an instruction address at EL0 with TBI0 = 1 and a 48-bit VA: bits 54:48
-    become copies of bit 55, the top byte is kept."""
+def xpac_strip(a, tbid=False):
+    """AArch64 Strip() of an instruction address at EL0 with a 48-bit VA: bits 54:48 become copies of
+    bit 55 and the top byte is kept when top-byte-ignore applies to instruction addresses (TBI0 = 1,
+    TBID0 = 0, Sail's configuration); with TBID0 = 1 bits 63:48 are replaced (qemu-user does this)."""
+    if tbid:
+        return (a & ((1 << 48) - 1)) | (0xffff << 48 if (a >> 55) & 1 else 0)
     ext = 0x7f if (a >> 55) & 1 else 0
     return (a & ~(0x7f << 48)) | (ext << 48)
 
@@ -896,7 +901,7 @@ def explain(c, l, e, details):
     w = c.word
     if (w & 0x3f20cc00) == 0x38204000 and fields <= {'mem'} | {'x%d' % (w & 31)}:
         return 'LD/ST SMIN/SMAX: Unicorn (QEMU 5) compares unsigned (Lean, qemu 10 and Sail agree)'
-    if w == 0xd50320ff and fields == {'x30'} and e.x[30] == xpac_strip(l.x[30]):
+    if w == 0xd50320ff and fields == {'x30'} and e.x[30] in (xpac_strip(l.x[30]), xpac_strip(l.x[30], True)):
         return 'XPACLRI strips the PAC field on a CPU with FEAT_PAuth (keys enabled or not); v1: NOP'
     if (w & 0xfffffd1f) == 0xd503211f and fields <= {'x17', 'x30'}:
         # PACIA1716, PACIB1716, AUTIA1716, AUTIB1716, PACIAZ, PACIASP, ... (CRm = 0001 or 0011)
@@ -1222,9 +1227,10 @@ def cmd_run(args):
                  (args.ext, len(cases), args.seed, args.spec or args.space, args.backends, args.cpu, args.pac))
     lines.append('# %d instruction forms, %d mnemonics; Lean MIDR_EL1 %x%s' % (
         report['forms'], report['mnemonics'], midr, ('; device ' + devinfo) if devinfo else ''))
-    pcs = Counter('default' if c.pc == PC else 'other' for c in cases)
+    pc0 = PC_BASE if BASE else PC
+    pcs = Counter('default' if c.pc == pc0 else 'other' for c in cases)
     if pcs['other']:
-        lines.append('# PC: %d cases at the default %x, %d elsewhere' % (pcs['default'], PC, pcs['other']))
+        lines.append('# PC: %d cases at the default %x, %d elsewhere' % (pcs['default'], pc0, pcs['other']))
     for e in emus:
         kinds = Counter()
         bf = Counter()

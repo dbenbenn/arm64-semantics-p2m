@@ -18,8 +18,8 @@
 // every PC-relative branch) and from any address a base register plus offset is likely to form
 // (an early version at 0x200000000 was overwritten by a store with base 0x1ffffffff); its code
 // page is read-only. The test word is written at `pc` on a code region of three
-// pages, [pc&~0xfff) - 0x1000, +0x2000), mapped RWX and filled with zero words (UDF #0), except
-// the last page (`slot`), which is RW and not executable. The trampoline branches to a pad just
+// pages, [pc&~0xfff) - 0x1000, +0x2000), filled with zero words (UDF #0) and read-only and
+// executable while the word runs, except the last page (`slot`), which is RW and not executable. The trampoline branches to a pad just
 // before the test word: `ldr x9, slot` (the test's x9) and, for a store-exclusive, a load-
 // exclusive of the same size and address, so that the store's exclusive monitor is armed. After
 // the test word, the next instruction fetch traps wherever it goes: UDF on the code pages
@@ -148,6 +148,7 @@ static int place_code(uint64_t pc, uint64_t membase, uint64_t rlen) {
     if (mprotect((void *)(lo + 2 * PAGE), PAGE, PROT_READ | PROT_WRITE)) return 0;
     code_lo = lo;
   } else {
+    if (mprotect((void *)lo, 2 * PAGE, PROT_READ | PROT_WRITE | PROT_EXEC)) return 0;
     memset((void *)lo, 0, 3 * PAGE);
   }
   return 1;
@@ -295,6 +296,9 @@ int main(int argc, char **argv) {
     }
     *code = w;
     __builtin___clear_cache((char *)(code - 3), (char *)(code + 1));
+    // The code pages are read-only and executable while the word runs: a store that reaches them
+    // faults instead of changing the pad or the word.
+    if (mprotect((void *)code_lo, 2 * PAGE, PROT_READ | PROT_EXEC)) { perror("mprotect code"); return 1; }
     *(uint64_t *)((uint8_t *)CTX + CTX_PAD) = pad;
 
     g_sig = 0;

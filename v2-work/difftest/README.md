@@ -59,8 +59,10 @@ feature gating is compared word by word); `--reduce K` reduces at most K example
 
 The trampoline lives at 0x2c7a6c3000 (code page read-only), out of reach of every PC-relative
 instruction at the test PCs and of the sums of edge values a load or store can form.
-For each case the runner maps a code region of three pages around the case's PC: two RWX pages
-filled with zero words (`UDF #0`) holding the test word, and a non-executable page after them. It
+For each case the runner maps a code region of three pages around the case's PC: two pages filled
+with zero words (`UDF #0`) holding the test word, read-only and executable while it runs, and a
+non-executable page after them. Base-ISA cases default to PC 0x4b5c3d2800 (SIMD cases 0x300000800),
+an address no sum of edge values forms. It
 jumps to a pad just before the test word (`ldr x9, <slot>`, which loads the test's x9; for a
 store-exclusive at a readable, aligned address also a load-exclusive of the same size at the same
 address, which arms the exclusive monitor the way a real LL/SC loop does; Unicorn gets the same
