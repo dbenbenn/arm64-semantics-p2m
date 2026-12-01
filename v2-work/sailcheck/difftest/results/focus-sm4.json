@@ -1,0 +1,39 @@
+{
+ "ext": "cryptoSm",
+ "n": 10000,
+ "seed": 36,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sm4e": {
+     "match": 5000
+    },
+    "sm4ekey": {
+     "match": 5000
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sm4e": {
+     "match": 5000
+    },
+    "sm4ekey": {
+     "match": 5000
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

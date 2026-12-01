@@ -1,0 +1,13 @@
+[package]
+name = "sailstep"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+isla-lib = { path = "../dl/src/isla/isla-lib" }
+sha2 = "0.8.1"
+crossbeam = "0.8.1"
+
+[profile.release]
+opt-level = 3
+debug = false

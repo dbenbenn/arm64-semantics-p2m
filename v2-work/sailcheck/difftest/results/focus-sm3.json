@@ -1,0 +1,69 @@
+{
+ "ext": "cryptoSm",
+ "n": 10000,
+ "seed": 37,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sm3tt1b": {
+     "match": 1428
+    },
+    "sm3partw2": {
+     "match": 1429
+    },
+    "sm3partw1": {
+     "match": 1429
+    },
+    "sm3tt2a": {
+     "match": 1428
+    },
+    "sm3tt2b": {
+     "match": 1428
+    },
+    "sm3tt1a": {
+     "match": 1429
+    },
+    "sm3ss1": {
+     "match": 1429
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sm3tt1b": {
+     "match": 1428
+    },
+    "sm3partw2": {
+     "match": 1429
+    },
+    "sm3partw1": {
+     "match": 1429
+    },
+    "sm3tt2a": {
+     "match": 1428
+    },
+    "sm3tt2b": {
+     "match": 1428
+    },
+    "sm3tt1a": {
+     "match": 1429
+    },
+    "sm3ss1": {
+     "match": 1429
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

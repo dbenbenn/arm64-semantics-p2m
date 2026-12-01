@@ -1,0 +1,51 @@
+{
+ "ext": "simdElem",
+ "n": 10000,
+ "seed": 38,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sqrdmlsh": {
+     "match": 2500
+    },
+    "sqdmulh": {
+     "match": 2502
+    },
+    "sqrdmulh": {
+     "match": 2496
+    },
+    "sqrdmlah": {
+     "match": 2502
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "sqrdmlsh": {
+     "match": 2500
+    },
+    "sqdmulh": {
+     "match": 2502
+    },
+    "sqrdmulh": {
+     "match": 2496
+    },
+    "sqrdmlah": {
+     "match": 2502
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

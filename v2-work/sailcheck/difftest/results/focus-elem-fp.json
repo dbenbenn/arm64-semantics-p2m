@@ -1,0 +1,51 @@
+{
+ "ext": "simdElem",
+ "n": 10000,
+ "seed": 35,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "fmla": {
+     "match": 2504
+    },
+    "fmulx": {
+     "match": 2496
+    },
+    "fmls": {
+     "match": 2504
+    },
+    "fmul": {
+     "match": 2496
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "fmla": {
+     "match": 2504
+    },
+    "fmulx": {
+     "match": 2496
+    },
+    "fmls": {
+     "match": 2504
+    },
+    "fmul": {
+     "match": 2496
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

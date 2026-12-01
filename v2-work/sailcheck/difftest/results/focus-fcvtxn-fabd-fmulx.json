@@ -1,0 +1,69 @@
+{
+ "ext": "simdScalar",
+ "n": 10000,
+ "seed": 33,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "fcvtzu": {
+     "match": 1904
+    },
+    "ucvtf": {
+     "match": 1904
+    },
+    "scvtf": {
+     "match": 1904
+    },
+    "fmulx": {
+     "match": 952
+    },
+    "fcvtxn": {
+     "match": 477
+    },
+    "fcvtzs": {
+     "match": 1905
+    },
+    "fabd": {
+     "match": 954
+    }
+   },
+   "clamps": 492
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "fcvtzu": {
+     "match": 1904
+    },
+    "ucvtf": {
+     "match": 1904
+    },
+    "scvtf": {
+     "match": 1904
+    },
+    "fmulx": {
+     "match": 952
+    },
+    "fcvtxn": {
+     "match": 477
+    },
+    "fcvtzs": {
+     "match": 1905
+    },
+    "fabd": {
+     "match": 954
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

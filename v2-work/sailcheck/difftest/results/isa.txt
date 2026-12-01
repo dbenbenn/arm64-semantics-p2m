@@ -1,0 +1,295 @@
+# difftest run: ext=isa cases=8000 seed=42 spec=simd backends=sail,qemu cpu=max
+
+## sail: both_fault 660, match 7340
+(sail: 67 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld4r             exc:permission_fault                                         exc:24:7                  106
+  ld2r             exc:permission_fault                                         exc:24:7                  105
+  ld3r             exc:permission_fault                                         exc:24:7                   87
+  ld3              exc:permission_fault                                         exc:24:7                   65
+  ld4              exc:permission_fault                                         exc:24:7                   64
+  st4              exc:permission_fault                                         exc:24:47                  62
+  st2              exc:permission_fault                                         exc:24:47                  50
+  ld2              exc:permission_fault                                         exc:24:7                   50
+  st2              exc:permission_fault                                         exc:24:4f                  27
+  st4              exc:permission_fault                                         exc:24:4f                  21
+  st3              exc:permission_fault                                         exc:24:47                  17
+  st3              exc:permission_fault                                         exc:24:4f                   6
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  abs              17      0      0      0      0
+  add              17      0      0      0      0
+  cmeq             17      0      0      0      0
+  cmge             34      0      0      0      0
+  cmgt             34      0      0      0      0
+  cmhi             17      0      0      0      0
+  cmhs             17      0      0      0      0
+  cmle             17      0      0      0      0
+  cmlt             17      0      0      0      0
+  cmtst            17      0      0      0      0
+  fabd             34      0      0      0      0
+  facge            34      0      0      0      0
+  facgt            34      0      0      0      0
+  faddp            17      0      0      0      0
+  fcmeq            51      0      0      0      0
+  fcmge            68      0      0      0      0
+  fcmgt            68      0      0      0      0
+  fcmle            17      0      0      0      0
+  fcmlt            34      0      0      0      0
+  fcvtas           34      0      0      0      0
+  fcvtau           17      0      0      0      0
+  fcvtms           34      0      0      0      0
+  fcvtmu           34      0      0      0      0
+  fcvtns           17      0      0      0      0
+  fcvtnu           17      0      0      0      0
+  fcvtps           17      0      0      0      0
+  fcvtpu           17      0      0      0      0
+  fcvtxn           17      0      0      0      0
+  fcvtzs           68      0      0      0      0
+  fcvtzu           51      0      0      0      0
+  fmaxnmp          17      0      0      0      0
+  fmaxp            34      0      0      0      0
+  fminnmp          17      0      0      0      0
+  fminp            34      0      0      0      0
+  fmla            136      0      0      0      0
+  fmls            136      0      0      0      0
+  fmul            136      0      0      0      0
+  fmulx           170      0      0      0      0
+  frecpe           34      0      0      0      0
+  frecps           34      0      0      0      0
+  frecpx           17      0      0      0      0
+  frsqrte          34      0      0      0      0
+  frsqrts          34      0      0      0      0
+  ld2             239     50      0      0      0
+  ld2r            388    105      0      0      0
+  ld3             241     65      0      0      0
+  ld3r            338     87      0      0      0
+  ld4             225     64      0      0      0
+  ld4r            370    106      0      0      0
+  mla              68      0      0      0      0
+  mls              68      0      0      0      0
+  mul              68      0      0      0      0
+  neg              17      0      0      0      0
+  scvtf            51      0      0      0      0
+  sdot             34      0      0      0      0
+  shl              17      0      0      0      0
+  sli              17      0      0      0      0
+  sm3partw1        17      0      0      0      0
+  sm3partw2        17      0      0      0      0
+  sm3ss1           17      0      0      0      0
+  sm3tt1a          17      0      0      0      0
+  sm3tt1b          17      0      0      0      0
+  sm3tt2a          17      0      0      0      0
+  sm3tt2b          17      0      0      0      0
+  sm4e             17      0      0      0      0
+  sm4ekey          17      0      0      0      0
+  smlal            34      0      0      0      0
+  smlal2           34      0      0      0      0
+  smlsl            34      0      0      0      0
+  smlsl2           34      0      0      0      0
+  smull            32      0      0      0      0
+  smull2           32      0      0      0      0
+  sqabs            48      0      0      0      0
+  sqadd            64      0      0      0      0
+  sqdmlal          96      0      0      0      0
+  sqdmlal2         32      0      0      0      0
+  sqdmlsl          96      0      0      0      0
+  sqdmlsl2         32      0      0      0      0
+  sqdmulh         128      0      0      0      0
+  sqdmull          96      0      0      0      0
+  sqdmull2         32      0      0      0      0
+  sqneg            64      0      0      0      0
+  sqrdmlah         96      0      0      0      0
+  sqrdmlsh         96      0      0      0      0
+  sqrdmulh        128      0      0      0      0
+  sqrshl           64      0      0      0      0
+  sqrshrn          48      0      0      0      0
+  sqrshrun         48      0      0      0      0
+  sqshl           128      0      0      0      0
+  sqshlu           64      0      0      0      0
+  sqshrn           48      0      0      0      0
+  sqshrun          48      0      0      0      0
+  sqsub            64      0      0      0      0
+  sqxtn            32      0      0      0      0
+  sqxtun           48      0      0      0      0
+  sri              16      0      0      0      0
+  srshl            16      0      0      0      0
+  srshr            16      0      0      0      0
+  srsra            16      0      0      0      0
+  sshl             16      0      0      0      0
+  sshr             16      0      0      0      0
+  ssra             16      0      0      0      0
+  st2             195     77      0      0      0
+  st3              41     23      0      0      0
+  st4             205     83      0      0      0
+  sub              16      0      0      0      0
+  suqadd           64      0      0      0      0
+  ucvtf            64      0      0      0      0
+  udot             32      0      0      0      0
+  umlal            32      0      0      0      0
+  umlal2           32      0      0      0      0
+  umlsl            32      0      0      0      0
+  umlsl2           32      0      0      0      0
+  umull            32      0      0      0      0
+  umull2           32      0      0      0      0
+  uqadd            64      0      0      0      0
+  uqrshl           64      0      0      0      0
+  uqrshrn          48      0      0      0      0
+  uqshl           128      0      0      0      0
+  uqshrn           48      0      0      0      0
+  uqsub            64      0      0      0      0
+  uqxtn            48      0      0      0      0
+  urshl            16      0      0      0      0
+  urshr            16      0      0      0      0
+  ursra            16      0      0      0      0
+  ushl             16      0      0      0      0
+  ushr             16      0      0      0      0
+  usqadd           48      0      0      0      0
+  usra             16      0      0      0      0
+
+## qemu: both_fault 660, match 7340
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld4r             exc:permission_fault                                         SIGSEGV                   106
+  ld2r             exc:permission_fault                                         SIGSEGV                   105
+  ld3r             exc:permission_fault                                         SIGSEGV                    87
+  st4              exc:permission_fault                                         SIGSEGV                    83
+  st2              exc:permission_fault                                         SIGSEGV                    77
+  ld3              exc:permission_fault                                         SIGSEGV                    65
+  ld4              exc:permission_fault                                         SIGSEGV                    64
+  ld2              exc:permission_fault                                         SIGSEGV                    50
+  st3              exc:permission_fault                                         SIGSEGV                    23
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  abs              17      0      0      0      0
+  add              17      0      0      0      0
+  cmeq             17      0      0      0      0
+  cmge             34      0      0      0      0
+  cmgt             34      0      0      0      0
+  cmhi             17      0      0      0      0
+  cmhs             17      0      0      0      0
+  cmle             17      0      0      0      0
+  cmlt             17      0      0      0      0
+  cmtst            17      0      0      0      0
+  fabd             34      0      0      0      0
+  facge            34      0      0      0      0
+  facgt            34      0      0      0      0
+  faddp            17      0      0      0      0
+  fcmeq            51      0      0      0      0
+  fcmge            68      0      0      0      0
+  fcmgt            68      0      0      0      0
+  fcmle            17      0      0      0      0
+  fcmlt            34      0      0      0      0
+  fcvtas           34      0      0      0      0
+  fcvtau           17      0      0      0      0
+  fcvtms           34      0      0      0      0
+  fcvtmu           34      0      0      0      0
+  fcvtns           17      0      0      0      0
+  fcvtnu           17      0      0      0      0
+  fcvtps           17      0      0      0      0
+  fcvtpu           17      0      0      0      0
+  fcvtxn           17      0      0      0      0
+  fcvtzs           68      0      0      0      0
+  fcvtzu           51      0      0      0      0
+  fmaxnmp          17      0      0      0      0
+  fmaxp            34      0      0      0      0
+  fminnmp          17      0      0      0      0
+  fminp            34      0      0      0      0
+  fmla            136      0      0      0      0
+  fmls            136      0      0      0      0
+  fmul            136      0      0      0      0
+  fmulx           170      0      0      0      0
+  frecpe           34      0      0      0      0
+  frecps           34      0      0      0      0
+  frecpx           17      0      0      0      0
+  frsqrte          34      0      0      0      0
+  frsqrts          34      0      0      0      0
+  ld2             239     50      0      0      0
+  ld2r            388    105      0      0      0
+  ld3             241     65      0      0      0
+  ld3r            338     87      0      0      0
+  ld4             225     64      0      0      0
+  ld4r            370    106      0      0      0
+  mla              68      0      0      0      0
+  mls              68      0      0      0      0
+  mul              68      0      0      0      0
+  neg              17      0      0      0      0
+  scvtf            51      0      0      0      0
+  sdot             34      0      0      0      0
+  shl              17      0      0      0      0
+  sli              17      0      0      0      0
+  sm3partw1        17      0      0      0      0
+  sm3partw2        17      0      0      0      0
+  sm3ss1           17      0      0      0      0
+  sm3tt1a          17      0      0      0      0
+  sm3tt1b          17      0      0      0      0
+  sm3tt2a          17      0      0      0      0
+  sm3tt2b          17      0      0      0      0
+  sm4e             17      0      0      0      0
+  sm4ekey          17      0      0      0      0
+  smlal            34      0      0      0      0
+  smlal2           34      0      0      0      0
+  smlsl            34      0      0      0      0
+  smlsl2           34      0      0      0      0
+  smull            32      0      0      0      0
+  smull2           32      0      0      0      0
+  sqabs            48      0      0      0      0
+  sqadd            64      0      0      0      0
+  sqdmlal          96      0      0      0      0
+  sqdmlal2         32      0      0      0      0
+  sqdmlsl          96      0      0      0      0
+  sqdmlsl2         32      0      0      0      0
+  sqdmulh         128      0      0      0      0
+  sqdmull          96      0      0      0      0
+  sqdmull2         32      0      0      0      0
+  sqneg            64      0      0      0      0
+  sqrdmlah         96      0      0      0      0
+  sqrdmlsh         96      0      0      0      0
+  sqrdmulh        128      0      0      0      0
+  sqrshl           64      0      0      0      0
+  sqrshrn          48      0      0      0      0
+  sqrshrun         48      0      0      0      0
+  sqshl           128      0      0      0      0
+  sqshlu           64      0      0      0      0
+  sqshrn           48      0      0      0      0
+  sqshrun          48      0      0      0      0
+  sqsub            64      0      0      0      0
+  sqxtn            32      0      0      0      0
+  sqxtun           48      0      0      0      0
+  sri              16      0      0      0      0
+  srshl            16      0      0      0      0
+  srshr            16      0      0      0      0
+  srsra            16      0      0      0      0
+  sshl             16      0      0      0      0
+  sshr             16      0      0      0      0
+  ssra             16      0      0      0      0
+  st2             195     77      0      0      0
+  st3              41     23      0      0      0
+  st4             205     83      0      0      0
+  sub              16      0      0      0      0
+  suqadd           64      0      0      0      0
+  ucvtf            64      0      0      0      0
+  udot             32      0      0      0      0
+  umlal            32      0      0      0      0
+  umlal2           32      0      0      0      0
+  umlsl            32      0      0      0      0
+  umlsl2           32      0      0      0      0
+  umull            32      0      0      0      0
+  umull2           32      0      0      0      0
+  uqadd            64      0      0      0      0
+  uqrshl           64      0      0      0      0
+  uqrshrn          48      0      0      0      0
+  uqshl           128      0      0      0      0
+  uqshrn           48      0      0      0      0
+  uqsub            64      0      0      0      0
+  uqxtn            48      0      0      0      0
+  urshl            16      0      0      0      0
+  urshr            16      0      0      0      0
+  ursra            16      0      0      0      0
+  ushl             16      0      0      0      0
+  ushr             16      0      0      0      0
+  usqadd           48      0      0      0      0
+  usra             16      0      0      0      0
+
+## sail vs qemu: both_fault 660, match 7340

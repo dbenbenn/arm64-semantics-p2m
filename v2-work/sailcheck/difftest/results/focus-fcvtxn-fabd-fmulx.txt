@@ -1,0 +1,30 @@
+# difftest run: ext=simdScalar cases=10000 seed=33 spec=simd backends=sail,qemu cpu=max
+
+## sail: match 10000
+(sail: 492 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fabd            954      0      0      0      0
+  fcvtxn          477      0      0      0      0
+  fcvtzs         1905      0      0      0      0
+  fcvtzu         1904      0      0      0      0
+  fmulx           952      0      0      0      0
+  scvtf          1904      0      0      0      0
+  ucvtf          1904      0      0      0      0
+
+## qemu: match 10000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fabd            954      0      0      0      0
+  fcvtxn          477      0      0      0      0
+  fcvtzs         1905      0      0      0      0
+  fcvtzu         1904      0      0      0      0
+  fmulx           952      0      0      0      0
+  scvtf          1904      0      0      0      0
+  ucvtf          1904      0      0      0      0
+
+## sail vs qemu: match 10000

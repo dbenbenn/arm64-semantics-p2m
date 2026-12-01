@@ -1,0 +1,213 @@
+{
+ "ext": "simdElem",
+ "n": 20000,
+ "seed": 23,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "sqdmull": {
+     "match": 700
+    },
+    "fmul": {
+     "match": 1408
+    },
+    "sqrdmlsh": {
+     "match": 1050
+    },
+    "sqdmlsl2": {
+     "match": 350
+    },
+    "sqrdmulh": {
+     "match": 1050
+    },
+    "fmulx": {
+     "match": 1408
+    },
+    "sqrdmlah": {
+     "match": 1050
+    },
+    "umlal": {
+     "match": 350
+    },
+    "sdot": {
+     "match": 352
+    },
+    "umlal2": {
+     "match": 350
+    },
+    "sqdmulh": {
+     "match": 1050
+    },
+    "mls": {
+     "match": 704
+    },
+    "fmla": {
+     "match": 1408
+    },
+    "smull2": {
+     "match": 350
+    },
+    "umull": {
+     "match": 350
+    },
+    "sqdmull2": {
+     "match": 350
+    },
+    "udot": {
+     "match": 350
+    },
+    "smlsl": {
+     "match": 350
+    },
+    "sqdmlal": {
+     "match": 700
+    },
+    "umlsl2": {
+     "match": 350
+    },
+    "umull2": {
+     "match": 350
+    },
+    "smlsl2": {
+     "match": 350
+    },
+    "sqdmlal2": {
+     "match": 350
+    },
+    "mla": {
+     "match": 704
+    },
+    "smlal": {
+     "match": 352
+    },
+    "smlal2": {
+     "match": 352
+    },
+    "fmls": {
+     "match": 1408
+    },
+    "smull": {
+     "match": 350
+    },
+    "sqdmlsl": {
+     "match": 700
+    },
+    "mul": {
+     "match": 704
+    },
+    "umlsl": {
+     "match": 350
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "sqdmull": {
+     "match": 700
+    },
+    "fmul": {
+     "match": 1408
+    },
+    "sqrdmlsh": {
+     "match": 1050
+    },
+    "sqdmlsl2": {
+     "match": 350
+    },
+    "sqrdmulh": {
+     "match": 1050
+    },
+    "fmulx": {
+     "match": 1408
+    },
+    "sqrdmlah": {
+     "match": 1050
+    },
+    "umlal": {
+     "match": 350
+    },
+    "sdot": {
+     "match": 352
+    },
+    "umlal2": {
+     "match": 350
+    },
+    "sqdmulh": {
+     "match": 1050
+    },
+    "mls": {
+     "match": 704
+    },
+    "fmla": {
+     "match": 1408
+    },
+    "smull2": {
+     "match": 350
+    },
+    "umull": {
+     "match": 350
+    },
+    "sqdmull2": {
+     "match": 350
+    },
+    "udot": {
+     "match": 350
+    },
+    "smlsl": {
+     "match": 350
+    },
+    "sqdmlal": {
+     "match": 700
+    },
+    "umlsl2": {
+     "match": 350
+    },
+    "umull2": {
+     "match": 350
+    },
+    "smlsl2": {
+     "match": 350
+    },
+    "sqdmlal2": {
+     "match": 350
+    },
+    "mla": {
+     "match": 704
+    },
+    "smlal": {
+     "match": 352
+    },
+    "smlal2": {
+     "match": 352
+    },
+    "fmls": {
+     "match": 1408
+    },
+    "smull": {
+     "match": 350
+    },
+    "sqdmlsl": {
+     "match": 700
+    },
+    "mul": {
+     "match": 704
+    },
+    "umlsl": {
+     "match": 350
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 20000
+ }
+}

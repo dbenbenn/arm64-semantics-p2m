@@ -1,0 +1,2 @@
+SM4E S-box sweep (1024 cases, all 256 entries x 4 byte positions, with and without Rd = Rn) vs sail: {'match': 1024}
+SM4E S-box sweep (1024 cases, all 256 entries x 4 byte positions, with and without Rd = Rn) vs qemu: {'match': 1024}

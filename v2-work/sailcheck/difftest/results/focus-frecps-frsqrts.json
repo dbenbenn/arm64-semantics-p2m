@@ -1,0 +1,39 @@
+{
+ "ext": "simdScalar",
+ "n": 10000,
+ "seed": 32,
+ "cpu": "max",
+ "backends": {
+  "sail": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "frsqrts": {
+     "match": 5000
+    },
+    "frecps": {
+     "match": 5000
+    }
+   },
+   "clamps": 0
+  },
+  "qemu": {
+   "kinds": {
+    "match": 10000
+   },
+   "by_mnemonic": {
+    "frsqrts": {
+     "match": 5000
+    },
+    "frecps": {
+     "match": 5000
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "emu_agreement": {
+  "match": 10000
+ }
+}

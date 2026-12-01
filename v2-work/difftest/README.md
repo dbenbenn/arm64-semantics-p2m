@@ -48,6 +48,11 @@ FP lane width and mostly special values; `--backends qemu,unicorn` (either or bo
 qemu CPU model (other than `max`, v2 then runs on a `Cpu` with that model's AT_HWCAP bits, so
 feature gating is compared word by word); `--reduce K` reduces at most K examples per backend; `--seed`.
 
+## Against Arm's specification
+
+`../sailcheck` adds a third oracle, Sail-ARM (Arm's ASL, Armv9.4) executed by Isla, as a `sail` backend
+of a copy of this harness; see its RESULTS.md and `tools/setup.sh`.
+
 ## On a real device
 
 `--backends device` runs the same static runner natively on an AArch64 Linux or Android device over

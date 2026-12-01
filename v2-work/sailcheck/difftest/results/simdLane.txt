@@ -1,0 +1,55 @@
+# difftest run: ext=simdLane cases=4000 seed=24 spec=simd backends=sail,qemu cpu=max
+
+## sail: both_fault 934, match 3066
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld4r             exc:permission_fault                                         exc:24:7                  153
+  ld3r             exc:permission_fault                                         exc:24:7                  128
+  ld2r             exc:permission_fault                                         exc:24:7                  120
+  ld2              exc:permission_fault                                         exc:24:7                   96
+  st4              exc:permission_fault                                         exc:24:47                  89
+  ld4              exc:permission_fault                                         exc:24:7                   82
+  st2              exc:permission_fault                                         exc:24:47                  77
+  ld3              exc:permission_fault                                         exc:24:7                   73
+  st4              exc:permission_fault                                         exc:24:4f                  46
+  st2              exc:permission_fault                                         exc:24:4f                  36
+  st3              exc:permission_fault                                         exc:24:47                  25
+  st3              exc:permission_fault                                         exc:24:4f                   9
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ld2             304     96      0      0      0
+  ld2r            480    120      0      0      0
+  ld3             267     73      0      0      0
+  ld3r            492    128      0      0      0
+  ld4             318     82      0      0      0
+  ld4r            547    153      0      0      0
+  st2             276    113      0      0      0
+  st3              99     34      0      0      0
+  st4             283    135      0      0      0
+
+## qemu: both_fault 934, match 3066
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld4r             exc:permission_fault                                         SIGSEGV                   153
+  st4              exc:permission_fault                                         SIGSEGV                   135
+  ld3r             exc:permission_fault                                         SIGSEGV                   128
+  ld2r             exc:permission_fault                                         SIGSEGV                   120
+  st2              exc:permission_fault                                         SIGSEGV                   113
+  ld2              exc:permission_fault                                         SIGSEGV                    96
+  ld4              exc:permission_fault                                         SIGSEGV                    82
+  ld3              exc:permission_fault                                         SIGSEGV                    73
+  st3              exc:permission_fault                                         SIGSEGV                    34
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ld2             304     96      0      0      0
+  ld2r            480    120      0      0      0
+  ld3             267     73      0      0      0
+  ld3r            492    128      0      0      0
+  ld4             318     82      0      0      0
+  ld4r            547    153      0      0      0
+  st2             276    113      0      0      0
+  st3              99     34      0      0      0
+  st4             283    135      0      0      0
+
+## sail vs qemu: both_fault 934, match 3066

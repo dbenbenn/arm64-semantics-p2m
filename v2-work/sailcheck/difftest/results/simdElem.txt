@@ -1,0 +1,78 @@
+# difftest run: ext=simdElem cases=20000 seed=23 spec=simd backends=sail,qemu cpu=max
+
+## sail: match 20000
+(sail: 0 case(s) used an integer beyond +-2^126, represented mod 2^125 with its sign; see runner)
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fmla           1408      0      0      0      0
+  fmls           1408      0      0      0      0
+  fmul           1408      0      0      0      0
+  fmulx          1408      0      0      0      0
+  mla             704      0      0      0      0
+  mls             704      0      0      0      0
+  mul             704      0      0      0      0
+  sdot            352      0      0      0      0
+  smlal           352      0      0      0      0
+  smlal2          352      0      0      0      0
+  smlsl           350      0      0      0      0
+  smlsl2          350      0      0      0      0
+  smull           350      0      0      0      0
+  smull2          350      0      0      0      0
+  sqdmlal         700      0      0      0      0
+  sqdmlal2        350      0      0      0      0
+  sqdmlsl         700      0      0      0      0
+  sqdmlsl2        350      0      0      0      0
+  sqdmulh        1050      0      0      0      0
+  sqdmull         700      0      0      0      0
+  sqdmull2        350      0      0      0      0
+  sqrdmlah       1050      0      0      0      0
+  sqrdmlsh       1050      0      0      0      0
+  sqrdmulh       1050      0      0      0      0
+  udot            350      0      0      0      0
+  umlal           350      0      0      0      0
+  umlal2          350      0      0      0      0
+  umlsl           350      0      0      0      0
+  umlsl2          350      0      0      0      0
+  umull           350      0      0      0      0
+  umull2          350      0      0      0      0
+
+## qemu: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fmla           1408      0      0      0      0
+  fmls           1408      0      0      0      0
+  fmul           1408      0      0      0      0
+  fmulx          1408      0      0      0      0
+  mla             704      0      0      0      0
+  mls             704      0      0      0      0
+  mul             704      0      0      0      0
+  sdot            352      0      0      0      0
+  smlal           352      0      0      0      0
+  smlal2          352      0      0      0      0
+  smlsl           350      0      0      0      0
+  smlsl2          350      0      0      0      0
+  smull           350      0      0      0      0
+  smull2          350      0      0      0      0
+  sqdmlal         700      0      0      0      0
+  sqdmlal2        350      0      0      0      0
+  sqdmlsl         700      0      0      0      0
+  sqdmlsl2        350      0      0      0      0
+  sqdmulh        1050      0      0      0      0
+  sqdmull         700      0      0      0      0
+  sqdmull2        350      0      0      0      0
+  sqrdmlah       1050      0      0      0      0
+  sqrdmlsh       1050      0      0      0      0
+  sqrdmulh       1050      0      0      0      0
+  udot            350      0      0      0      0
+  umlal           350      0      0      0      0
+  umlal2          350      0      0      0      0
+  umlsl           350      0      0      0      0
+  umlsl2          350      0      0      0      0
+  umull           350      0      0      0      0
+  umull2          350      0      0      0      0
+
+## sail vs qemu: match 20000

@@ -1,0 +1,118 @@
+diff --git a/isla-lib/Cargo.toml b/isla-lib/Cargo.toml
+index d0c3ceb..6874f9f 100644
+--- a/isla-lib/Cargo.toml
++++ b/isla-lib/Cargo.toml
+@@ -37,3 +37,4 @@ sha2 = "0.8.1"
+ petgraph = "0.5.0"
+ num-traits = "0.2"
+ num-bigint = "0.4"
++num-rational = "0.4"
+diff --git a/isla-lib/src/primop.rs b/isla-lib/src/primop.rs
+index c0432c4..63ec032 100644
+--- a/isla-lib/src/primop.rs
++++ b/isla-lib/src/primop.rs
+@@ -58,7 +58,10 @@ use crate::smt::smtlib::*;
+ use crate::smt::*;
+ use crate::source_loc::SourceLoc;
+ 
++use num_bigint::BigInt;
++
+ pub mod float;
++pub mod real;
+ pub mod memory;
+ 
+ pub type Unary<B> = fn(Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError>;
+@@ -439,9 +442,9 @@ fn emod_i128<V: Clone>(x: Box<Exp<V>>, y: Box<Exp<V>>) -> Exp<V> {
+     )
+ }
+ 
+-binary_primop_copy!(sub_int, "sub_int".to_string(), Val::I128, Val::I128, i128::wrapping_sub, Exp::Bvsub, smt_i128);
+-binary_primop_copy!(mult_int, "mult_int".to_string(), Val::I128, Val::I128, i128::wrapping_mul, Exp::Bvmul, smt_i128);
+-unary_primop_copy!(neg_int, "neg_int".to_string(), Val::I128, Val::I128, i128::wrapping_neg, Exp::Bvneg);
++binary_primop_copy!(sub_int_wrapping, "sub_int".to_string(), Val::I128, Val::I128, i128::wrapping_sub, Exp::Bvsub, smt_i128);
++binary_primop_copy!(mult_int_wrapping, "mult_int".to_string(), Val::I128, Val::I128, i128::wrapping_mul, Exp::Bvmul, smt_i128);
++unary_primop_copy!(neg_int_wrapping, "neg_int".to_string(), Val::I128, Val::I128, i128::wrapping_neg, Exp::Bvneg);
+ binary_primop_copy!(tdiv_int, "tdiv_int".to_string(), Val::I128, Val::I128, i128::wrapping_div, Exp::Bvsdiv, smt_i128);
+ binary_primop_copy!(
+     ediv_int,
+@@ -462,12 +465,44 @@ binary_primop_copy!(
+     emod_i128,
+     smt_i128
+ );
+-binary_primop_copy!(shl_int, "shl_int".to_string(), Val::I128, Val::I128, i128::shl, Exp::Bvshl, smt_i128);
+-binary_primop_copy!(shr_int, "shr_int".to_string(), Val::I128, Val::I128, i128::shr, Exp::Bvashr, smt_i128);
++binary_primop_copy!(shl_int_wrapping, "shl_int".to_string(), Val::I128, Val::I128, i128::shl, Exp::Bvshl, smt_i128);
++binary_primop_copy!(shr_int_wrapping, "shr_int".to_string(), Val::I128, Val::I128, i128::shr, Exp::Bvashr, smt_i128);
+ binary_primop_copy!(shl_mach_int, "shl_mach_int".to_string(), Val::I64, Val::I64, i64::shl, Exp::Bvshl, smt_i64);
+ binary_primop_copy!(shr_mach_int, "shr_mach_int".to_string(), Val::I64, Val::I64, i64::shr, Exp::Bvashr, smt_i64);
+ binary_primop_copy!(udiv_int, "udiv_int".to_string(), Val::I128, Val::I128, i128::wrapping_div, Exp::Bvudiv, smt_i128);
+ 
++// Exact concrete integer arithmetic (Sail ints are unbounded; Isla's are i128). See real.rs.
++fn sub_int<B: BV>(x: Val<B>, y: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
++    match (&x, &y) {
++        (Val::I128(a), Val::I128(b)) => Ok(real::exact_int(BigInt::from(*a) - BigInt::from(*b))),
++        _ => sub_int_wrapping(x, y, solver, info),
++    }
++}
++fn mult_int<B: BV>(x: Val<B>, y: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
++    match (&x, &y) {
++        (Val::I128(a), Val::I128(b)) => Ok(real::exact_int(BigInt::from(*a) * BigInt::from(*b))),
++        _ => mult_int_wrapping(x, y, solver, info),
++    }
++}
++fn shl_int<B: BV>(x: Val<B>, y: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
++    match (&x, &y) {
++        (Val::I128(a), Val::I128(b)) => Ok(real::exact_shl(BigInt::from(*a), *b)),
++        _ => shl_int_wrapping(x, y, solver, info),
++    }
++}
++fn shr_int<B: BV>(x: Val<B>, y: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
++    match (&x, &y) {
++        (Val::I128(a), Val::I128(b)) => Ok(real::exact_shl(BigInt::from(*a), -*b)),
++        _ => shr_int_wrapping(x, y, solver, info),
++    }
++}
++fn neg_int<B: BV>(x: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
++    match &x {
++        Val::I128(a) => Ok(real::exact_int(-BigInt::from(*a))),
++        _ => neg_int_wrapping(x, solver, info),
++    }
++}
++
+ pub(crate) fn add_int<B: BV>(
+     x: Val<B>,
+     y: Val<B>,
+@@ -492,7 +527,7 @@ pub(crate) fn add_int<B: BV>(
+                 Ok(Val::Symbolic(y))
+             }
+         }
+-        (Val::I128(x), Val::I128(y)) => Ok(Val::I128(i128::wrapping_add(x, y))),
++        (Val::I128(x), Val::I128(y)) => Ok(real::exact_int(BigInt::from(x) + BigInt::from(y))),
+         (x, y) => Err(ExecError::Type(format!("add_int {:?} {:?}", &x, &y), info)),
+     }
+ }
+@@ -528,7 +563,7 @@ fn min_int<B: BV>(x: Val<B>, y: Val<B>, solver: &mut Solver<B>, info: SourceLoc)
+ 
+ fn pow2<B: BV>(x: Val<B>, solver: &mut Solver<B>, info: SourceLoc) -> Result<Val<B>, ExecError> {
+     match x {
+-        Val::I128(x) => Ok(Val::I128(1 << x)),
++        Val::I128(x) => Ok(real::exact_shl(BigInt::from(1), x)),
+         Val::Symbolic(x) => solver.define_const(Exp::Bvshl(Box::new(smt_i128(1)), Box::new(Exp::Var(x))), info).into(),
+         _ => Err(ExecError::Type(format!("pow2 {:?}", &x), info)),
+     }
+@@ -1902,6 +1937,7 @@ pub fn eq_anything<B: BV>(
+         (Val::Bool(lhs), Val::Bool(rhs)) => Ok(Val::Bool(lhs == rhs)),
+         (Val::I128(lhs), Val::I128(rhs)) => Ok(Val::Bool(lhs == rhs)),
+         (Val::I64(lhs), Val::I64(rhs)) => Ok(Val::Bool(lhs == rhs)),
++        (Val::String(lhs), Val::String(rhs)) => Ok(Val::Bool(lhs == rhs)),
+         (Val::Struct(lhs), Val::Struct(rhs)) => {
+             let mut vars = vec![];
+             for (k, lhs_v) in lhs {
+@@ -2715,6 +2751,7 @@ pub fn variadic_primops<B: BV>() -> HashMap<String, Variadic<B>> {
+     primops.insert("undefined_real".to_string(), unimplemented as Variadic<B>);
+     primops.extend(float::variadic_primops());
+     primops.extend(memory::variadic_primops());
++    primops.extend(real::variadic_primops());
+     primops
+ }
+ 
