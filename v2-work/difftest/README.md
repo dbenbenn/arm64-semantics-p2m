@@ -48,6 +48,17 @@ FP lane width and mostly special values; `--backends qemu,unicorn` (either or bo
 qemu CPU model (other than `max`, v2 then runs on a `Cpu` with that model's AT_HWCAP bits, so
 feature gating is compared word by word); `--reduce K` reduces at most K examples per backend; `--seed`.
 
+## On a real device
+
+`--backends device` runs the same static runner natively on an AArch64 Linux or Android device over
+adb (`adb push` to `/data/local/tmp`, then `adb shell -T`). v2 is gated with the device's own
+`AT_HWCAP`/`AT_HWCAP2` (read by `runner --hwcap` on the device), so SIGILLs are compared too.
+`ADB_SERIAL` picks the device and `ADB` overrides the adb binary.
+
+```
+ADB_SERIAL=100.x.y.z:PORT python3 difftest.py run --ext isa --space simd -n 20000 --backends device --out results/device-isa.txt
+```
+
 ## Cases
 
 Random state, with edge values: X registers are a pointer into the memory window (35%), an integer

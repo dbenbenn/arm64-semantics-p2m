@@ -337,6 +337,35 @@ class QemuBackend:
         return [Result.parse(l) for l in self.pipe.run([c.line() for c in cases])]
 
 
+class DeviceBackend:
+    """The same runner, natively on a real AArch64 Linux/Android device over adb (ADB_SERIAL selects the
+    device; ADB overrides the adb binary). The runner is static, so it needs no libc on the device."""
+    name = 'device'
+    PATH = '/data/local/tmp/difftest-runner'
+
+    @staticmethod
+    def adb():
+        a = [os.environ.get('ADB', 'adb')]
+        return a + (['-s', os.environ['ADB_SERIAL']] if os.environ.get('ADB_SERIAL') else [])
+
+    @classmethod
+    def push(cls):
+        subprocess.run(cls.adb() + ['push', RUNNER, cls.PATH], check=True, capture_output=True)
+        subprocess.run(cls.adb() + ['shell', 'chmod', '755', cls.PATH], check=True)
+
+    @classmethod
+    def hwcap(cls):
+        h, h2 = subprocess.run(cls.adb() + ['shell', cls.PATH, '--hwcap'], capture_output=True,
+                               text=True, check=True).stdout.split()
+        return int(h, 16), int(h2, 16)
+
+    def __init__(self):
+        self.pipe = Pipe(self.adb() + ['shell', '-T', self.PATH])
+
+    def run(self, cases):
+        return [Result.parse(l) for l in self.pipe.run([c.line() for c in cases])]
+
+
 class UnicornBackend:
     name = 'unicorn'
 
@@ -615,6 +644,8 @@ def make_backends(names, cpu):
             bs.append(QemuBackend(cpu))
         elif n == 'unicorn':
             bs.append(UnicornBackend())
+        elif n == 'device':
+            bs.append(DeviceBackend())
         else:
             raise SystemExit('unknown backend ' + n)
     return bs
@@ -635,7 +666,12 @@ def cmd_run(args):
     print('%d cases (%d distinct words), generated in %.1fs' % (len(cases), len({c.word for c in cases}),
                                                                time.time() - t0), file=sys.stderr)
     hw = None
-    if args.cpu != 'max':
+    if 'device' in args.backends.split(','):
+        # a real CPU: push the runner, and gate v2 with the device's own AT_HWCAP bits
+        DeviceBackend.push()
+        hw = DeviceBackend.hwcap()
+        print('device: HWCAP %x HWCAP2 %x' % hw, file=sys.stderr)
+    elif args.cpu != 'max':
         # gate v2 like the emulated CPU: Lean runs on a Cpu with the model's AT_HWCAP bits
         h, h2 = subprocess.run([QEMU, '-cpu', args.cpu, RUNNER, '--hwcap'], capture_output=True,
                                text=True).stdout.split()
