@@ -1,0 +1,163 @@
+# difftest run: ext=isa cases=20000 seed=1 spec=simd backends=device cpu=device pac=os
+# 532 instruction forms, 129 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+
+## device: both_fault 3157, match 16843
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ld4r             exc:permission_fault                                         SIGSEGV                   302
+  ld3r             exc:permission_fault                                         SIGSEGV                   272
+  ld2r             exc:permission_fault                                         SIGSEGV                   236
+  sqrdmlsh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    222
+  st4              exc:permission_fault                                         SIGSEGV                   222
+  sqrdmlah         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    222
+  st2              exc:permission_fault                                         SIGSEGV                   215
+  ld3              exc:permission_fault                                         SIGSEGV                   174
+  ld2              exc:permission_fault                                         SIGSEGV                   139
+  ld4              exc:permission_fault                                         SIGSEGV                   131
+  fmul             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    114
+  fmls             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    114
+  fmulx            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    114
+  fmla             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    114
+  sdot             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     76
+  udot             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     74
+  st3              exc:permission_fault                                         SIGSEGV                    74
+  sm3tt1a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm4ekey          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3tt2b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3tt2a          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3tt1b          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3partw1        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3partw2        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm3ss1           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+  sm4e             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     38
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  abs              38      0      0      0      0
+  add              38      0      0      0      0
+  cmeq             76      0      0      0      0
+  cmge             76      0      0      0      0
+  cmgt             76      0      0      0      0
+  cmhi             38      0      0      0      0
+  cmhs             38      0      0      0      0
+  cmle             38      0      0      0      0
+  cmlt             38      0      0      0      0
+  cmtst            38      0      0      0      0
+  fabd             76      0      0      0      0
+  facge            76      0      0      0      0
+  facgt            76      0      0      0      0
+  faddp            76      0      0      0      0
+  fcmeq           152      0      0      0      0
+  fcmge           152      0      0      0      0
+  fcmgt           152      0      0      0      0
+  fcmle            76      0      0      0      0
+  fcmlt            76      0      0      0      0
+  fcvtas           76      0      0      0      0
+  fcvtau           76      0      0      0      0
+  fcvtms           76      0      0      0      0
+  fcvtmu           76      0      0      0      0
+  fcvtns           76      0      0      0      0
+  fcvtnu           76      0      0      0      0
+  fcvtps           76      0      0      0      0
+  fcvtpu           76      0      0      0      0
+  fcvtxn           38      0      0      0      0
+  fcvtzs          152      0      0      0      0
+  fcvtzu          152      0      0      0      0
+  fmaxnmp          76      0      0      0      0
+  fmaxp            76      0      0      0      0
+  fminnmp          76      0      0      0      0
+  fminp            76      0      0      0      0
+  fmla            190    114      0      0      0
+  fmls            190    114      0      0      0
+  fmul            190    114      0      0      0
+  fmulx           266    114      0      0      0
+  frecpe           76      0      0      0      0
+  frecps           76      0      0      0      0
+  frecpx           76      0      0      0      0
+  frsqrte          76      0      0      0      0
+  frsqrts          76      0      0      0      0
+  ld2             621    139      0      0      0
+  ld2r            942    236      0      0      0
+  ld3             738    174      0      0      0
+  ld3r           1020    272      0      0      0
+  ld4             553    131      0      0      0
+  ld4r           1028    302      0      0      0
+  mla             152      0      0      0      0
+  mls             152      0      0      0      0
+  mul             152      0      0      0      0
+  neg              38      0      0      0      0
+  scvtf           152      0      0      0      0
+  sdot              0     76      0      0      0
+  shl              38      0      0      0      0
+  sli              38      0      0      0      0
+  sm3partw1         0     38      0      0      0
+  sm3partw2         0     38      0      0      0
+  sm3ss1            0     38      0      0      0
+  sm3tt1a           0     38      0      0      0
+  sm3tt1b           0     38      0      0      0
+  sm3tt2a           0     38      0      0      0
+  sm3tt2b           0     38      0      0      0
+  sm4e              0     38      0      0      0
+  sm4ekey           0     38      0      0      0
+  smlal            76      0      0      0      0
+  smlal2           76      0      0      0      0
+  smlsl            76      0      0      0      0
+  smlsl2           76      0      0      0      0
+  smull            76      0      0      0      0
+  smull2           74      0      0      0      0
+  sqabs           111      0      0      0      0
+  sqadd           148      0      0      0      0
+  sqdmlal         222      0      0      0      0
+  sqdmlal2         74      0      0      0      0
+  sqdmlsl         222      0      0      0      0
+  sqdmlsl2         74      0      0      0      0
+  sqdmulh         296      0      0      0      0
+  sqdmull         222      0      0      0      0
+  sqdmull2         74      0      0      0      0
+  sqneg           148      0      0      0      0
+  sqrdmlah          0    222      0      0      0
+  sqrdmlsh          0    222      0      0      0
+  sqrdmulh        296      0      0      0      0
+  sqrshl          148      0      0      0      0
+  sqrshrn         111      0      0      0      0
+  sqrshrun        111      0      0      0      0
+  sqshl           296      0      0      0      0
+  sqshlu          148      0      0      0      0
+  sqshrn          111      0      0      0      0
+  sqshrun         111      0      0      0      0
+  sqsub           148      0      0      0      0
+  sqxtn           111      0      0      0      0
+  sqxtun          111      0      0      0      0
+  sri              37      0      0      0      0
+  srshl            37      0      0      0      0
+  srshr            37      0      0      0      0
+  srsra            37      0      0      0      0
+  sshl             37      0      0      0      0
+  sshr             37      0      0      0      0
+  ssra             37      0      0      0      0
+  st2             488    215      0      0      0
+  st3             185     74      0      0      0
+  st4             481    222      0      0      0
+  sub              37      0      0      0      0
+  suqadd          148      0      0      0      0
+  ucvtf           111      0      0      0      0
+  udot              0     74      0      0      0
+  umlal            74      0      0      0      0
+  umlal2           74      0      0      0      0
+  umlsl            74      0      0      0      0
+  umlsl2           74      0      0      0      0
+  umull            74      0      0      0      0
+  umull2           74      0      0      0      0
+  uqadd           148      0      0      0      0
+  uqrshl          148      0      0      0      0
+  uqrshrn         111      0      0      0      0
+  uqshl           296      0      0      0      0
+  uqshrn          111      0      0      0      0
+  uqsub           148      0      0      0      0
+  uqxtn           111      0      0      0      0
+  urshl            37      0      0      0      0
+  urshr            37      0      0      0      0
+  ursra            37      0      0      0      0
+  ushl             37      0      0      0      0
+  ushr             37      0      0      0      0
+  usqadd          148      0      0      0      0
+  usra             37      0      0      0      0

@@ -1,0 +1,498 @@
+# difftest run: ext=empty cases=40000 seed=104 spec=base-ldst backends=device cpu=device pac=off
+# 1945 instruction forms, 225 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+# PC: 39417 cases at the default 4b5c3d2800, 583 elsewhere
+
+## device: both_fault 25073, lean_faults 67, match 14860
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  ldr              exc:permission_fault                                         SIGSEGV                  1613
+  str              exc:permission_fault                                         SIGSEGV                  1554
+  ldrsh            exc:permission_fault                                         SIGSEGV                   544
+  stp              exc:permission_fault                                         SIGSEGV                   371
+  ldrsb            exc:permission_fault                                         SIGSEGV                   341
+  ldrsw            exc:permission_fault                                         SIGSEGV                   288
+  strh             exc:permission_fault                                         SIGSEGV                   285
+  ldp              exc:permission_fault                                         SIGSEGV                   273
+  ldeora           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    252
+  ldsminal         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    252
+  ldrh             exc:permission_fault                                         SIGSEGV                   238
+  ldsmaxa          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldumaxal         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldumaxa          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldapursb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldaddal          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldsmina          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldapursh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  ldsmaxal         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    231
+  stlur            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    220
+  swpl             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    220
+  lduminal         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    210
+  ldapur           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    210
+  ldsetal          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    210
+  swp              exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    200
+  ldclra           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    189
+  ldumina          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    189
+  ldadda           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    189
+  ldseta           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    189
+  ldclral          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    189
+  swpal            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    180
+  strb             exc:permission_fault                                         SIGSEGV                   179
+  ldeoral          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    168
+  swpa             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    160
+  stnp             exc:permission_fault                                         SIGSEGV                   153
+  ldapurb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  lduminl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  ldsminah         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  ldaddab          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  ldaddalh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    147
+  swplb            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    140
+  stur             exc:permission_fault                                         SIGSEGV                   135
+  ldadd            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldumaxah         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  lduminalb        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsmin           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsminab         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsmaxl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldclrl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldeoralh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsminalh        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldumin           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldeorl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsminalb        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsetah          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsmax           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsetl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldset            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldsminl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldeor            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldapurh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldrb             exc:permission_fault                                         SIGSEGV                   126
+  ldeoralb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldclr            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldaddl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldclralb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldclrab          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  lduminah         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldumaxl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    126
+  ldnp             exc:permission_fault                                         SIGSEGV                   124
+  stsetl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    120
+  swplh            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    120
+  ldsmaxab         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldsetalb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  lduminab         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldeorah          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldsmaxalh        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  caspl            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldumax           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldumaxab         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldapursw         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldsmaxah         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldumaxalh        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldclralh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  ldclrah          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  lduminalh        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    105
+  stumax           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stsminl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stlurb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stumin           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  swph             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stsmin           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stlurh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  swpalh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stclr            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  swpalb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  swpah            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  stsmax           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  swpab            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    100
+  casl             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldaddlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsetlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldaddalb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  cas              exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldumaxalb        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsetab          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldeorab          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsetalh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsmaxlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsmaxlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsminlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldsmaxalb        exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  casp             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldaddah          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     84
+  ldpsw            exc:permission_fault                                         SIGSEGV                    82
+  stumaxl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  stsmaxl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  stadd            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  steorl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  steor            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  stlxp            exc:alignment_fault                                          SIGBUS                     79
+  ldur             exc:permission_fault                                         SIGSEGV                    75
+  stxp             exc:alignment_fault                                          SIGBUS                     72
+  stlxp            exc:permission_fault                                         SIGSEGV                    67
+  ldsetb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  lduminh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsmaxb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsminh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldseth           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsminb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  caspal           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsminlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  casalh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldclrh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldapr            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldeorlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldumaxlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldclrlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsetlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldaddh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldumaxh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  casah            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldaddb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldumaxlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  lduminlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldaddlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  lduminlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldsmaxh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldeorb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  casa             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldeorh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldclrlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  casal            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  ldclrb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     63
+  stsetlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stumaxh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stuminlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stclrl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stumaxlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stsminb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stset            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  staddlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stsminlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  swpb             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stsminlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  steorh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  staddl           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stsmaxlb         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     60
+  stxp             exc:permission_fault                                         SIGSEGV                    53
+  casb             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  cash             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  caslh            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  lduminb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  ldeorlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  ldaprh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  caslb            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  ldumaxb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  casalb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  caspa            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     42
+  stclrlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stuminb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsmaxb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  staddh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stuminh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stuminlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stuminl          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsetlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  steorb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsmaxh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stclrh           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsminh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsetb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stclrb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stclrlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stseth           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stsmaxlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stumaxb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  stumaxlh         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  ldursb           exc:permission_fault                                         SIGSEGV                    38
+  sturb            exc:permission_fault                                         SIGSEGV                    37
+  ldxp             exc:alignment_fault                                          SIGBUS                     34
+  ldursh           exc:permission_fault                                         SIGSEGV                    33
+  ldaxp            exc:alignment_fault                                          SIGBUS                     33
+  stlxr            exc:alignment_fault                                          SIGBUS                     32
+  stxrb            exc:permission_fault                                         SIGSEGV                    29
+  ldxp             exc:permission_fault                                         SIGSEGV                    26
+  stxr             exc:alignment_fault                                          SIGBUS                     24
+  stlxrb           exc:permission_fault                                         SIGSEGV                    23
+  ldurb            exc:permission_fault                                         SIGSEGV                    22
+  ldaprb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     21
+  stxr             exc:permission_fault                                         SIGSEGV                    21
+  casab            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     21
+  staddb           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  steorlh          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  staddlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  steorlb          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     20
+  sturh            exc:permission_fault                                         SIGSEGV                    19
+  ldurh            exc:permission_fault                                         SIGSEGV                    17
+  stlxr            exc:permission_fault                                         SIGSEGV                    17
+  ldursw           exc:permission_fault                                         SIGSEGV                    14
+  stlxrh           exc:permission_fault                                         SIGSEGV                    11
+  ldxr             exc:alignment_fault                                          SIGBUS                      8
+  ldarb            exc:permission_fault                                         SIGSEGV                     8
+  stlxrh           exc:alignment_fault                                          SIGBUS                      7
+  ldaxr            exc:alignment_fault                                          SIGBUS                      7
+  ldaxp            exc:permission_fault                                         SIGSEGV                     7
+  ldarh            exc:alignment_fault                                          SIGBUS                      6
+  stxrh            exc:alignment_fault                                          SIGBUS                      5
+  ldxrh            exc:alignment_fault                                          SIGBUS                      4
+  ldxrh            exc:permission_fault                                         SIGSEGV                     3
+  ldxr             exc:permission_fault                                         SIGSEGV                     3
+  ldaxr            exc:permission_fault                                         SIGSEGV                     2
+  stxrh            exc:permission_fault                                         SIGSEGV                     2
+  ldarh            exc:permission_fault                                         SIGSEGV                     1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  cas               0     84      0      0      0
+  casa              0     63      0      0      0
+  casab             0     21      0      0      0
+  casah             0     63      0      0      0
+  casal             0     63      0      0      0
+  casalb            0     42      0      0      0
+  casalh            0     63      0      0      0
+  casb              0     42      0      0      0
+  cash              0     42      0      0      0
+  casl              0     84      0      0      0
+  caslb             0     42      0      0      0
+  caslh             0     42      0      0      0
+  casp              0     84      0      0      0
+  caspa             0     42      0      0      0
+  caspal            0     63      0      0      0
+  caspl             0    105      0      0      0
+  ldadd             0    126      0      0      0
+  ldadda            0    189      0      0      0
+  ldaddab           0    147      0      0      0
+  ldaddah           0     84      0      0      0
+  ldaddal           0    231      0      0      0
+  ldaddalb          0     84      0      0      0
+  ldaddalh          0    147      0      0      0
+  ldaddb            0     63      0      0      0
+  ldaddh            0     63      0      0      0
+  ldaddl            0    126      0      0      0
+  ldaddlb           0     63      0      0      0
+  ldaddlh           0     84      0      0      0
+  ldapr             0     63      0      0      0
+  ldaprb            0     21      0      0      0
+  ldaprh            0     42      0      0      0
+  ldapur            0    210      0      0      0
+  ldapurb           0    147      0      0      0
+  ldapurh           0    126      0      0      0
+  ldapursb          0    231      0      0      0
+  ldapursh          0    231      0      0      0
+  ldapursw          0    105      0      0      0
+  ldarb            13      8      0      0      0
+  ldarh            14      7      0      0      0
+  ldaxp            43     40      1      0      0
+  ldaxr            12      9      0      0      0
+  ldclr             0    126      0      0      0
+  ldclra            0    189      0      0      0
+  ldclrab           0    126      0      0      0
+  ldclrah           0    105      0      0      0
+  ldclral           0    189      0      0      0
+  ldclralb          0    126      0      0      0
+  ldclralh          0    105      0      0      0
+  ldclrb            0     63      0      0      0
+  ldclrh            0     63      0      0      0
+  ldclrl            0    126      0      0      0
+  ldclrlb           0     63      0      0      0
+  ldclrlh           0     63      0      0      0
+  ldeor             0    126      0      0      0
+  ldeora            0    252      0      0      0
+  ldeorab           0     84      0      0      0
+  ldeorah           0    105      0      0      0
+  ldeoral           0    168      0      0      0
+  ldeoralb          0    126      0      0      0
+  ldeoralh          0    126      0      0      0
+  ldeorb            0     63      0      0      0
+  ldeorh            0     63      0      0      0
+  ldeorl            0    126      0      0      0
+  ldeorlb           0     42      0      0      0
+  ldeorlh           0     63      0      0      0
+  ldnp            441    124      2      0      0
+  ldp             943    273      2      0      0
+  ldpsw           274     82      1      0      0
+  ldr            1925   1613     11      0      0
+  ldrb            250    126      2      0      0
+  ldrh            244    238      1      0      0
+  ldrsb           618    341      7      0      0
+  ldrsh           750    544      8      0      0
+  ldrsw           340    288      2      0      0
+  ldset             0    126      0      0      0
+  ldseta            0    189      0      0      0
+  ldsetab           0     84      0      0      0
+  ldsetah           0    126      0      0      0
+  ldsetal           0    210      0      0      0
+  ldsetalb          0    105      0      0      0
+  ldsetalh          0     84      0      0      0
+  ldsetb            0     63      0      0      0
+  ldseth            0     63      0      0      0
+  ldsetl            0    126      0      0      0
+  ldsetlb           0     63      0      0      0
+  ldsetlh           0     84      0      0      0
+  ldsmax            0    126      0      0      0
+  ldsmaxa           0    231      0      0      0
+  ldsmaxab          0    105      0      0      0
+  ldsmaxah          0    105      0      0      0
+  ldsmaxal          0    231      0      0      0
+  ldsmaxalb         0     84      0      0      0
+  ldsmaxalh         0    105      0      0      0
+  ldsmaxb           0     63      0      0      0
+  ldsmaxh           0     63      0      0      0
+  ldsmaxl           0    126      0      0      0
+  ldsmaxlb          0     84      0      0      0
+  ldsmaxlh          0     84      0      0      0
+  ldsmin            0    126      0      0      0
+  ldsmina           0    231      0      0      0
+  ldsminab          0    126      0      0      0
+  ldsminah          0    147      0      0      0
+  ldsminal          0    252      0      0      0
+  ldsminalb         0    126      0      0      0
+  ldsminalh         0    126      0      0      0
+  ldsminb           0     63      0      0      0
+  ldsminh           0     63      0      0      0
+  ldsminl           0    126      0      0      0
+  ldsminlb          0     84      0      0      0
+  ldsminlh          0     63      0      0      0
+  ldumax            0    105      0      0      0
+  ldumaxa           0    231      0      0      0
+  ldumaxab          0    105      0      0      0
+  ldumaxah          0    126      0      0      0
+  ldumaxal          0    231      0      0      0
+  ldumaxalb         0     84      0      0      0
+  ldumaxalh         0    105      0      0      0
+  ldumaxb           0     42      0      0      0
+  ldumaxh           0     63      0      0      0
+  ldumaxl           0    126      0      0      0
+  ldumaxlb          0     63      0      0      0
+  ldumaxlh          0     63      0      0      0
+  ldumin            0    126      0      0      0
+  ldumina           0    189      0      0      0
+  lduminab          0    105      0      0      0
+  lduminah          0    126      0      0      0
+  lduminal          0    210      0      0      0
+  lduminalb         0    126      0      0      0
+  lduminalh         0    105      0      0      0
+  lduminb           0     42      0      0      0
+  lduminh           0     63      0      0      0
+  lduminl           0    147      0      0      0
+  lduminlb          0     63      0      0      0
+  lduminlh          0     63      0      0      0
+  ldur            278     75      2      0      0
+  ldurb            57     22      1      0      0
+  ldurh            63     17      0      0      0
+  ldursb          101     38      1      0      0
+  ldursh          107     33      0      0      0
+  ldursw           85     14      1      0      0
+  ldxp             60     60      0      0      0
+  ldxr              9     11      0      0      0
+  ldxrh            13      7      0      0      0
+  prfm           3400      0      0      0      0
+  prfum           720      0      0      0      0
+  rprfm            80      0      0      0      0
+  stadd             0     80      0      0      0
+  staddb            0     20      0      0      0
+  staddh            0     40      0      0      0
+  staddl            0     60      0      0      0
+  staddlb           0     20      0      0      0
+  staddlh           0     60      0      0      0
+  stclr             0    100      0      0      0
+  stclrb            0     40      0      0      0
+  stclrh            0     40      0      0      0
+  stclrl            0     60      0      0      0
+  stclrlb           0     40      0      0      0
+  stclrlh           0     40      0      0      0
+  steor             0     80      0      0      0
+  steorb            0     40      0      0      0
+  steorh            0     60      0      0      0
+  steorl            0     80      0      0      0
+  steorlb           0     20      0      0      0
+  steorlh           0     20      0      0      0
+  stlur             0    220      0      0      0
+  stlurb            0    100      0      0      0
+  stlurh            0    100      0      0      0
+  stlxp           134    146      0      0      0
+  stlxr            71     49      0      0      0
+  stlxrb           37     23      0      0      0
+  stlxrh           22     18      0      0      0
+  stnp            387    153      0      0      0
+  stp             906    371      3      0      0
+  str            1353   1554     13      0      0
+  strb            178    179      3      0      0
+  strh            289    285      6      0      0
+  stset             0     60      0      0      0
+  stsetb            0     40      0      0      0
+  stseth            0     40      0      0      0
+  stsetl            0    120      0      0      0
+  stsetlb           0     60      0      0      0
+  stsetlh           0     40      0      0      0
+  stsmax            0    100      0      0      0
+  stsmaxb           0     40      0      0      0
+  stsmaxh           0     40      0      0      0
+  stsmaxl           0     80      0      0      0
+  stsmaxlb          0     60      0      0      0
+  stsmaxlh          0     40      0      0      0
+  stsmin            0    100      0      0      0
+  stsminb           0     60      0      0      0
+  stsminh           0     40      0      0      0
+  stsminl           0    100      0      0      0
+  stsminlb          0     60      0      0      0
+  stsminlh          0     60      0      0      0
+  stumax            0    100      0      0      0
+  stumaxb           0     40      0      0      0
+  stumaxh           0     60      0      0      0
+  stumaxl           0     80      0      0      0
+  stumaxlb          0     60      0      0      0
+  stumaxlh          0     40      0      0      0
+  stumin            0    100      0      0      0
+  stuminb           0     40      0      0      0
+  stuminh           0     40      0      0      0
+  stuminl           0     40      0      0      0
+  stuminlb          0     60      0      0      0
+  stuminlh          0     40      0      0      0
+  stur            265    135      0      0      0
+  sturb            63     37      0      0      0
+  sturh            61     19      0      0      0
+  stxp            135    125      0      0      0
+  stxr             55     45      0      0      0
+  stxrb            51     29      0      0      0
+  stxrh            13      7      0      0      0
+  swp               0    200      0      0      0
+  swpa              0    160      0      0      0
+  swpab             0    100      0      0      0
+  swpah             0    100      0      0      0
+  swpal             0    180      0      0      0
+  swpalb            0    100      0      0      0
+  swpalh            0    100      0      0      0
+  swpb              0     60      0      0      0
+  swph              0    100      0      0      0
+  swpl              0    220      0      0      0
+  swplb             0    140      0      0      0
+  swplh             0    120      0      0      0
+
+lean faults by reason (v2 raises an Exception, device executes):
+      35  exc:permission_fault [tagged base]
+      32  exc:permission_fault [tagged address: base + offset register]
+
+lean faults, one example per mnemonic and reason:
+  ldaxp      887fc09f ldaxp wzr, w16, [x4]                     exc:permission_fault
+  ldnp       6c40524f ldnp d15, d20, [x18]                     exc:permission_fault
+  ldp        a9e57ec8 ldp x8, xzr, [x22, #-432]!               exc:permission_fault
+  ldpsw      68c12b49 ldpsw x9, x10, [x26], #8                 exc:permission_fault
+  ldr        b873e9c9 ldr w9, [x14, x19, sxtx]                 exc:permission_fault
+  ldr        bc7b79e3 ldr s3, [x15, x27, lsl #2]               exc:permission_fault
+  ldrb       386a6bea ldrb w10, [sp, x10]                      exc:permission_fault
+  ldrh       7865fbd8 ldrh w24, [x30, x5, sxtx #1]             exc:permission_fault
+  ldrsb      38ea6896 ldrsb w22, [x4, x10]                     exc:permission_fault
+  ldrsb      38dfdc1f ldrsb wzr, [x0, #-3]!                    exc:permission_fault
+  ldrsh      78be6bee ldrsh x14, [sp, x30]                     exc:permission_fault
+  ldrsh      78bc785f ldrsh xzr, [x2, x28, lsl #1]             exc:permission_fault
+  ldrsw      b8b8ea1f ldrsw xzr, [x16, x24, sxtx]              exc:permission_fault
+  ldur       7c5e43c3 ldur h3, [x30, #-28]                     exc:permission_fault
+  ldurb      384f60d9 ldurb w25, [x6, #246]                    exc:permission_fault
+  ldursb     38d5c27a ldursb w26, [x19, #-164]                 exc:permission_fault
+  ldursw     b88001fc ldursw x28, [x15]                        exc:permission_fault
+  stp        2913e400 stp w0, w25, [x0, #156]                  exc:permission_fault
+  str        f8216bef str x15, [sp, x1]                        exc:permission_fault
+  str        3c9ddeb5 str q21, [x21, #-35]!                    exc:permission_fault
+  strb       3822e97b strb w27, [x11, x2, sxtx]                exc:permission_fault
+  strb       3822cbc7 strb w7, [x30, w2, sxtw]                 exc:permission_fault
+  strh       7825683d strh w29, [x1, x5]                       exc:permission_fault
+  strh       780c5647 strh w7, [x18], #197                     exc:permission_fault

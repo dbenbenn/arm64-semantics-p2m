@@ -1,0 +1,117 @@
+# difftest run: ext=empty cases=20000 seed=105 spec=base-fp backends=device cpu=device pac=off
+# 496 instruction forms, 49 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+
+## device: both_fault 8134, lean_faults 121, match 11745
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  fccmp            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    656
+  fccmpe           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    656
+  fcsel            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    656
+  fcvtzs           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    480
+  scvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    480
+  ucvtf            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    440
+  fcvtzu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    440
+  fmov             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    360
+  fcvtmu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtau           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtnu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtpu           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtms           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtns           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtps           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fcvtas           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                    320
+  fjcvtzs          exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  frint64x         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  frint32z         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     80
+  fabs             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  fcmpe            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  fcmp             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  bfcvt            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  fadd             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     41
+  fsub             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frintx           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frintn           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frinti           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fnmadd           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fsqrt            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frintm           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmul             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmax             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frint32x         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frinta           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frintz           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmaxnm           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fdiv             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmin             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frint64z         exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmadd            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fnmul            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fminnm           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fnmsub           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fmsub            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  frintp           exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  fneg             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     40
+  ?(llvm: invalid) exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                     12
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fmovGprVec_                         SIGILL                     11
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpFixedConv_                        SIGILL                      8
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpDataProc3_                        SIGILL                      6
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpDataProc2_                        SIGILL                      2
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpCondCompare_                      SIGILL                      1
+  ?(llvm: invalid) exc:unsupported_FP/SIMD:_fpCompare_                          SIGILL                      1
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  ?                 0     41      0      0      0
+  bfcvt             0     41      0      0      0
+  fabs             82     41      0      0      0
+  fadd             82     41      0      0      0
+  fccmp          1312    656      0      0      0
+  fccmpe         1312    656      0      0      0
+  fcmp             82     41      0      0      0
+  fcmpe           123     41      0      0      0
+  fcsel          1312    656      0      0      0
+  fcvt             80      0    121      0      0
+  fcvtas          320    320      0      0      0
+  fcvtau          320    320      0      0      0
+  fcvtms          320    320      0      0      0
+  fcvtmu          320    320      0      0      0
+  fcvtns          320    320      0      0      0
+  fcvtnu          320    320      0      0      0
+  fcvtps          320    320      0      0      0
+  fcvtpu          320    320      0      0      0
+  fcvtzs          640    480      0      0      0
+  fcvtzu          640    440      0      0      0
+  fdiv             80     40      0      0      0
+  fjcvtzs           0     80      0      0      0
+  fmadd            80     40      0      0      0
+  fmax             80     40      0      0      0
+  fmaxnm           80     40      0      0      0
+  fmin             80     40      0      0      0
+  fminnm           80     40      0      0      0
+  fmov            640    360      0      0      0
+  fmsub            80     40      0      0      0
+  fmul             80     40      0      0      0
+  fneg             80     40      0      0      0
+  fnmadd           80     40      0      0      0
+  fnmsub           80     40      0      0      0
+  fnmul            80     40      0      0      0
+  frint32x          0     40      0      0      0
+  frint32z          0     80      0      0      0
+  frint64x          0     80      0      0      0
+  frint64z          0     40      0      0      0
+  frinta           40     40      0      0      0
+  frinti           80     40      0      0      0
+  frintm           80     40      0      0      0
+  frintn           80     40      0      0      0
+  frintp           80     40      0      0      0
+  frintx           80     40      0      0      0
+  frintz           80     40      0      0      0
+  fsqrt            80     40      0      0      0
+  fsub             80     40      0      0      0
+  scvtf           600    480      0      0      0
+  ucvtf           640    440      0      0      0
+
+lean faults by reason (v2 raises an Exception, device executes):
+     121  exc:unsupported_FP/SIMD:_fpDataProc1_
+
+lean faults, one example per mnemonic and reason:
+  fcvt       1ee242fc fcvt s28, h23                            exc:unsupported_FP/SIMD:_fpDataProc1_(ftype=3_opcode=4)_—_FP16/BF16/FRINT32/64_or_architecturally_UNDEFINED_not_modeled_in_Arm64/Trusted/ISA

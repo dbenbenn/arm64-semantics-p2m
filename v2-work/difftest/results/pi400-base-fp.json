@@ -1,0 +1,218 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 105,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 11745,
+    "both_fault": 8134,
+    "lean_faults": 121
+   },
+   "by_mnemonic": {
+    "fcvtns": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "fcvtms": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "fcvtnu": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "fccmpe": {
+     "match": 1312,
+     "both_fault": 656
+    },
+    "fmov": {
+     "match": 640,
+     "both_fault": 360
+    },
+    "fcvtmu": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "fccmp": {
+     "match": 1312,
+     "both_fault": 656
+    },
+    "fcvtas": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "fcsel": {
+     "match": 1312,
+     "both_fault": 656
+    },
+    "fneg": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "ucvtf": {
+     "both_fault": 440,
+     "match": 640
+    },
+    "fcvtps": {
+     "match": 320,
+     "both_fault": 320
+    },
+    "scvtf": {
+     "match": 600,
+     "both_fault": 480
+    },
+    "frintx": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "fcvtzs": {
+     "both_fault": 480,
+     "match": 640
+    },
+    "fcvtau": {
+     "both_fault": 320,
+     "match": 320
+    },
+    "fsub": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fjcvtzs": {
+     "both_fault": 80
+    },
+    "fcvtpu": {
+     "both_fault": 320,
+     "match": 320
+    },
+    "fmadd": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "frintn": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fdiv": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "frinti": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fcvtzu": {
+     "match": 640,
+     "both_fault": 440
+    },
+    "fnmadd": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fabs": {
+     "match": 82,
+     "both_fault": 41
+    },
+    "fsqrt": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fmin": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "fminnm": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "?": {
+     "both_fault": 41
+    },
+    "frintm": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fmul": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "fmsub": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "fcvt": {
+     "lean_faults": 121,
+     "match": 80
+    },
+    "fnmsub": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "frint64x": {
+     "both_fault": 80
+    },
+    "fmax": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "frintp": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "fcmp": {
+     "match": 82,
+     "both_fault": 41
+    },
+    "frint32x": {
+     "both_fault": 40
+    },
+    "fadd": {
+     "match": 82,
+     "both_fault": 41
+    },
+    "frint32z": {
+     "both_fault": 80
+    },
+    "frinta": {
+     "both_fault": 40,
+     "match": 40
+    },
+    "frintz": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fmaxnm": {
+     "both_fault": 40,
+     "match": 80
+    },
+    "fcmpe": {
+     "both_fault": 41,
+     "match": 123
+    },
+    "fnmul": {
+     "match": 80,
+     "both_fault": 40
+    },
+    "frint64z": {
+     "both_fault": 40
+    },
+    "bfcvt": {
+     "both_fault": 41
+    }
+   },
+   "lean_fault_reasons": {
+    "exc:unsupported_FP/SIMD:_fpDataProc1_": 121
+   }
+  }
+ },
+ "spec": "base-fp",
+ "pac": "off",
+ "midr": "410fd083",
+ "forms": 496,
+ "mnemonics": 49,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

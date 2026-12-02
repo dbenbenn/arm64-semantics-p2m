@@ -1,0 +1,37 @@
+# difftest run: ext=empty cases=20000 seed=101 spec=base-dpimm backends=device cpu=device pac=off
+# 188 instruction forms, 28 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+# PC: 19749 cases at the default 4b5c3d2800, 251 elsewhere
+
+## device: match 20000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  add            1712      0      0      0      0
+  adds            856      0      0      0      0
+  adr             214      0      0      0      0
+  adrp            214      0      0      0      0
+  and             856      0      0      0      0
+  ands            428      0      0      0      0
+  asr             428      0      0      0      0
+  bfi             749      0      0      0      0
+  bfxil           749      0      0      0      0
+  cmn             856      0      0      0      0
+  cmp             854      0      0      0      0
+  eor             848      0      0      0      0
+  extr           1272      0      0      0      0
+  lsl             424      0      0      0      0
+  lsr             318      0      0      0      0
+  mov             636      0      0      0      0
+  movk            848      0      0      0      0
+  orr             848      0      0      0      0
+  ror             530      0      0      0      0
+  sbfiz           848      0      0      0      0
+  sbfx            742      0      0      0      0
+  sub            1696      0      0      0      0
+  subs            848      0      0      0      0
+  sxth            106      0      0      0      0
+  tst             424      0      0      0      0
+  ubfiz           848      0      0      0      0
+  ubfx            742      0      0      0      0
+  uxtb            106      0      0      0      0

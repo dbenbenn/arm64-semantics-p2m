@@ -1,0 +1,41 @@
+{
+ "ext": "simdElem",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 12500,
+    "both_fault": 7500
+   },
+   "by_mnemonic": {
+    "fmla": {
+     "match": 3125,
+     "both_fault": 1875
+    },
+    "fmulx": {
+     "match": 3125,
+     "both_fault": 1875
+    },
+    "fmls": {
+     "match": 3125,
+     "both_fault": 1875
+    },
+    "fmul": {
+     "match": 3125,
+     "both_fault": 1875
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "410fd083",
+ "forms": 32,
+ "mnemonics": 4,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

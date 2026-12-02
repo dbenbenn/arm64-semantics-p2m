@@ -1,0 +1,61 @@
+{
+ "ext": "simdLane",
+ "n": 20000,
+ "seed": 1,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "both_fault": 4591,
+    "match": 15409
+   },
+   "by_mnemonic": {
+    "st2": {
+     "both_fault": 620,
+     "match": 1294
+    },
+    "ld3r": {
+     "match": 2513,
+     "both_fault": 706
+    },
+    "ld3": {
+     "match": 1675,
+     "both_fault": 413
+    },
+    "ld2r": {
+     "both_fault": 617,
+     "match": 2515
+    },
+    "st4": {
+     "match": 1345,
+     "both_fault": 559
+    },
+    "ld2": {
+     "match": 1589,
+     "both_fault": 412
+    },
+    "ld4r": {
+     "match": 2577,
+     "both_fault": 642
+    },
+    "ld4": {
+     "match": 1444,
+     "both_fault": 383
+    },
+    "st3": {
+     "match": 457,
+     "both_fault": 239
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "410fd083",
+ "forms": 230,
+ "mnemonics": 9,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

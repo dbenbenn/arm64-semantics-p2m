@@ -1,0 +1,33 @@
+{
+ "ext": "simdScalar",
+ "n": 20000,
+ "seed": 3,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "frecpx": {
+     "match": 6666
+    },
+    "frecpe": {
+     "match": 6668
+    },
+    "frsqrte": {
+     "match": 6666
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "410fd083",
+ "forms": 6,
+ "mnemonics": 3,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

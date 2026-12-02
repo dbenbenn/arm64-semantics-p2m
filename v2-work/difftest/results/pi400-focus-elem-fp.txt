@@ -1,0 +1,16 @@
+# difftest run: ext=simdElem cases=20000 seed=3 spec=simd backends=device cpu=device pac=os
+# 32 instruction forms, 4 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+
+## device: both_fault 7500, match 12500
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+  fmla             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   1875
+  fmls             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   1875
+  fmulx            exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   1875
+  fmul             exc:SIGILL:_instruction_not_implemented_by_this_CPU          SIGILL                   1875
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  fmla           3125   1875      0      0      0
+  fmls           3125   1875      0      0      0
+  fmul           3125   1875      0      0      0
+  fmulx          3125   1875      0      0      0

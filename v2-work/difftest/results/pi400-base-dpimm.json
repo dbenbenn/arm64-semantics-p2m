@@ -1,0 +1,108 @@
+{
+ "ext": "empty",
+ "n": 20000,
+ "seed": 101,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 20000
+   },
+   "by_mnemonic": {
+    "cmp": {
+     "match": 854
+    },
+    "sbfx": {
+     "match": 742
+    },
+    "sxth": {
+     "match": 106
+    },
+    "ands": {
+     "match": 428
+    },
+    "lsr": {
+     "match": 318
+    },
+    "mov": {
+     "match": 636
+    },
+    "eor": {
+     "match": 848
+    },
+    "extr": {
+     "match": 1272
+    },
+    "cmn": {
+     "match": 856
+    },
+    "and": {
+     "match": 856
+    },
+    "movk": {
+     "match": 848
+    },
+    "subs": {
+     "match": 848
+    },
+    "lsl": {
+     "match": 424
+    },
+    "orr": {
+     "match": 848
+    },
+    "sub": {
+     "match": 1696
+    },
+    "adds": {
+     "match": 856
+    },
+    "add": {
+     "match": 1712
+    },
+    "ubfx": {
+     "match": 742
+    },
+    "bfi": {
+     "match": 749
+    },
+    "bfxil": {
+     "match": 749
+    },
+    "tst": {
+     "match": 424
+    },
+    "sbfiz": {
+     "match": 848
+    },
+    "ubfiz": {
+     "match": 848
+    },
+    "asr": {
+     "match": 428
+    },
+    "ror": {
+     "match": 530
+    },
+    "adrp": {
+     "match": 214
+    },
+    "adr": {
+     "match": 214
+    },
+    "uxtb": {
+     "match": 106
+    }
+   }
+  }
+ },
+ "spec": "base-dpimm",
+ "pac": "off",
+ "midr": "410fd083",
+ "forms": 188,
+ "mnemonics": 28,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

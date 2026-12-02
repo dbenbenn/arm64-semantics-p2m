@@ -1,0 +1,122 @@
+{
+ "ext": "simdElem",
+ "n": 20000,
+ "seed": 1,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 15086,
+    "both_fault": 4914
+   },
+   "by_mnemonic": {
+    "umull": {
+     "match": 350
+    },
+    "sqrdmlah": {
+     "both_fault": 1050
+    },
+    "smlsl": {
+     "match": 350
+    },
+    "fmul": {
+     "both_fault": 528,
+     "match": 880
+    },
+    "sqdmlal2": {
+     "match": 350
+    },
+    "mul": {
+     "match": 704
+    },
+    "sqdmull2": {
+     "match": 350
+    },
+    "fmla": {
+     "both_fault": 528,
+     "match": 880
+    },
+    "fmulx": {
+     "match": 880,
+     "both_fault": 528
+    },
+    "mla": {
+     "match": 704
+    },
+    "mls": {
+     "match": 704
+    },
+    "sqdmlal": {
+     "match": 700
+    },
+    "sqdmulh": {
+     "match": 1050
+    },
+    "sqrdmulh": {
+     "match": 1050
+    },
+    "smlal": {
+     "match": 352
+    },
+    "udot": {
+     "both_fault": 350
+    },
+    "fmls": {
+     "both_fault": 528,
+     "match": 880
+    },
+    "sqdmull": {
+     "match": 700
+    },
+    "smull": {
+     "match": 350
+    },
+    "sqdmlsl2": {
+     "match": 350
+    },
+    "smlal2": {
+     "match": 352
+    },
+    "umlal2": {
+     "match": 350
+    },
+    "sqdmlsl": {
+     "match": 700
+    },
+    "smlsl2": {
+     "match": 350
+    },
+    "umull2": {
+     "match": 350
+    },
+    "umlsl2": {
+     "match": 350
+    },
+    "umlal": {
+     "match": 350
+    },
+    "sqrdmlsh": {
+     "both_fault": 1050
+    },
+    "sdot": {
+     "both_fault": 352
+    },
+    "smull2": {
+     "match": 350
+    },
+    "umlsl": {
+     "match": 350
+    }
+   }
+  }
+ },
+ "spec": "simd",
+ "pac": "os",
+ "midr": "410fd083",
+ "forms": 114,
+ "mnemonics": 31,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}

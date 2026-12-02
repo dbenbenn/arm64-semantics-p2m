@@ -1,0 +1,25 @@
+# difftest run: ext=empty cases=4000 seed=108 spec=base-sys backends=device cpu=device pac=os
+# 20 instruction forms, 17 mnemonics; Lean MIDR_EL1 410fd083; device hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+
+## device: match 4000
+
+both-fault reasons (mnemonic, lean status, emulator status): count
+
+per mnemonic (match / both_fault / lean_faults / emu_faults / mismatch):
+  autia1716       200      0      0      0      0
+  autiasp         200      0      0      0      0
+  autiaz          200      0      0      0      0
+  autib1716       200      0      0      0      0
+  autibsp         200      0      0      0      0
+  autibz          200      0      0      0      0
+  bti             800      0      0      0      0
+  hint            200      0      0      0      0
+  nop             200      0      0      0      0
+  pacia1716       200      0      0      0      0
+  paciasp         200      0      0      0      0
+  paciaz          200      0      0      0      0
+  pacib1716       200      0      0      0      0
+  pacibsp         200      0      0      0      0
+  pacibz          200      0      0      0      0
+  pacm            200      0      0      0      0
+  xpaclri         200      0      0      0      0

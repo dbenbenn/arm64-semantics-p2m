@@ -8,9 +8,9 @@ bits and the emulated `MIDR_EL1` read). One instruction per case, from a random 
   its `MIDR_EL1`), and **Unicorn 2.1.4** (QEMU 5 based): `runbase.sh`, reports `results/base-*.txt`;
 - **Sail-ARM v9.4** (the REMS translation of Arm's ASL) under Isla, with qemu as the third side:
   `../sailcheck/difftest/runbase.sh`, reports `../sailcheck/difftest/results/base-*.txt`;
-- **real hardware**: four core designs in two phones (Pixel 11, Pixel 4), one core type at a time:
-  `rundevice-pixel11.sh`, `rundevice-pixel4.sh`, reports `results/pixel11-*-base-*.txt`,
-  `results/pixel4-*-base-*.txt` (section 6).
+- **real hardware**: five core designs in two phones and a Raspberry Pi 400, one core type at a time:
+  `rundevice-pixel11.sh`, `rundevice-pixel4.sh`, `rundevice-base.sh` over ssh, reports
+  `results/pixel11-*-base-*.txt`, `results/pixel4-*-base-*.txt`, `results/pi400-base-*.txt` (section 6).
 
 Compared after every step: X0-X30, SP, **PC**, NZCV, V0-V31, FPSR (v1's bits), TPIDR_EL0 and every
 changed byte of the two data pages; faults are compared as faults. Reports list per mnemonic the
@@ -74,7 +74,7 @@ From upstream's `arm64-semantics/Arm64/Testing/README.md` and code at `8c8d371f`
   execute must fail closed).
 - **Store-exclusives with an armed monitor** (the runner executes the matching load-exclusive first),
   so the success path is compared too.
-- **Real hardware**: the same runner natively on four core designs (section 6): no emulator in the loop.
+- **Real hardware**: the same runner natively on five core designs (section 6): no emulator in the loop.
 
 ## 3. How the cases are built
 
@@ -315,8 +315,8 @@ produced after these fixes.
 
 ## 5. What is not covered
 
-- **Real hardware**: two phones, four core designs (section 6). Not run: a Raspberry Pi (Cortex-A72,
-  no crypto extensions), whose ssh transport is tested only with the stand-in.
+- **Real hardware**: five core designs (section 6); every CPU tested is an Arm or Arm-derived design
+  of 2018 or later.
 - **SVC** (system calls; a separate layer, upstream tests it with qemu-aarch64 and the host kernel),
   **MSR SVCR** (would switch the runner into SME streaming mode), and the AdvSIMD structure loads/stores
   (tested with v1's SIMD classes, `RESULTS.md`) are not sampled. `UDF #0` is not decoded by v1.
@@ -347,9 +347,11 @@ one core design:
 | Pixel 11 | 6 | 0xd8c (Arm) | same | same |
 | Pixel 4 | 0-3 | 0x805 (Qualcomm Kryo 485 Silver, Cortex-A55 derived) | GrapheneOS, Android 13, Linux 4.14 | adb over USB |
 | Pixel 4 | 4-7 | 0x804 (Qualcomm Kryo 485 Gold, Cortex-A76 derived) | same | same |
+| Raspberry Pi 400 | 0-3 | 0xd08 (Arm Cortex-A72) | Raspberry Pi OS 11 (32-bit userland), Linux 5.15.74-v8 (`arm_64bit=1`) | ssh, one shared connection |
 
 The Pixel 11 has FEAT_PAuth (`HWCAP_PACA`), SHA3, SM3, SM4; the Pixel 4 has neither PAuth nor SHA3, SM3,
-SM4. The 11 runs of `rundevice-base.sh` per core type, 248,000 cases each (columns as in section 4:
+SM4. The Pi 400 (BCM2711) has none of the cryptography extensions: no AES, PMULL (64-bit), SHA1/2/3,
+SM3, SM4, and no FP16, RDM or DotProd. The 11 runs of `rundevice-base.sh` per core type, 248,000 cases each (columns as in section 4:
 match / both fault / v1 faults, device executes / device faults, v1 executes / value mismatch):
 
 | core | match | both fault | v1 faults | device faults | mismatch | mismatch causes |
@@ -358,6 +360,7 @@ match / both fault / v1 faults, device executes / device faults, v1 executes / v
 | Pixel 11, 0xd8c | 199,247 | 28,161 | 17,743 | 1,200 | 1,649 | same |
 | Pixel 4, 0x805 | 200,774 | 32,799 | 14,134 | 0 | 293 | TBI 292; spurious store-exclusive failure 1 |
 | Pixel 4, 0x804 | 200,775 | 32,799 | 14,134 | 0 | 292 | TBI 292 |
+| Pi 400, Cortex-A72 | 187,357 | 59,223 | 1,128 | 0 | 292 | TBI 292 |
 
 Every value mismatch has a known cause, and none is a v1 error:
 - **TBI** (4.1): branches to a tagged address.
@@ -379,7 +382,14 @@ too: the phones enforce SP alignment (SCTLR_EL1.SA0), as v1 does, and qemu-user 
 
 The v2 suite of `rundevice.sh` (`../difftest/RESULTS.md`) also ran on every core type. The Pixel 4
 lacks SM3 and SM4, so all 60,000 SM3/SM4 cases per core type SIGILL on the device and fail in v2
-(feature gating, compared on silicon).
+(feature gating, compared on silicon). The Pi 400 lacks every cryptography extension: AESE/AESD/AESMC/
+AESIMC, EOR3, BCAX and the 64-bit PMULL SIGILL on the Pi and in v2 alike, while the 8-bit PMULL (base
+Advanced SIMD) runs and matches.
+
+The Pi needed a 64-bit kernel (its Raspberry Pi OS 11 was the 32-bit edition; `arm_64bit=1` in
+`config.txt` boots the 64-bit kernel under the same userland, enough for the static runner), and it
+refused new ssh connections after a burst of about five, so the ssh transport now shares one
+connection (`ControlMaster`) across a run.
 
 How to run (reports `results/<NAME>-base-*.txt`, monitor section `<NAME>-base-difftest`):
 

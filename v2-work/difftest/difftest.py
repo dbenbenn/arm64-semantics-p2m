@@ -651,12 +651,20 @@ class DeviceBackend:
         a = [os.environ.get('ADB', 'adb')]
         return a + (['-s', os.environ['ADB_SERIAL']] if os.environ.get('ADB_SERIAL') else [])
 
+    @staticmethod
+    def ssh_opts():
+        """One shared connection (ControlMaster) for every ssh and scp call of a run: some boards
+        rate-limit new ssh connections (a Raspberry Pi refused them after a burst of five), and a run
+        makes several."""
+        return ['-o', 'BatchMode=yes', '-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
+                '-o', 'ControlPath=' + os.path.expanduser('~/.ssh/difftest-%C')]
+
     @classmethod
     def shell(cls, interactive=False):
         """argv prefix that runs a command on the device (stdin/stdout passed through)."""
         h = cls.ssh_host()
         if h:
-            return [os.environ.get('SSH', 'ssh'), '-o', 'BatchMode=yes', h]
+            return [os.environ.get('SSH', 'ssh')] + cls.ssh_opts() + [h]
         return cls.adb() + ['shell'] + (['-T'] if interactive else [])
 
     @staticmethod
@@ -675,7 +683,7 @@ class DeviceBackend:
     def push(cls):
         h = cls.ssh_host()
         if h:
-            subprocess.run([os.environ.get('SCP', 'scp'), '-q', '-o', 'BatchMode=yes', RUNNER, '%s:%s' % (h, cls.path())],
+            subprocess.run([os.environ.get('SCP', 'scp'), '-q'] + cls.ssh_opts() + [RUNNER, '%s:%s' % (h, cls.path())],
                            check=True, capture_output=True)
         else:
             subprocess.run(cls.adb() + ['push', RUNNER, cls.path()], check=True, capture_output=True)

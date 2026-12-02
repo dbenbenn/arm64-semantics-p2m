@@ -1,0 +1,14 @@
+32 forms in the sampled pool of 419093 words
+20000 cases (19892 distinct words), generated in 22.3s
+device (ssh): hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1
+  2000/20000  32s
+  4000/20000  39s
+  6000/20000  45s
+  8000/20000  52s
+  10000/20000  59s
+  12000/20000  66s
+  14000/20000  72s
+  16000/20000  79s
+  18000/20000  85s
+  20000/20000  94s
+done in 94s

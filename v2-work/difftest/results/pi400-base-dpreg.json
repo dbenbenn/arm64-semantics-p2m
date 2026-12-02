@@ -1,0 +1,231 @@
+{
+ "ext": "empty",
+ "n": 40000,
+ "seed": 102,
+ "cpu": "device",
+ "backends": {
+  "device": {
+   "kinds": {
+    "match": 40000
+   },
+   "by_mnemonic": {
+    "bic": {
+     "match": 864
+    },
+    "crc32cb": {
+     "match": 144
+    },
+    "sbc": {
+     "match": 144
+    },
+    "smull": {
+     "match": 51
+    },
+    "ccmn": {
+     "match": 3024
+    },
+    "csel": {
+     "match": 3456
+    },
+    "eon": {
+     "match": 792
+    },
+    "csinv": {
+     "match": 3348
+    },
+    "eor": {
+     "match": 756
+    },
+    "cmp": {
+     "match": 378
+    },
+    "ror": {
+     "match": 216
+    },
+    "rev16": {
+     "match": 144
+    },
+    "asr": {
+     "match": 234
+    },
+    "subs": {
+     "match": 1020
+    },
+    "bics": {
+     "match": 738
+    },
+    "cneg": {
+     "match": 792
+    },
+    "rev": {
+     "match": 144
+    },
+    "cls": {
+     "match": 144
+    },
+    "csinc": {
+     "match": 3330
+    },
+    "and": {
+     "match": 846
+    },
+    "ccmp": {
+     "match": 3078
+    },
+    "cinc": {
+     "match": 648
+    },
+    "sub": {
+     "match": 1207
+    },
+    "orn": {
+     "match": 522
+    },
+    "smulh": {
+     "match": 51
+    },
+    "mneg": {
+     "match": 126
+    },
+    "cinv": {
+     "match": 630
+    },
+    "csneg": {
+     "match": 3294
+    },
+    "crc32cw": {
+     "match": 90
+    },
+    "orr": {
+     "match": 738
+    },
+    "adds": {
+     "match": 1134
+    },
+    "crc32cx": {
+     "match": 126
+    },
+    "clz": {
+     "match": 144
+    },
+    "ands": {
+     "match": 504
+    },
+    "mul": {
+     "match": 144
+    },
+    "madd": {
+     "match": 252
+    },
+    "add": {
+     "match": 1584
+    },
+    "umaddl": {
+     "match": 119
+    },
+    "cmn": {
+     "match": 342
+    },
+    "adc": {
+     "match": 270
+    },
+    "csetm": {
+     "match": 144
+    },
+    "umsubl": {
+     "match": 119
+    },
+    "msub": {
+     "match": 288
+    },
+    "tst": {
+     "match": 272
+    },
+    "sdiv": {
+     "match": 234
+    },
+    "ngcs": {
+     "match": 144
+    },
+    "udiv": {
+     "match": 187
+    },
+    "lsl": {
+     "match": 198
+    },
+    "ngc": {
+     "match": 144
+    },
+    "crc32ch": {
+     "match": 108
+    },
+    "mvn": {
+     "match": 288
+    },
+    "rbit": {
+     "match": 144
+    },
+    "crc32w": {
+     "match": 108
+    },
+    "cset": {
+     "match": 216
+    },
+    "sbcs": {
+     "match": 144
+    },
+    "crc32h": {
+     "match": 126
+    },
+    "adcs": {
+     "match": 288
+    },
+    "smaddl": {
+     "match": 108
+    },
+    "neg": {
+     "match": 162
+    },
+    "rev32": {
+     "match": 72
+    },
+    "smsubl": {
+     "match": 140
+    },
+    "lsr": {
+     "match": 180
+    },
+    "crc32x": {
+     "match": 126
+    },
+    "umnegl": {
+     "match": 68
+    },
+    "smnegl": {
+     "match": 54
+    },
+    "umulh": {
+     "match": 68
+    },
+    "crc32b": {
+     "match": 108
+    },
+    "negs": {
+     "match": 126
+    },
+    "umull": {
+     "match": 68
+    }
+   }
+  }
+ },
+ "spec": "base-dpreg",
+ "pac": "off",
+ "midr": "410fd083",
+ "forms": 2233,
+ "mnemonics": 69,
+ "device": {
+  "transport": "ssh",
+  "info": "hwcap 0000000000000887 hwcap2 0000000000000000 midr 00000000410fd083 pac_enabled_keys -1"
+ }
+}
