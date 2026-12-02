@@ -1,0 +1,38 @@
+== x86_64-linux-musl
+     malloc(huge) = 0, errno 12
+ok   malloc(SIZE_MAX-4096) = NULL, errno ENOMEM
+ok   malloc(1..300) 16-aligned
+ok   malloc(0) result passed to free
+     calloc overflow = 0, errno 12
+ok   calloc overflow = NULL, errno ENOMEM
+ok   calloc(37,3) zeroed and 16-aligned
+ok   free does not change errno
+ok   __errno_location() = &errno
+ok   PTHREAD_ONCE_INIT is the int 0
+ok   pthread_once runs init once, returns 0
+ok   pthread_key_create returns 0
+ok   new key's value is NULL
+ok   setspecific/getspecific
+ok   PTHREAD_MUTEX_INITIALIZER is all zero bytes
+ok   zero mutex locks/unlocks
+sizeof(pthread_mutex_t) = 40; 0 failures
+== x86_64-linux-gnu
+     malloc(huge) = (nil), errno 12
+ok   malloc(SIZE_MAX-4096) = NULL, errno ENOMEM
+ok   malloc(1..300) 16-aligned
+ok   malloc(0) result passed to free
+     calloc overflow = (nil), errno 12
+ok   calloc overflow = NULL, errno ENOMEM
+ok   calloc(37,3) zeroed and 16-aligned
+ok   free does not change errno
+ok   __errno_location() = &errno
+ok   PTHREAD_ONCE_INIT is the int 0
+ok   pthread_once runs init once, returns 0
+ok   pthread_key_create returns 0
+ok   new key's value is NULL
+ok   setspecific/getspecific
+ok   PTHREAD_MUTEX_INITIALIZER is all zero bytes
+ok   zero mutex locks/unlocks
+sizeof(pthread_mutex_t) = 40; 0 failures
+aarch64-linux-musl: sizeof(pthread_mutex_t) = 40
+aarch64-linux-gnu: sizeof(pthread_mutex_t) = 48
