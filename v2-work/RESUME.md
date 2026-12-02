@@ -57,5 +57,7 @@ baseReqs, run the full differential suite, then the dry run of the new bundles o
 ## Next
 1. Publish the 10 `Def_Arm64V2_*` bundles for real (as part of mission D's drafting; README section for v2 first),
    and the transfer theorems as standalone statements (Arm64.V2.subroutine_ok_of_v1_full, subroutine_ok_mono).
+   DONE: bundles published 2026-11-30; transfer theorems published 2026-12-02 (94fe92eb, 613be0c6) and proved
+   (submissions 7d41f3fd, 4b5cd3e7 ACCEPTED); records in p2m-standalone/arm64-semantics-v2.
 2. Mission D drafting in ~/claude/aes-gcm-openssl-aarch64-allcpu (item list AGREED 2026-11-30; see its ITEMS.md,
    DECISIONS.md, RESUME.md), in a fresh session.
