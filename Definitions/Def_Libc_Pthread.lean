@@ -1,4 +1,4 @@
-import Definitions.Def_Libc_Malloc
+import Definitions.Def_Musl_ExternHooks
 
 /-!
 # Contracts of `pthread_once`, thread-specific data and mutexes
