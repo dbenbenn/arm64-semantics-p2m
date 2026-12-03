@@ -23,12 +23,18 @@ AArch64). An interface must show that zero bytes are an unlocked mutex (`mutex_i
   same `o` (which would wait for itself forever) is not covered: the precondition is `o` initial or
   done.
 - `pthread_key_create(kp, d)` stores a new key `k` in the `pthread_key_t` (4 bytes) at `kp`, with
-  destructor `d` and the value `NULL` for the calling thread, and returns 0; or returns `EAGAIN` (no
-  key left) or `ENOMEM`, with the 4 bytes at `kp` unspecified. Destructors run when a thread exits,
-  which no contract here describes.
+  destructor `d` and the value `NULL` for the calling thread, and returns 0; or returns an error
+  number (POSIX lists `EAGAIN`, no key left, and `ENOMEM`; any nonzero value is admitted, so a caller
+  that tests for one code only is not covered), with the 4 bytes at `kp` unspecified. Destructors run
+  when a thread exits, which no contract here describes.
 - `pthread_getspecific(k)` returns the calling thread's value for the key `k`.
-- `pthread_setspecific(k, v)` sets it to `v` and returns 0, or returns `ENOMEM` or `EINVAL` and
-  leaves it alone.
+- `pthread_setspecific(k, v)` sets it to `v` and returns 0, or returns an error number (POSIX lists
+  `ENOMEM`; any nonzero value is admitted) and leaves the old value. POSIX does not promise the
+  last part: its page says nothing about the value after a failure, and XSH 2.3 allows "the action
+  requested may have been partially performed, unless otherwise stated". The contract states it
+  because no caller can do without it: after a failure a caller must either keep `v` alive forever
+  (a leak) or free it and trust that the key does not hold it (BoringSSL's `CRYPTO_set_thread_local`
+  frees). glibc 2.41 and musl 1.2.5 fail before storing.
 - `pthread_mutex_lock(m)` on a mutex the calling thread has not locked locks it and returns 0, or
   returns an error number and leaves it unlocked (POSIX lists `EAGAIN`, `EINVAL`, `EOWNERDEAD`,
   `ENOTRECOVERABLE` for some mutex types; any nonzero value is admitted). `pthread_mutex_unlock(m)`
@@ -38,9 +44,6 @@ AArch64). An interface must show that zero bytes are an unlocked mutex (`mutex_i
 namespace Libc
 
 open Arm64 ProofLib VerifiedLibraries.Musl
-
-/-- `EAGAIN`, "Try again" (Linux). -/
-def EAGAIN : BitVec 32 := 11#32
 
 /-- What a C library keeps for POSIX threads, seen from one thread. -/
 structure Pthread where
@@ -76,7 +79,7 @@ def keyCreateSpec (T : Pthread) : Spec (BitVec 64 × BitVec 64) :=
     (fun (kp, d) sf =>
       let r := sf.readReg32 .x0
       if r = 0#32 then ∃∗ k : BitVec 32, (kp ↦₃₂ k) ∗ T.tsd k d 0#64
-      else ⌜r = EAGAIN ∨ r = ENOMEM⌝ ∗ memRegion kp 4)
+      else memRegion kp 4)
 
 /-- The contract of `pthread_getspecific(k)` for `T`; ghost `(k, d, v)`. -/
 def getSpecificSpec (T : Pthread) : Spec (BitVec 32 × BitVec 64 × BitVec 64) :=
@@ -93,7 +96,7 @@ def setSpecificSpec (T : Pthread) : Spec (BitVec 32 × BitVec 64 × BitVec 64 ×
     (fun (k, d, v, _) => T.tsd k d v)
     (fun (k, d, v, v') sf =>
       let r := sf.readReg32 .x0
-      if r = 0#32 then T.tsd k d v' else ⌜r = ENOMEM ∨ r = Glibc.EINVAL⌝ ∗ T.tsd k d v)
+      if r = 0#32 then T.tsd k d v' else T.tsd k d v)
 
 /-- The contract of `pthread_mutex_lock(m)` for `T`, on a mutex the calling thread does not hold;
 ghost `m`. -/
