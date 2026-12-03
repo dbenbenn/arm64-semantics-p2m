@@ -19,7 +19,8 @@ of any frame: memory the allocator hands out is memory no caller held.
 - `malloc(n)` either returns a block or returns `NULL` (`0`). A block is a non-null address `p`,
   aligned to 16 (`_Alignof(max_align_t)` on AArch64 Linux), with the token `A.live p n` and `n`
   writable bytes of unspecified content; the token and the bytes lie in the user address space
-  (`UserSpace.within`). `NULL` with `n ≠ 0` sets `errno` to `ENOMEM` (POSIX); for `n = 0` a null
+  (`UserSpace.within`). `NULL` with `n ≠ 0` sets `errno` to a nonzero error number (POSIX: "set
+  errno to indicate the error", `ENOMEM`, or `EAGAIN` as its rationale allows); for `n = 0` a null
   return may set `errno` to any value. On success `errno` is unspecified (C17 7.5p3).
 - `calloc(m, k)` is `malloc(m * k)` with the bytes zero, and `NULL` with `ENOMEM` when `m * k`
   exceeds `SIZE_MAX` (C17 7.22.3.2: the space for an array; POSIX: `ENOMEM`).
@@ -66,7 +67,7 @@ def mallocSpec (A : Arm64.Allocator) (ea : BitVec 64) : Spec (Nat × BitVec 32) 
       let p := sf.readReg64 .x0
       A.pool ∗
         (if p = 0#64 then
-          ∃∗ e' : BitVec 32, ⌜n ≠ 0 → e' = ENOMEM⌝ ∗ Glibc.errnoAt ea e'
+          ∃∗ e' : BitVec 32, ⌜n ≠ 0 → e' ≠ 0#32⌝ ∗ Glibc.errnoAt ea e'
         else block A p n ∗ errnoAny ea))
 
 /-- The contract of `calloc(m, k)` for the allocator `A`, with `errno` at `ea`; ghost `(m, k, e)`.
@@ -80,7 +81,7 @@ def callocSpec (A : Arm64.Allocator) (ea : BitVec 64) : Spec (Nat × Nat × BitV
       let p := sf.readReg64 .x0
       A.pool ∗
         (if p = 0#64 then
-          ∃∗ e' : BitVec 32, ⌜(m * k ≠ 0 → e' = ENOMEM) ∧ (2 ^ 64 ≤ m * k → e' = ENOMEM)⌝ ∗
+          ∃∗ e' : BitVec 32, ⌜(m * k ≠ 0 → e' ≠ 0#32) ∧ (2 ^ 64 ≤ m * k → e' = ENOMEM)⌝ ∗
             Glibc.errnoAt ea e'
         else ⌜m * k < 2 ^ 64⌝ ∗ blockWith A p (List.replicate (m * k) 0#8) ∗ errnoAny ea))
 
