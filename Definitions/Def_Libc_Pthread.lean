@@ -39,6 +39,10 @@ AArch64). An interface must show that zero bytes are an unlocked mutex (`mutex_i
   returns an error number and leaves it unlocked (POSIX lists `EAGAIN`, `EINVAL`, `EOWNERDEAD`,
   `ENOTRECOVERABLE` for some mutex types; any nonzero value is admitted). `pthread_mutex_unlock(m)`
   on a mutex the calling thread holds unlocks it and returns 0.
+- A reliable threads implementation (`keyCreateNoFailSpec`, `setSpecificNoFailSpec`,
+  `mutexLockNoFailSpec`): one whose `pthread_key_create`, `pthread_setspecific` and
+  `pthread_mutex_lock` always return 0. No C library promises this; a hook meeting it together with
+  the contract above is the hypothesis under which a caller's failure branches are unreachable.
 -/
 
 namespace Libc
@@ -113,5 +117,20 @@ def mutexUnlockSpec (T : Pthread) : Spec (BitVec 64) :=
     (fun m s => s.readReg64 .x0 = m)
     (fun m => T.mutexLocked m)
     (fun m sf => ⌜sf.readReg32 .x0 = 0#32⌝ ∗ T.mutexUnlocked m)
+
+/-- `keyCreateSpec` for a reliable implementation: returns 0. -/
+def keyCreateNoFailSpec (T : Pthread) : Spec (BitVec 64 × BitVec 64) :=
+  let s := keyCreateSpec T
+  { s with post := fun g s0 sf => ⌜sf.readReg32 .x0 = 0#32⌝ ∗ s.post g s0 sf }
+
+/-- `setSpecificSpec` for a reliable implementation: returns 0. -/
+def setSpecificNoFailSpec (T : Pthread) : Spec (BitVec 32 × BitVec 64 × BitVec 64 × BitVec 64) :=
+  let s := setSpecificSpec T
+  { s with post := fun g s0 sf => ⌜sf.readReg32 .x0 = 0#32⌝ ∗ s.post g s0 sf }
+
+/-- `mutexLockSpec` for a reliable implementation: returns 0. -/
+def mutexLockNoFailSpec (T : Pthread) : Spec (BitVec 64) :=
+  let s := mutexLockSpec T
+  { s with post := fun g s0 sf => ⌜sf.readReg32 .x0 = 0#32⌝ ∗ s.post g s0 sf }
 
 end Libc

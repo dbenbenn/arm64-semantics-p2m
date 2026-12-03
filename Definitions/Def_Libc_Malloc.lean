@@ -29,6 +29,10 @@ of any frame: memory the allocator hands out is memory no caller held.
 - The allocating calls may end the process for lack of memory (`.OutOfMemory`): the semantics' kernel
   does that when `mmap` or `brk` exceeds `State.physMemAvail`, as Linux's OOM killer does.
 - `__errno_location()` returns the address `ea` of the calling thread's `errno` and changes nothing.
+- A reliable allocator (`mallocNoFailSpec`, `callocNoFailSpec`): one whose `malloc` and `calloc` never
+  return `NULL` for a nonzero size that fits in `size_t` (they may still end the process for lack of
+  memory). No C library promises this; a hook meeting it together with `mallocSpec` (`callocSpec`)
+  is the hypothesis under which a caller's allocation-failure branches are unreachable.
 
 `errno` is the four bytes at `ea` (`Glibc.errnoAt`); a contract that may write it owns them.
 -/
@@ -84,6 +88,17 @@ def callocSpec (A : Arm64.Allocator) (ea : BitVec 64) : Spec (Nat × Nat × BitV
           ∃∗ e' : BitVec 32, ⌜(m * k ≠ 0 → e' ≠ 0#32) ∧ (2 ^ 64 ≤ m * k → e' = ENOMEM)⌝ ∗
             Glibc.errnoAt ea e'
         else ⌜m * k < 2 ^ 64⌝ ∗ blockWith A p (List.replicate (m * k) 0#8) ∗ errnoAny ea))
+
+/-- `mallocSpec` for a reliable allocator: a nonzero size never gives `NULL`. -/
+def mallocNoFailSpec (A : Arm64.Allocator) (ea : BitVec 64) : Spec (Nat × BitVec 32) :=
+  let s := mallocSpec A ea
+  { s with post := fun g s0 sf => ⌜g.1 ≠ 0 → sf.readReg64 .x0 ≠ 0#64⌝ ∗ s.post g s0 sf }
+
+/-- `callocSpec` for a reliable allocator: a nonzero product below `2^64` never gives `NULL`. -/
+def callocNoFailSpec (A : Arm64.Allocator) (ea : BitVec 64) : Spec (Nat × Nat × BitVec 32) :=
+  let s := callocSpec A ea
+  { s with post := fun g s0 sf =>
+      ⌜g.1 * g.2.1 ≠ 0 → g.1 * g.2.1 < 2 ^ 64 → sf.readReg64 .x0 ≠ 0#64⌝ ∗ s.post g s0 sf }
 
 /-- The contract of `free(p)` for the allocator `A`; ghost `(p, n)`: `p = 0` (and then `n` is
 irrelevant), or `p` a live block of `n` bytes, consumed. -/
