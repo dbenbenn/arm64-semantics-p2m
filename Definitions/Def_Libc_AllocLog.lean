@@ -184,17 +184,19 @@ def FreshAfter (L0 L : List AllocEv) : Prop :=
   ∀ (i : Nat) (p : BitVec 64) (n : Nat), L[i]? = some (.malloc p n) → liveAfter (L0 ++ L.take i) p = none
 
 /-- From the state `s0` to the state `sf` the trace has grown by allocator events `L` only, each
-allocation fresh in the whole log (`FreshAfter`), and these, replayed from the blocks `B`, leave the
-blocks `B'` (`NetLog`). -/
+allocation of fewer than `2^64` bytes (the size its trace event records) and fresh in the whole log
+(`FreshAfter`), and these, replayed from the blocks `B`, leave the blocks `B'` (`NetLog`). -/
 def LogsNet (s0 sf : State) (B B' : Blocks) : Prop :=
-  ∃ L : List AllocEv, sf.trace = s0.trace ++ L.map AllocEv.toTrace ∧ FreshAfter (allocLog s0.trace) L ∧
+  ∃ L : List AllocEv, sf.trace = s0.trace ++ L.map AllocEv.toTrace ∧
+    (∀ (p : BitVec 64) (n : Nat), AllocEv.malloc p n ∈ L → n < 2 ^ 64) ∧ FreshAfter (allocLog s0.trace) L ∧
     NetLog B L B'
 
 /-- After the log `L`, requests for the sizes `ns`, made one after another, are all served (`fits`),
-whatever addresses the earlier ones were given. -/
+whatever addresses `malloc` could give the earlier ones (non-null, 16-aligned, not live). -/
 def FitsSeq (A : Allocator) : List AllocEv → List Nat → Prop
   | _, [] => True
-  | L, n :: ns => A.fits L n ∧ ∀ p : BitVec 64, FitsSeq A (L ++ [.malloc p n]) ns
+  | L, n :: ns => A.fits L n ∧ ∀ p : BitVec 64, p ≠ 0#64 → p.toNat % mallocAlign = 0 →
+      liveAfter L p = none → FitsSeq A (L ++ [.malloc p n]) ns
 
 /-- `S`, also leaving the trace unchanged on a normal return: the form every hook other than the allocator's
 takes, so that only the allocator writes allocator events. -/
