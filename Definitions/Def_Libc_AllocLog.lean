@@ -101,7 +101,7 @@ def block (A : Allocator) (p : BitVec 64) (n : Nat) : SepProp :=
 `(n, e, tr)`, `e` the value of `errno` and `tr` the trace on entry.
 
 On success the result `p` is a fresh block (not live in the log), the trace gains `malloc p n`, and the pool
-follows the log. `NULL` leaves the trace and the pool unchanged and sets `errno` to `ENOMEM` when `n ≠ 0`;
+follows the log. `NULL` leaves the trace and the pool unchanged and sets `errno` to a nonzero value when `n ≠ 0`;
 it is allowed only when `n = 0` or the request does not fit. Ending the process for lack of memory is allowed only
 when the request does not fit. -/
 def mallocSpec (A : Allocator) (ea : BitVec 64) : Spec (Nat × BitVec 32 × List TraceEvent) :=
@@ -112,13 +112,14 @@ def mallocSpec (A : Allocator) (ea : BitVec 64) : Spec (Nat × BitVec 32 × List
       let p := sf.readReg64 .x0
       if p = 0#64 then
         ⌜sf.trace = tr ∧ (n = 0 ∨ ¬ A.fits (allocLog tr) n)⌝ ∗ A.pool (allocLog tr) ∗
-          ∃∗ e' : BitVec 32, ⌜n ≠ 0 → e' = ENOMEM⌝ ∗ Glibc.errnoAt ea e'
+          ∃∗ e' : BitVec 32, ⌜n ≠ 0 → e' ≠ 0#32⌝ ∗ Glibc.errnoAt ea e'
       else
         ⌜sf.trace = tr ++ [(AllocEv.malloc p n).toTrace] ∧ liveAfter (allocLog tr) p = none⌝ ∗
           A.pool (allocLog tr ++ [.malloc p n]) ∗ block A p n ∗ errnoAny ea)
 
 /-- The contract of `calloc(m, k)` for `A`, with `errno` at `ea`; ghost `(m, k, e, tr)`. As `malloc(m * k)` with
-the bytes zero; `NULL` with a nonzero product, including one above `2^64 - 1`, sets `errno` to `ENOMEM`. -/
+the bytes zero; `NULL` with a nonzero product sets `errno` to a nonzero value, `ENOMEM` for a product above
+`2^64 - 1`. -/
 def callocSpec (A : Allocator) (ea : BitVec 64) : Spec (Nat × Nat × BitVec 32 × List TraceEvent) :=
   Spec.allowOomWhen (φ := fun (m, k, _, tr) _ _ => ¬ A.fits (allocLog tr) (m * k)) <| cExtern
     (fun (m, k, _, tr) s =>
@@ -129,7 +130,7 @@ def callocSpec (A : Allocator) (ea : BitVec 64) : Spec (Nat × Nat × BitVec 32 
       if p = 0#64 then
         ⌜sf.trace = tr ∧ (m * k = 0 ∨ 2 ^ 64 ≤ m * k ∨ ¬ A.fits (allocLog tr) (m * k))⌝ ∗
           A.pool (allocLog tr) ∗
-          ∃∗ e' : BitVec 32, ⌜m * k ≠ 0 → e' = ENOMEM⌝ ∗
+          ∃∗ e' : BitVec 32, ⌜(m * k ≠ 0 → e' ≠ 0#32) ∧ (2 ^ 64 ≤ m * k → e' = ENOMEM)⌝ ∗
             Glibc.errnoAt ea e'
       else
         ⌜m * k < 2 ^ 64 ∧ sf.trace = tr ++ [(AllocEv.malloc p (m * k)).toTrace] ∧
@@ -192,11 +193,12 @@ def LogsNet (s0 sf : State) (B B' : Blocks) : Prop :=
     NetLog B L B'
 
 /-- After the log `L`, requests for the sizes `ns`, made one after another, are all served (`fits`),
-whatever addresses `malloc` could give the earlier ones (non-null, 16-aligned, not live). -/
+whatever addresses `malloc` could give the earlier ones (non-null, 16-aligned, not live, the block below
+`2^48`). -/
 def FitsSeq (A : Allocator) : List AllocEv → List Nat → Prop
   | _, [] => True
   | L, n :: ns => A.fits L n ∧ ∀ p : BitVec 64, p ≠ 0#64 → p.toNat % mallocAlign = 0 →
-      liveAfter L p = none → FitsSeq A (L ++ [.malloc p n]) ns
+      p.toNat + n ≤ 2 ^ 48 → liveAfter L p = none → FitsSeq A (L ++ [.malloc p n]) ns
 
 /-- `S`, also leaving the trace unchanged on a normal return: the form every hook other than the allocator's
 takes, so that only the allocator writes allocator events. -/
