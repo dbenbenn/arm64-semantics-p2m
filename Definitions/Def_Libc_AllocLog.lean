@@ -149,6 +149,53 @@ def freeSpec (A : Allocator) : Spec (BitVec 64 × List (BitVec 8) × List TraceE
       if p = 0#64 then ⌜sf.trace = tr⌝ ∗ A.pool (allocLog tr)
       else ⌜sf.trace = tr ++ [(AllocEv.free p bs).toTrace]⌝ ∗ A.pool (allocLog tr ++ [.free p bs]))
 
+/-! ## Leak accounting
+
+The vocabulary in which a client states what a call allocates and frees: the net effect of the events it
+logs, replayed from the blocks that were live before. -/
+
+/-- A list of blocks, each an address and a size. -/
+abbrev Blocks : Type := List (BitVec 64 × Nat)
+
+/-- The size of the block at `p` in `B`, if `B` has one there (the first, if several). -/
+def Blocks.sizeAt (B : Blocks) (p : BitVec 64) : Option Nat :=
+  (B.find? fun b => b.1 = p).map Prod.snd
+
+/-- Replaying the events `L` from the live blocks `live` (address to size) ends with the live blocks
+`out`: each `malloc p n` is at an address `p` not live at that point and makes it live with `n` bytes;
+each `free p bs` is at a live address whose block has `bs.length` bytes, and ends it. -/
+def Replays : (BitVec 64 → Option Nat) → List AllocEv → (BitVec 64 → Option Nat) → Prop
+  | live, [], out => out = live
+  | live, .malloc p n :: L, out =>
+      live p = none ∧ Replays (fun q => if q = p then some n else live q) L out
+  | live, .free p bs :: L, out =>
+      live p = some bs.length ∧ Replays (fun q => if q = p then none else live q) L out
+
+/-- The events `L`, replayed from exactly the blocks `B`, leave exactly the blocks `B'` (`Replays`); in
+each of `B` and `B'` no address occurs twice. Blocks allocated and freed within `L` may come and go;
+a block allocated in `L` and not freed must be in `B'`, and a block of `B` that `L` does not free must
+be in `B'` too. -/
+def NetLog (B : Blocks) (L : List AllocEv) (B' : Blocks) : Prop :=
+  (B.map Prod.fst).Nodup ∧ (B'.map Prod.fst).Nodup ∧ Replays B.sizeAt L B'.sizeAt
+
+/-- Each `malloc` of `L` is at an address not live after the log `L0` followed by the events of `L`
+before it: the freshness `mallocSpec` and `callocSpec` promise, for a stretch `L` of the log after `L0`. -/
+def FreshAfter (L0 L : List AllocEv) : Prop :=
+  ∀ (i : Nat) (p : BitVec 64) (n : Nat), L[i]? = some (.malloc p n) → liveAfter (L0 ++ L.take i) p = none
+
+/-- From the state `s0` to the state `sf` the trace has grown by allocator events `L` only, each
+allocation fresh in the whole log (`FreshAfter`), and these, replayed from the blocks `B`, leave the
+blocks `B'` (`NetLog`). -/
+def LogsNet (s0 sf : State) (B B' : Blocks) : Prop :=
+  ∃ L : List AllocEv, sf.trace = s0.trace ++ L.map AllocEv.toTrace ∧ FreshAfter (allocLog s0.trace) L ∧
+    NetLog B L B'
+
+/-- After the log `L`, requests for the sizes `ns`, made one after another, are all served (`fits`),
+whatever addresses the earlier ones were given. -/
+def FitsSeq (A : Allocator) : List AllocEv → List Nat → Prop
+  | _, [] => True
+  | L, n :: ns => A.fits L n ∧ ∀ p : BitVec 64, FitsSeq A (L ++ [.malloc p n]) ns
+
 /-- `S`, also leaving the trace unchanged on a normal return: the form every hook other than the allocator's
 takes, so that only the allocator writes allocator events. -/
 def _root_.Arm64.Spec.keepsTrace {α : Type} (S : Spec α) : Spec α :=
