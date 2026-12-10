@@ -199,8 +199,9 @@ python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v08
   definitions. In five of those, `==` on `Int` or `Fin` elaborates through `Std`'s order-package
   `BEq` in v4.35.0 and through `instBEqOfDecidableEq` in v4.33.1; both are decidable equality. In
   the other two, only a binder name differs.
-- The AdvSIMD scalar shift-by-immediate (`.shiftImm`), which the first set lacked and AES-GCM's
-  standard kernels need, is part of upstream's decoder in this version.
+- AdvSIMD scalar shift-by-immediate, which the first set lacked and AES-GCM's standard kernels
+  need, decodes in this version: `shl d8, d8, #56` (`0x5f785508`) gives `simdShlScalar` (checked
+  2026-12-10).
 
 ## License
 
