@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/claude/claude/arm64-semantics-p2m/tools/dryrun_publish.py", line 71, in <module>
+    mon(); time.sleep(30)
+    ~~~^^
+  File "/home/claude/claude/arm64-semantics-p2m/tools/dryrun_publish.py", line 34, in mon
+    section.publish(SEC, title=f'Arm64 semantics: private publish dry run ({PFX_OLD}, {len(mods)} bundles)',
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        state=st, phases=[{'name': 'Bundles published', 'done': done, 'total': len(mods),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           'note': f'{len(bad)} failed' if bad else ''}],
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        alerts=[alert] if alert else [], owner='Claude (dryrun_publish.py)',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        processes=[{'label': 'dry run', 'match': r'dryrun_publish\.py'}], heartbeat_secs=120)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/.claude/skills/monitor/section.py", line 102, in publish
+    return write(sid, sec, home)
+  File "/home/claude/.claude/skills/monitor/section.py", line 81, in write
+    raise ValueError('id %r: lowercase letters, digits and dashes' % sid)
+ValueError: id 'arm64-dryrun-Arm64v080': lowercase letters, digits and dashes
+all published
