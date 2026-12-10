@@ -171,9 +171,36 @@ there says how to rerun it.
 
 ## Later upstream versions
 
-Published bundles are frozen, so a later upstream revision cannot replace these. It would go
-up under a new prefix, such as `Arm64v2_…`, beside this one. Missions pin the version they
-import.
+Published bundles are frozen, so a later upstream revision cannot replace these. It goes up
+under a new prefix beside this one, and missions pin the version they import. The Lean namespace
+stays upstream's `Arm64` in every version, so one development imports one version only.
+
+### v0.80.0 (`Def_Arm64v080_*`, prepared 2026-12-10, not yet published)
+
+Upstream commit [`72cffaef`](https://github.com/google-deepmind/code-verification/tree/72cffaef/arm64-semantics/Arm64/Trusted)
+(2026-12-09) moved the program logic (separation logic, Hoare triples, the placed-object layer) out of
+`Arm64.Trusted` into untrusted libraries. What stays trusted is the ISA, the Linux process model and
+whole-ELF statements: `ElfRunsTo`, `ElfCorrect`, and the effect-trace specifications
+`ElfConstantTime` and `ElfSyscallEquiv` (`Process/Effects.lean`, over the traces of `Linux/Effects.lean`).
+So the trusted part is smaller: 46 modules, against 56 before.
+
+```
+git -C code-verification checkout 72cffaef
+python3 tools/make_bundles.py code-verification/arm64-semantics Definitions 72cffaef Arm64v080
+python3 tools/check_bundles.py code-verification/arm64-semantics Definitions Arm64v080
+python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v080
+```
+
+- The same five changes as above, and no others (`check_bundles.py`: 46 of 46).
+- They build on prove2.me's Lean `v4.33.1` unchanged, although upstream uses `v4.35.0`.
+- `compare_consts.py` across the two Lean versions: of 5,153 constants on both sides, 5,083 are
+  identical. Every type is identical. The 70 differing values, and the 36 constants on only one side,
+  are compiler-generated (`noConfusion`, `toCtorIdx`, auxiliary instance lemmas), except seven
+  definitions. In five of those, `==` on `Int` or `Fin` elaborates through `Std`'s order-package
+  `BEq` in v4.35.0 and through `instBEqOfDecidableEq` in v4.33.1; both are decidable equality. In
+  the other two, only a binder name differs.
+- The AdvSIMD scalar shift-by-immediate (`.shiftImm`), which the first set lacked and AES-GCM's
+  standard kernels need, is part of upstream's decoder in this version.
 
 ## License
 

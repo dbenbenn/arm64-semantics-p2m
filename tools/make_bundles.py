@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Turn DeepMind's `Arm64.Trusted` modules into prove2.me definition bundles.
 
-Usage: make_bundles.py UPSTREAM_ARM64_SEMANTICS_DIR OUT_DIR COMMIT
+Usage: make_bundles.py UPSTREAM_ARM64_SEMANTICS_DIR OUT_DIR COMMIT [PREFIX]
 
-Each module `Arm64/Trusted/<P>.lean` becomes `OUT_DIR/Def_Arm64_<P with / -> _>.lean`
-(`Arm64/Trusted.lean` becomes `Def_Arm64.lean`). The only changes, each marked in a notice
+Each module `Arm64/Trusted/<P>.lean` becomes `OUT_DIR/Def_<PREFIX>_<P with / -> _>.lean`
+(`Arm64/Trusted.lean` becomes `Def_<PREFIX>.lean`). PREFIX defaults to `Arm64` (the 8c8d371f
+set); a later upstream version goes up under its own prefix (`Arm64v080` for v0.80.0), since
+published bundles are frozen. The Lean namespace stays upstream's `Arm64` in every version. The only changes, each marked in a notice
 inserted after the Apache header:
   * every `import Arm64.Trusted.X.Y` becomes `import Definitions.Def_Arm64_X_Y`;
   * the six `Surface` modules (macro/elaborator syntax layer) are not published, because
@@ -23,10 +25,11 @@ Nothing else in a file changes.
 import pathlib, re, sys
 
 SKIP_PREFIX = "Surface/"
+PREFIX = "Arm64"
 
 def bundle_name(rel: str) -> str:
     # rel like "ISA/Eval" or "" for the root barrel
-    return "Arm64" if rel == "" else "Arm64_" + rel.replace("/", "_")
+    return PREFIX if rel == "" else PREFIX + "_" + rel.replace("/", "_")
 
 def mod_to_rel(mod: str) -> str:
     assert mod == "Arm64.Trusted" or mod.startswith("Arm64.Trusted."), mod
@@ -111,13 +114,15 @@ def transform(text: str, rel: str, commit: str):
         "/-",
         "MODIFIED for prove2.me (republication of DeepMind's `Arm64.Trusted`, upstream",
         f"google-deepmind/code-verification commit {commit}, file `{'Arm64/Trusted/' + rel if rel else 'Arm64/Trusted'}.lean`):",
-        "every import of `Arm64.Trusted.<M>` renamed to the bundle `Definitions.Def_Arm64_<M>`.",
+        f"every import of `Arm64.Trusted.<M>` renamed to the bundle `Definitions.Def_{PREFIX}_<M>`.",
     ] + [f"Also {n}." for n in notes] + ["No other change.", "-/"]
     out = out[: end + 1] + notice + out[end + 1 :]
     return "\n".join(out)
 
 def main():
+    global PREFIX
     up = pathlib.Path(sys.argv[1]); dst = pathlib.Path(sys.argv[2]); commit = sys.argv[3]
+    if len(sys.argv) > 4: PREFIX = sys.argv[4]
     dst.mkdir(parents=True, exist_ok=True)
     files = [up / "Arm64/Trusted.lean"] + sorted((up / "Arm64/Trusted").rglob("*.lean"))
     n = 0
