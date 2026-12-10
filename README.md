@@ -175,7 +175,7 @@ Published bundles are frozen, so a later upstream revision cannot replace these.
 under a new prefix beside this one, and missions pin the version they import. The Lean namespace
 stays upstream's `Arm64` in every version, so one development imports one version only.
 
-### v0.80.0 (`Def_Arm64v080_*`, prepared 2026-12-10, not yet published)
+### v0.80.0 (`Def_Arm64v080_*`, published 2026-12-11)
 
 Upstream commit [`72cffaef`](https://github.com/google-deepmind/code-verification/tree/72cffaef/arm64-semantics/Arm64/Trusted)
 (2026-12-09) moved the program logic (separation logic, Hoare triples, the placed-object layer) out of
@@ -193,6 +193,9 @@ python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v08
 
 - The same five changes as above, and no others (`check_bundles.py`: 46 of 46).
 - They build on prove2.me's Lean `v4.33.1` unchanged, although upstream uses `v4.35.0`.
+- A private dry run under throwaway names (`tools/dryrun_publish.py Arm64v080 72cffaef`) published all 46;
+  the public bundles were published standalone on 2026-12-11 (`Def_Arm64v080_Process_Effects` is
+  [`0a70f7ca`](https://prove2.me/theorems/0a70f7ca-e17d-5b9f-a510-b5b34f284b43)).
 - `compare_consts.py` across the two Lean versions: of 5,153 constants on both sides, 5,083 are
   identical. Every type is identical. The 70 differing values, and the 36 constants on only one side,
   are compiler-generated (`noConfusion`, `toCtorIdx`, auxiliary instance lemmas), except seven
