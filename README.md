@@ -205,6 +205,9 @@ python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v08
 - AdvSIMD scalar shift-by-immediate, which the first set lacked and AES-GCM's standard kernels
   need, decodes in this version: `shl d8, d8, #56` (`0x5f785508`) gives `simdShlScalar` (checked
   2026-12-10).
+- The first mission on this version is
+  [BoringSSL's ChaCha20-Poly1305 AEAD API runs in constant time on AArch64](https://prove2.me/missions/BoringSSL%27s%20ChaCha20-Poly1305%20AEAD%20API%20runs%20in%20constant%20time%20on%20AArch64)
+  (live 2026-12-13), whose goal is upstream's trusted `ElfConstantTime` for a whole static ELF.
 
 ## License
 
