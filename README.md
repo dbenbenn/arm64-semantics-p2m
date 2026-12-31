@@ -164,6 +164,8 @@ predicates the machine-code missions share.
   (LGPL 2.1 or later, as their headers say).
 - `Def_Libc_Realloc`: `realloc` and `strdup`, over the allocator of `Def_Libc_Malloc`; `Def_Libc_Common`:
   readable bytes, C strings, `errno` set.
+- `Def_Libc_Strings`: `memcmp`, `memchr`, `strlen`, `strcmp`, `stpcpy` and `wcslen`, whose arguments may
+  overlap. [`LibcTests/strings`](LibcTests/strings) tests them on glibc and musl, x86-64 and arm64.
 - `Def_Libc_ExplicitBzero`: `explicit_bzero`. `Def_Link_LinkOk`: link sanity for a placed library.
   `Def_UserSpace_Addr`: memory a contract owns lies below `2^48`, as in any AArch64 Linux process.
 

@@ -1,0 +1,99 @@
+== libc6-2.44-7 arm64, qemu-aarch64 version 10.2.4
+ok   memcmp: 119348 checks, 0 failures
+ok   memchr: 116986 checks, 0 failures
+ok   strlen: 59131 checks, 0 failures
+ok   strcmp: 118262 checks, 0 failures
+ok   stpcpy: 59131 checks, 0 failures
+ok   wcslen: 59131 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119353 checks, 0 failures
+ok   memchr: 117031 checks, 0 failures
+ok   strlen: 59149 checks, 0 failures
+ok   strcmp: 118298 checks, 0 failures
+ok   stpcpy: 59149 checks, 0 failures
+ok   wcslen: 59149 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119381 checks, 0 failures
+ok   memchr: 117089 checks, 0 failures
+ok   strlen: 59145 checks, 0 failures
+ok   strcmp: 118290 checks, 0 failures
+ok   stpcpy: 59145 checks, 0 failures
+ok   wcslen: 59145 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119346 checks, 0 failures
+ok   memchr: 117088 checks, 0 failures
+ok   strlen: 59141 checks, 0 failures
+ok   strcmp: 118282 checks, 0 failures
+ok   stpcpy: 59141 checks, 0 failures
+ok   wcslen: 59141 checks, 0 failures
+errno unchanged
+exit 0
+== libc6-2.41-12-deb13u6 arm64, qemu-aarch64 version 10.2.4
+ok   memcmp: 119348 checks, 0 failures
+ok   memchr: 116986 checks, 0 failures
+ok   strlen: 59131 checks, 0 failures
+ok   strcmp: 118262 checks, 0 failures
+ok   stpcpy: 59131 checks, 0 failures
+ok   wcslen: 59131 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119353 checks, 0 failures
+ok   memchr: 117031 checks, 0 failures
+ok   strlen: 59149 checks, 0 failures
+ok   strcmp: 118298 checks, 0 failures
+ok   stpcpy: 59149 checks, 0 failures
+ok   wcslen: 59149 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119381 checks, 0 failures
+ok   memchr: 117089 checks, 0 failures
+ok   strlen: 59145 checks, 0 failures
+ok   strcmp: 118290 checks, 0 failures
+ok   stpcpy: 59145 checks, 0 failures
+ok   wcslen: 59145 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119346 checks, 0 failures
+ok   memchr: 117088 checks, 0 failures
+ok   strlen: 59141 checks, 0 failures
+ok   strcmp: 118282 checks, 0 failures
+ok   stpcpy: 59141 checks, 0 failures
+ok   wcslen: 59141 checks, 0 failures
+errno unchanged
+exit 0
+== musl-1.2.6-2 arm64, qemu-aarch64 version 10.2.4
+ok   memcmp: 119348 checks, 0 failures
+ok   memchr: 116986 checks, 0 failures
+ok   strlen: 59131 checks, 0 failures
+ok   strcmp: 118262 checks, 0 failures
+ok   stpcpy: 59131 checks, 0 failures
+ok   wcslen: 59131 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119353 checks, 0 failures
+ok   memchr: 117031 checks, 0 failures
+ok   strlen: 59149 checks, 0 failures
+ok   strcmp: 118298 checks, 0 failures
+ok   stpcpy: 59149 checks, 0 failures
+ok   wcslen: 59149 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119381 checks, 0 failures
+ok   memchr: 117089 checks, 0 failures
+ok   strlen: 59145 checks, 0 failures
+ok   strcmp: 118290 checks, 0 failures
+ok   stpcpy: 59145 checks, 0 failures
+ok   wcslen: 59145 checks, 0 failures
+errno unchanged
+exit 0
+ok   memcmp: 119346 checks, 0 failures
+ok   memchr: 117088 checks, 0 failures
+ok   strlen: 59141 checks, 0 failures
+ok   strcmp: 118282 checks, 0 failures
+ok   stpcpy: 59141 checks, 0 failures
+ok   wcslen: 59141 checks, 0 failures
+errno unchanged
+exit 0
