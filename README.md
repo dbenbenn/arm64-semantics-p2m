@@ -232,13 +232,13 @@ constant-time contracts (`Specs.Dsl.Ct`) are not included, because they import a
 
 ```
 git -C code-verification checkout f7d4b32a9cb7426ea5c939809674062520db28e9
-python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a9cb7426ea5c939809674062520db28e9
-python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a9cb7426ea5c939809674062520db28e9 --check
+python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a
+python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a --check
 python3 tools/compare_consts_v101.py UPSTREAM_PROJECT code-verification/asm-verify
 ```
 
-- Changes: the import lines, the notice after the license header, and interpolated strings written out as the
-  terms they stand for. `--check` finds no other difference from upstream.
+- Changes: the import lines (renamed; imports of the syntax layer removed; `meta import` made plain), the notice
+  after the license header, and interpolated strings written out as the terms they stand for. `--check` finds no other difference from upstream.
 - They build on prove2.me's Lean `v4.33.1` unchanged, although upstream uses `v4.37.0`.
 - `compare_consts_v101.py` across the two Lean versions: of 14,167 constants on both sides, 13,653 are
   identical. All 191 constants on only one side, and all 17 whose types differ, are compiler-generated.
