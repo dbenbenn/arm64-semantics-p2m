@@ -1,0 +1,50 @@
+== ldd (GNU libc) 2.42
+     realloc: 184194 blocks (38821 moved, 133496 at the old address), 3989 null for a nonzero size, size 0: 11817 null, 765 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 184436 blocks (38777 moved, 133969 at the old address), 3937 null for a nonzero size, size 0: 11627 null, 758 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 184258 blocks (39421 moved, 133002 at the old address), 3968 null for a nonzero size, size 0: 11774 null, 767 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 184295 blocks (38633 moved, 133904 at the old address), 4005 null for a nonzero size, size 0: 11700 null, 775 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+== musl lnlf2z9cbwpsfyxiwcjx8rxb68k5gh78-musl-static-x86_64-unknown-linux-musl-1.2.5
+     realloc: 9777 blocks (8751 moved, 962 at the old address), 223 null for a nonzero size, size 0: 0 null, 641 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 9793 blocks (8776 moved, 953 at the old address), 207 null for a nonzero size, size 0: 0 null, 613 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 9787 blocks (8769 moved, 954 at the old address), 213 null for a nonzero size, size 0: 0 null, 603 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures
+     realloc: 9800 blocks (8763 moved, 973 at the old address), 200 null for a nonzero size, size 0: 0 null, 643 block
+ok   realloc: content, alignment, address, errno, failure keeps the old block, other blocks unchanged
+ok   strdup: a new writable block with the string and its NUL, the original unchanged
+ok   strdup out of memory: null, ENOMEM, string kept
+ok   realloc out of memory: null, ENOMEM, block kept
+0 failures

@@ -162,12 +162,16 @@ predicates the machine-code missions share.
   version Debian trixie ships) as its source behaves, `errno` included. `Glibc.strtoulRun` is
   `strtoul`'s full conversion. The glibc files they follow are in [`libc-sources/glibc-2.41`](libc-sources/glibc-2.41)
   (LGPL 2.1 or later, as their headers say).
+- `Def_Libc_Realloc`: `realloc` and `strdup`, over the allocator of `Def_Libc_Malloc`; `Def_Libc_Common`:
+  readable bytes, C strings, `errno` set.
 - `Def_Libc_ExplicitBzero`: `explicit_bzero`. `Def_Link_LinkOk`: link sanity for a placed library.
   `Def_UserSpace_Addr`: memory a contract owns lies below `2^48`, as in any AArch64 Linux process.
 
 Checked by execution: [`LibcTests/strtoul`](LibcTests/strtoul) compares `Glibc.strtoulRun` with
 glibc's `strtoul` on 2,954 strings and bases (value, `errno`, `*endptr`): no mismatches. The README
 there says how to rerun it.
+[`LibcTests/pthread_malloc`](LibcTests/pthread_malloc) and [`LibcTests/realloc`](LibcTests/realloc) check the
+claims of `Def_Libc_Malloc`, `Def_Libc_Pthread` and `Def_Libc_Realloc` on glibc and musl: no failures.
 
 ## Later upstream versions
 
