@@ -215,7 +215,7 @@ python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v08
   [BoringSSL's ChaCha20-Poly1305 AEAD API runs in constant time on AArch64](https://prove2.me/missions/BoringSSL%27s%20ChaCha20-Poly1305%20AEAD%20API%20runs%20in%20constant%20time%20on%20AArch64)
   (live 2026-12-13), whose goal is upstream's trusted `ElfConstantTime` for a whole static ELF.
 
-### v0.101.0 (`Def_Arm64v101_*`, prepared 2026-12-31)
+### v0.101.0 (`Def_Arm64v101_*`, published 2026-12-31)
 
 Upstream commit [`f7d4b32a`](https://github.com/google-deepmind/code-verification/tree/f7d4b32a9cb7426ea5c939809674062520db28e9/asm-verify)
 (2026-12-30). Upstream now shares the operating-system model between AArch64 and x86-64, so the definitions
@@ -247,6 +247,9 @@ python3 tools/compare_consts_v101.py UPSTREAM_PROJECT code-verification/asm-veri
   or `Option.instBEq`). The remaining 23, which the script lists, were read one by one up to their first difference: 21 are
   derived `Decidable`, `BEq` or `Repr` instances, or an equation lemma, that the two versions generate differently,
   and `MtExitThreadStep` and `MtFutexStep` cite a different proof that `==` on `Nat` is lawful.
+- A private dry run under throwaway names (`tools/dryrun_publish.py Arm64v101 f7d4b32a`) published all 120;
+  the public bundles were published standalone on 2026-12-31 (`Def_Arm64v101_Specs_Linux`, which imports the rest, is
+  [`47a108f8`](https://prove2.me/theorems/47a108f8-b418-5065-b4ef-8c455b5ef3e8)).
 
 ## License
 
