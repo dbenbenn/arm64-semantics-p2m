@@ -215,6 +215,39 @@ python3 tools/compare_consts.py code-verification/arm64-semantics/Arm64 Arm64v08
   [BoringSSL's ChaCha20-Poly1305 AEAD API runs in constant time on AArch64](https://prove2.me/missions/BoringSSL%27s%20ChaCha20-Poly1305%20AEAD%20API%20runs%20in%20constant%20time%20on%20AArch64)
   (live 2026-12-13), whose goal is upstream's trusted `ElfConstantTime` for a whole static ELF.
 
+### v0.101.0 (`Def_Arm64v101_*`, prepared 2026-12-31)
+
+Upstream commit [`f7d4b32a`](https://github.com/google-deepmind/code-verification/tree/f7d4b32a9cb7426ea5c939809674062520db28e9/asm-verify)
+(2026-12-30). Upstream now shares the operating-system model between AArch64 and x86-64, so the definitions
+come from three packages: `Arm64.Trusted` (the CPU), `AsmCore` (memory, ELF files, Linux) and the part of
+`Specs.Dsl` that states contracts for functions of a whole ELF. The set is everything that `Specs.Dsl.Linux`
+imports, except `Arm64.Trusted.Surface` (syntax, which prove2.me does not accept): 120 modules. Upstream's
+constant-time contracts (`Specs.Dsl.Ct`) are not included, because they import a module of macros.
+
+| upstream | bundle |
+|---|---|
+| `Arm64.Trusted.X.Y` | `Def_Arm64v101_X_Y` |
+| `AsmCore.X.Y` | `Def_Arm64v101_AsmCore_X_Y` |
+| `Specs.Dsl.X` | `Def_Arm64v101_Specs_X` |
+
+```
+git -C code-verification checkout f7d4b32a9cb7426ea5c939809674062520db28e9
+python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a9cb7426ea5c939809674062520db28e9
+python3 tools/make_bundles_v101.py code-verification/asm-verify Definitions f7d4b32a9cb7426ea5c939809674062520db28e9 --check
+python3 tools/compare_consts_v101.py UPSTREAM_PROJECT code-verification/asm-verify
+```
+
+- Changes: the import lines, the notice after the license header, and interpolated strings written out as the
+  terms they stand for. `--check` finds no other difference from upstream.
+- They build on prove2.me's Lean `v4.33.1` unchanged, although upstream uses `v4.37.0`.
+- `compare_consts_v101.py` across the two Lean versions: of 14,167 constants on both sides, 13,653 are
+  identical. All 191 constants on only one side, and all 17 whose types differ, are compiler-generated.
+  Of the 514 whose values differ, 212 are compiler-generated. In 279 more the only difference is a binder name or
+  which instance `==` elaborates through (`Std`'s order-package instance or `instBEqOfDecidableEq`; `instBEqOption`
+  or `Option.instBEq`). The remaining 23, which the script lists, were read one by one up to their first difference: 21 are
+  derived `Decidable`, `BEq` or `Repr` instances, or an equation lemma, that the two versions generate differently,
+  and `MtExitThreadStep` and `MtFutexStep` cite a different proof that `==` on `Nat` is lawful.
+
 ## License
 
 Apache License 2.0. Upstream's `LICENSE` is included unchanged. Every file keeps upstream's
